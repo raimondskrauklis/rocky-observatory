@@ -39,7 +39,7 @@ Linear order for `phase-execution`. Every phase is `Push: local` because this pr
 - **Notes / what's done:** 2026-12-12 — pass 2 does not block phase-execution. P0's idle grep now matches `**Active program:** none`. Each phase marks its execution row done before the commit.
 - **Notes / what's done:** 2026-12-12 — Bugbot removed from every skill except one step in `create-execution-plan`: immediately before the last file's push. `AGENTS.md` default gate matches. This program stays `Push: local`, so it does not run Bugbot.
 
-- **Notes / what's done:** 2026-12-12 — post-ship fixes from architecture review pass 3 and Revy on PR #2: `steering.md` restored from `8debdfbb`; reference manifests ignored; GDD Hero-props row no longer re-lists the generator; index drops `status.md`, says 15 scripts, and marks row 03 as overlapping (Q17); quick-ref Bugbot cadence fixed. Steering criterion 6 ("nothing pushed") is superseded by Raimonds's push.
+- **Notes / what's done:** 2026-12-12 — post-ship fixes from architecture review pass 3 and Revy on PR #2: `steering.md` restored from `8debdfbb`; reference manifests ignored; GDD Hero-props row no longer re-lists the generator; index drops `status.md`, says 15 scripts, and marks row 03 as overlapping (Q17); quick-ref Bugbot cadence fixed. Steering criterion 6 ("nothing pushed") is superseded by the product owner's push.
 
 ### Supervisor (Sofi & Co)
 - [x] Draft `findings.md` and `steering.md`

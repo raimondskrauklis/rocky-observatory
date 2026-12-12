@@ -3,7 +3,7 @@
 # Program 01 — Preparation: findings
 
 **Status:** baseline for the general plan. Written by the supervisor (Grok Bot), 2026-12-12T18:25:00+02:00.
-**Verified against:** the Mac checkout `/Users/raimonds.krauklis/projects/observatory`, branch `docs/readme-align` @ `425d4ac9`, with uncommitted `.gitignore` (modified) and `assets/` (untracked). Evidence was read-only (`grep -n`, `find`, `cat`) on 2026-12-12 18:0x–18:2x Europe/Riga.
+**Verified against:** the Mac checkout `~/projects/observatory`, branch `docs/readme-align` @ `425d4ac9`, with uncommitted `.gitignore` (modified) and `assets/` (untracked). Evidence was read-only (`grep -n`, `find`, `cat`) on 2026-12-12 18:0x–18:2x Europe/Riga.
 **Tags:** **[V]** verified by reading the file at the cited line; **[A]** assumption or not yet read to the line.
 **Line numbers drift** as soon as anyone edits. Re-grep with the patterns in *Evidence commands* before editing.
 
@@ -15,7 +15,7 @@
 2. **Offline play and Web build budgets are never traded for convenience** (`.cursorrules`, platform plan).
 3. **Fact versus fiction stays visible.** A fact is sourced in `corpus/` or marked invented (`craft-scene` Step 2).
 4. **Assets are code.** `bpy` script is source; `.blend`/`.glb` are outputs with a provenance record (`asset-pipeline.md`).
-5. **Reference photos are vibe, not 1:1.** Raimonds, voice call: "we don't need this one-to-one precise visualization… it's just a vibe." The library is for the art director's eye and for briefs; nothing is traced.
+5. **Reference photos are vibe, not 1:1.** The product owner, voice call: "we don't need this one-to-one precise visualization… it's just a vibe." The library is for the art director's eye and for briefs; nothing is traced.
 6. **Small, reviewable, reversible changes; no secrets in the client** (`.cursorrules` Collaboration).
 7. **Do not copy kp-platform rules, Pipenv commands or GitHub/Revy assumptions blindly** (`.cursorrules` line 7 — **[V]** quoted from the file; Revy itself *is* valid here, see F3).
 
@@ -124,7 +124,7 @@ Seen in the earlier full read but **line not captured [A — IDE must grep]**:
 
 ### F5 — Repo visibility mismatch **[V]**
 
-Root `README.md` ("Why this repo exists") says "The repo is public so that…". `.cursorrules` ("Hosting"), `AGENTS.md` and `docs/devops/DEVOPS_FINDINGS.md` Q9 say **private** GitHub `raimondskrauklis/rocky-observatory`. Raimonds said all plans "will be public under /docs/". Matters before any push: `assets/reference/**/manifest.*` and READMEs are *tracked* and carry original file names, capture times and tone-review notes; camera binaries are ignored. EXIF/GPS of tracked files was not inspected **[A]** (tracked files are text).
+Root `README.md` ("Why this repo exists") says "The repo is public so that…". `.cursorrules` ("Hosting"), `AGENTS.md` and `docs/devops/DEVOPS_FINDINGS.md` Q9 say **private** GitHub `raimondskrauklis/rocky-observatory`. The product owner said all plans "will be public under /docs/". Matters before any push: `assets/reference/**/manifest.*` and READMEs are *tracked* and carry original file names, capture times and tone-review notes; camera binaries are ignored. EXIF/GPS of tracked files was not inspected **[A]** (tracked files are text).
 
 ---
 
@@ -158,17 +158,17 @@ Not adopted (overengineering for now): task databases, MCP coordination servers,
 
 | Q# | Question | Status | Resolution |
 |:---|:---|:---|:---|
-| Q1 | Where do programs live? | **locked** | `docs/programs/<NN>-<slug>/` — Raimonds: "some universal home for global things; later each program has its own folder". |
-| Q2 | Name of Program 01 | **locked** | `01-docs-and-skills-align` (Raimonds: "preparation or something — you decide"). |
-| Q3 | File set per program | **locked (v0.1)** | `findings.md`, `steering.md`, `prompts/`, `README.md checklist` (+ `general-plan.md`, `P*_EXECUTION.md` by the IDE). Raimonds wanted prompts "in md files in repo", IDE "adds what is done". |
+| Q1 | Where do programs live? | **locked** | `docs/programs/<NN>-<slug>/` — the product owner: "some universal home for global things; later each program has its own folder". |
+| Q2 | Name of Program 01 | **locked** | `01-docs-and-skills-align` (product owner: "preparation or something — you decide"). |
+| Q3 | File set per program | **locked (v0.1)** | `findings.md`, `steering.md`, `prompts/`, `README.md checklist` (+ `general-plan.md`, `P*_EXECUTION.md` by the IDE). The product owner wanted prompts "in md files in repo", IDE "adds what is done". |
 | Q4 | Move `docs/devops/` and `docs/skills-bootstrap/`? | **locked: no** | Listed in the index; naming legacy accepted. |
 | Q5 | Skill paths | **locked** | Skills read/write `docs/programs/<NN>-<slug>/{findings,steering,general-plan}.md` and `P<n>_EXECUTION.md`; the legacy `docs/<area>/<TOPIC>_*.md` path stays valid for `docs/devops/` only. |
 | Q6 | Cross-cutting list for Observatory programs | **locked for 01** | See steering. Replaces lineage/i18n/visualization. |
-| Q7 | Edit the candidate-episode-map row 1 in `vision.md`? | **locked: yes, that row only** | Ten general decisions untouched. Hero-prop replacement for `telescope tube` / `hero_telescope`: IDE proposes one RT-32-era example (suggest the generator from Scene 1 / grey-box) and flags it for Raimonds. |
+| Q7 | Edit the candidate-episode-map row 1 in `vision.md`? | **locked: yes, that row only** | Ten general decisions untouched. Hero-prop replacement for `telescope tube` / `hero_telescope`: IDE proposes one RT-32-era example (suggest the generator from Scene 1 / grey-box) and flags it for the product owner. |
 | Q8 | How far may the GDD be rewritten? | **locked** | Only what Scenes 0–2 and Scene 0's note already settle; beyond that write *TBD — Program 08*. |
-| Q9 | How do cloud routines see `README.md checklist`? | **open (Raimonds)** | Options: (a) he pushes status commits; (b) routine asks for a Mac read (needs approval each time). Until decided, supervisor reads on request. |
+| Q9 | How do cloud routines see `README.md checklist`? | **open (product owner)** | Options: (a) the product owner pushes status commits; (b) routine asks for a Mac read (needs approval each time). Until decided, supervisor reads on request. |
 | Q10 | Is the repo public or private? | **LOCKED: stays public (confirmed 2026-12-12)** | `rocky-observatory` stays public. Align `.cursorrules` (Hosting, line 31), `AGENTS.md`, and `docs/devops/` (`README.md:65`, `DEVOPS_FINDINGS.md` Q9 line 106) from "private" to public. Root `README.md` already says public. Because the repo is public, check tracked `assets/reference/**` manifests and READMEs for anything not meant to be public (capture times, original names, tone-review notes) before the first push. |
-| Q11 | Commit the pending `.gitignore` + `assets/`? | **proposed → locked by steering** | Local commit, separate from docs commits, no push. Raimonds already asked for the ignore rules ("put also gitignore for media files"). |
+| Q11 | Commit the pending `.gitignore` + `assets/`? | **proposed → locked by steering** | Local commit, separate from docs commits, no push. The product owner already asked for the ignore rules ("put also gitignore for media files"). |
 | Q12 | Review context for this program | **locked** | One `programs[]` entry, scope widened beyond `docs/**` as in F3, `rule_packs: []`; Revy/Bugbot kept; `active_program` → `null` at closeout. |
 
 ---
@@ -185,7 +185,7 @@ Not adopted (overengineering for now): task databases, MCP coordination servers,
 - *Four files per program is bureaucracy for a solo project.* Mitigation: small programs may have only `steering.md` + `README.md checklist` + one prompt; findings are skipped when nothing needs verifying.
 - *The IDE agent forgets to update `README.md checklist`.* Mitigation: the prompt's last step; the routine flags `in_progress` older than ~6 h and `waiting_for_ide` older than a day.
 - *Two sources of "active program"* (`review-context.json` vs `README.md checklist`). Mitigation: rule 6 — review context is Bugbot scope only.
-- *Rewriting the GDD could erase intent.* Mitigation: Q8; Raimonds reviews the diff.
+- *Rewriting the GDD could erase intent.* Mitigation: Q8; the product owner reviews the diff.
 - *Local-only state is invisible to the cloud.* Mitigation: Q9, explicit.
 
 ## Verification (pass/fail)

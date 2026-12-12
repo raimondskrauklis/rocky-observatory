@@ -2,11 +2,11 @@
 
 **Baseline:** [findings.md](findings.md) and [steering.md](steering.md), read 2026-12-12 on branch `feat/01-docs-and-skills-align`. The spec is `docs/game-design/greybox-slice.md`. Each phase below becomes one execution file with 3–6 subphases. **Revision 2** (2026-12-12) resolves [architecture review pass 1](reviews/architecture-peer-review/pass-01-2026-12-12.md), including its combined-PR addendum.
 
-**Branch and PR:** Program 02 runs on `feat/01-docs-and-skills-align` and ships on [PR #2](https://github.com/raimondskrauklis/rocky-observatory/pull/2) with Program 01 (Raimonds, 2026-12-12). Steering was updated on his word: push only when he says, and Bugbot runs once, immediately before the last push (`AGENTS.md`).
+**Branch and PR:** Program 02 runs on `feat/01-docs-and-skills-align` and ships on [PR #2](https://github.com/raimondskrauklis/rocky-observatory/pull/2) with Program 01 (product owner, 2026-12-12). Steering was updated on the product owner's word: push only when the product owner says, and Bugbot runs once, immediately before the last push (`AGENTS.md`).
 
-**Before P0:** Program 01's post-ship fixes are committed (Program 01 [pass 3](../01-docs-and-skills-align/reviews/architecture-peer-review/pass-03-2026-12-12.md)). On Raimonds's push word, push them and run `babysit-revy-pr` on PR #2 until Revy is idle. That way, Program 02's Revy loop reviews only Unity work. Revy must not be `pending`, `in_progress`, or `queued` when you push.
+**Before P0:** Program 01's post-ship fixes are committed (Program 01 [pass 3](../01-docs-and-skills-align/reviews/architecture-peer-review/pass-03-2026-12-12.md)). On the product owner's push word, push them and run `babysit-revy-pr` on PR #2 until Revy is idle. That way, Program 02's Revy loop reviews only Unity work. Revy must not be `pending`, `in_progress`, or `queued` when you push.
 
-**Locked, not reopened:** Q2, Q3 (URP first, Built-in escape), Q4, Q15, Q19. **Open and not decided here:** Q1, Q11, Q20. **Q17** is handled in the index: Program 01 marked row 03 as overlapping. Retiring that row is still Raimonds's call.
+**Locked, not reopened:** Q2, Q3 (URP first, Built-in escape), Q4, Q15, Q19. **Open and not decided here:** Q1, Q11, Q20. **Q17** is handled in the index: Program 01 marked row 03 as overlapping. Retiring that row is still the product owner's call.
 
 ## Proposed rows — rulings
 
@@ -20,7 +20,7 @@
 | Q10 | **Accept.** `Beacon` has a serialized endpoint. When it is empty, `Beacon` logs to the console as a mock. The `UnityWebRequest` POST path compiles for WebGL and sends `{event, version, step, elapsed_ms}`. No personal data. |
 | D10 | **Accept.** `Beacon` reports for `SmokeRunner` and does not implement `ISmokeStep`. `Scripts/Core/SmokeSteps.cs` holds **six** step classes (slice steps 1–6). Slice step 7 is `SmokeRunner` itself: it raises `SmokeSuccess` and calls `Beacon`. |
 | Q12 | **Accept.** `Assets/_Game/Editor/GreyboxSceneBuilder.cs` holds the menu item and the batch-callable `Build()` that write the scene. It also holds `BuildWebGL()`, the `-executeMethod` entry point for P1. Hand-written scene YAML is not allowed. |
-| Q13 | **Accept.** Use the Unity Test Framework, with EditMode and PlayMode assemblies under `Assets/_Game/Tests/`. P1 records the build command; P2 records the test command, once real tests exist. Each command is run green once and then written in `apps/game-unity/README.md`. `.agent/manifest.json` `test_commands` changes only if Raimonds says OK in P2. Until then the README commands are what `babysit-revy-pr` runs. |
+| Q13 | **Accept.** Use the Unity Test Framework, with EditMode and PlayMode assemblies under `Assets/_Game/Tests/`. P1 records the build command; P2 records the test command, once real tests exist. Each command is run green once and then written in `apps/game-unity/README.md`. `.agent/manifest.json` `test_commands` changes only if the product owner says OK in P2. Until then the README commands are what `babysit-revy-pr` runs. |
 | Q14 | **Accept.** `VersionDisplay` reads `Application.version` and draws it with `OnGUI`, so no UGUI/TMP package is needed. There is no `version.txt`. |
 | Q16 | **Accept.** P5 corrects `greybox-slice.md`. The "14 scripts" fix in `docs/programs/README.md` was done by Program 01, so this program does not edit the index. |
 | Q18 | **Done by Program 01.** |
@@ -138,7 +138,7 @@ Every phase ships the items that apply to it. They are not a later phase.
 - Write a short `apps/game-unity/README.md`.
 - **Out of scope:** URP, packages (both P1), and any hand-written or stubbed Unity file.
 
-**If Unity is still missing:** P0 stops after the review-context subphase. The review context stays pointed at 02 while blocked, and the README notes ask Raimonds for Q1.
+**If Unity is still missing:** P0 stops after the review-context subphase. The review context stays pointed at 02 while blocked, and the README notes ask the product owner for Q1.
 
 **Deliverables:**
 - `m_EditorVersion` starts with `6000.3.`.
@@ -146,7 +146,7 @@ Every phase ships the items that apply to it. They are not a later phase.
 - `git status` shows no generated folders.
 - The JSON is valid, the mirror matches, and `programs[]` has both ids.
 
-**Depends on:** Q1 (Raimonds); Program 01 fixes pushed and Revy idle (see Before P0).
+**Depends on:** Q1 (product owner); Program 01 fixes pushed and Revy idle (see Before P0).
 
 ## P1 — Web build spike
 
@@ -182,7 +182,7 @@ Every phase ships the items that apply to it. They are not a later phase.
   - Writes the Q7 layout with crude cubes, the one grey material, lights off, and empty Sofi, Pluto, and Managers objects. Their components are wired as each one lands.
   - Creates `GameEvents.asset` and `Greybox_Grey.mat` **only if they are missing**, so their GUIDs never change.
   - Adds `Greybox.unity` to Build Settings as scene 0.
-- Record the batch EditMode and PlayMode test commands. Ask Raimonds about the Q13 manifest edit.
+- Record the batch EditMode and PlayMode test commands. Ask the product owner about the Q13 manifest edit.
 - **Out of scope:** player and Pluto behaviour.
 
 **Deliverables:**
@@ -208,7 +208,7 @@ Every phase ships the items that apply to it. They are not a later phase.
   - A flip fires the `UnityEvent` `onFlipped`, which the builder wires to `GameEvents.RaiseSwitchFlipped`.
 - **`PlutoFollower`:** handles idle, wake, and `Call()`; the follow offset; `isNear`; and the sheen.
 - **`PlutoAssist`** and **`PlutoStretch`:** as in the Tunables table. The builder wires all of these.
-- **Out of scope:** other Pluto forms, hold-to-interact, and the Q11 hint unless Raimonds answers it.
+- **Out of scope:** other Pluto forms, hold-to-interact, and the Q11 hint unless the product owner answers it.
 
 **Deliverables:**
 - EditMode tests pass:
@@ -265,15 +265,15 @@ Every phase ships the items that apply to it. They are not a later phase.
   - the measured numbers
 - Append "what broke / what surprised us" at the end of `findings.md`.
 - Fill the README notes with the numbers from criteria 3–7. Re-list Q1, Q11, Q17, and Q20.
-- Raise the **Q20 human gate**: Raimonds plays the build.
+- Raise the **Q20 human gate**: the product owner plays the build.
 - `active_program` **stays 02** until P6 ends, so Revy and Bugbot still have scope during the push.
-- **Order:** `post-finish-gap-pass` normally runs after the Revy loop. Here it runs before the push, because both programs share one PR and Raimonds gives the push word. P6 re-checks anything Revy changes.
+- **Order:** `post-finish-gap-pass` normally runs after the Revy loop. Here it runs before the push, because both programs share one PR and the product owner gives the push word. P6 re-checks anything Revy changes.
 - **Out of scope:** editing `steering.md`, and editing `docs/programs/README.md` (Program 01 owns the index).
 
 **Deliverables:**
 - Each criterion in the gap table passes or has a row.
 - The hygiene and scope checks (criteria 8 and 9) are clean. For criterion 9, the review-context and `BUGBOT.md` edits count as program bookkeeping, under steering Scope item 5.
-- Q20 is either recorded in Raimonds's words or listed as the blocker.
+- Q20 is either recorded in the product owner's words or listed as the blocker.
 
 **Depends on:** P4.
 
@@ -284,7 +284,7 @@ Every phase ships the items that apply to it. They are not a later phase.
 **Scope:**
 - Run Bugbot once, clean, immediately before the first push of this phase.
 - Update the PR #2 title and body to cover both programs.
-- Push `feat/01-docs-and-skills-align` when Raimonds says to. Never push while Revy is `pending`, `in_progress`, or `queued`.
+- Push `feat/01-docs-and-skills-align` when the product owner says to. Never push while Revy is `pending`, `in_progress`, or `queued`.
 - Run the `babysit-revy-pr` loop: fix valid findings, commit, and push until Revy is idle and clean.
   - **Re-verify rule:** any fix under `apps/game-unity/` re-runs the recorded EditMode and PlayMode commands, the WebGL build, the size command, and a `?smoke=1` run before its push. The README numbers are updated in the same commit. A fix that touches a P5 doc re-ticks that row.
 - When Revy is clean, make one final commit: set `active_program` to `null` (both `programs[]` entries stay until merge), copy the mirror, point `.cursor/BUGBOT.md` at idle, and tick the README. Push it.
@@ -297,14 +297,14 @@ Every phase ships the items that apply to it. They are not a later phase.
 - The review context is idle, with the mirror identical.
 - The README checklist is ticked.
 
-**Depends on:** P5, and Raimonds's push word. **Ship:** `Push: remote` (same PR).
+**Depends on:** P5, and the product owner's push word. **Ship:** `Push: remote` (same PR).
 
 ## Open
 
 - **Q1** blocks P0: Unity is not installed.
 - **Q20** blocks closing the program.
-- **Q11** (the click hint) stays with Raimonds. Without it, the first click locks the pointer silently.
-- **Q17:** retiring index row 03 is Raimonds's call. It does not block any phase.
+- **Q11** (the click hint) stays with the product owner. Without it, the first click locks the pointer silently.
+- **Q17:** retiring index row 03 is the product owner's call. It does not block any phase.
 - **Calibration:** the only items left to measure are the URP-or-Built-in outcome, the measured build size from P1, and the smoke step timings from P4.
 
 **Next:** a fresh `architecture-peer-review` (pass 2) on this revision, then `create-execution-plan` for `P0_EXECUTION.md` through `P6_EXECUTION.md`.

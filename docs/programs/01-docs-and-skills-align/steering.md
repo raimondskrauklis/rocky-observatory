@@ -2,8 +2,8 @@
 
 # Program 01 — Preparation: steering
 
-**Owner:** Raimonds. **Written by:** supervisor (Grok Bot), 2026-12-12T18:25:00+02:00. **Evidence:** [findings.md](findings.md).
-Change this file only on Raimonds's word. The IDE agent never edits it; it records disagreement in the `README.md checklist` log instead.
+**Owner:** The product owner. **Written by:** supervisor (Grok Bot), 2026-12-12T18:25:00+02:00. **Evidence:** [findings.md](findings.md).
+Change this file only on the product owner's word. The IDE agent never edits it; it records disagreement in the `README.md checklist` log instead.
 
 ## Goal
 
@@ -35,7 +35,7 @@ Carried from the findings registry — do not reopen: **Q1–Q8, Q11, Q12**. Ope
 ## Cross-cutting (every phase ships these; replaces the skills' lineage/i18n list)
 
 - Offline play and Web build budgets are not weakened by any edit.
-- Facts are sourced or marked invented; scene-derived text uses Raimonds's words verbatim where they exist.
+- Facts are sourced or marked invented; scene-derived text uses the product owner's words verbatim where they exist.
 - Reference photos are vibe, not 1:1.
 - Docs sync: every moved or renamed thing updates `README.md` / `docs/game-design/README.md` / indexes in the same commit.
 - Local Bugbot before each commit (`AGENTS.md`); no push.
@@ -56,10 +56,10 @@ Carried from the findings registry — do not reopen: **Q1–Q8, Q11, Q12**. Ope
 |:---|:---|
 | T1 | `docs/programs/README.md` and the 01 folder reviewed and corrected; `AGENTS.md` gains a short "Programs" row linking `docs/programs/README.md` and the polling one-liner; skills catalogue (`.agent/skills.catalog.json` / `manifest`) unchanged unless a skill is renamed |
 | T2 | The three planning skills point to program-folder paths, take `steering.md` as input, drop every KP line in F2 (DB guide, `file.py:line`/MV, lineage/i18n list, Pipenv/pytest/ruff, backend/frontend pack mapping), keep Revy/Bugbot/LOOP, and carry the cross-cutting list above. `create-findings` also lists *Handoff research*-style external research as optional. Legacy path stays valid for `docs/devops/` |
-| T3 | GDD, roadmap, asset-pipeline, craft-scene, task-opening-scene, vision map row, game-design README no longer describe a dome / optical telescope as current; hero-prop example is one RT-32-era asset (propose in log; Raimonds confirms). Anything undecidable → "TBD — Program 08" |
+| T3 | GDD, roadmap, asset-pipeline, craft-scene, task-opening-scene, vision map row, game-design README no longer describe a dome / optical telescope as current; hero-prop example is one RT-32-era asset (propose in log; the product owner confirms). Anything undecidable → "TBD — Program 08" |
 | T4 | Media library reachable: row in root `README.md` "What's here", mention in `AGENTS.md` layout, pointer in `corpus/viraclatvia/gallery.md` and `craft-scene` (art-reference step). One local commit for `.gitignore` + `assets/`, separate from docs commits; `git status --short` clean afterwards except intentionally ignored media |
 | T5 | `.revy/review-context.json` (+ `.agent/` mirror) has one `programs[]` entry for 01 with widened scope, `rule_packs: []`, three program docs listed (`findings.md`, `steering.md`, `general-plan.md`); `.cursor/BUGBOT.md` points at it; back to `active_program: null` at closeout |
-| T6 | Gap pass: re-run the evidence greps, fill a gap table (columns: Gap, Severity, Action), list anything deferred for Raimonds |
+| T6 | Gap pass: re-run the evidence greps, fill a gap table (columns: Gap, Severity, Action), list anything deferred for the product owner |
 | T7 | `README.md checklist` updated; log row with commits and open questions |
 
 ## Acceptance criteria (pass/fail)
@@ -78,7 +78,7 @@ Carried from the findings registry — do not reopen: **Q1–Q8, Q11, Q12**. Ope
 - Prompt 01 asks for `general-plan.md` only. After supervisor review comes prompt 02 (`create-execution-plan`), then the LOOP (`phase-execution`).
 - At every start and end: update `README.md checklist` as in [../README.md](../README.md#status-md--the-contract). Final state for a prompt is `ready_for_review` with `turn: supervisor`, one log row (≤ 5 lines: commit sha, what changed, open questions).
 - Blocked? `state: blocked` + log row saying what you need and from whom. Do not guess on Q9/Q10.
-- Do not push. Raimonds decides.
+- Do not push. The product owner decides.
 
 ## Workflow Skills Scope Update (2026-12-12)
 - Include `.cursor/skills/architecture-peer-review/SKILL.md` in the skills adaptation task (replace KP calculator-monolith checklist and codebase-verification items with Observatory Unity/Blender/design-doc checks).

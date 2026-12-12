@@ -14,7 +14,7 @@ Do not ask Continue?. After each Deliverable, next heading. After the ship gate,
 
 - Scene 0 chain is power → dish drive → receiver → antenna. Anything past Scenes 0–2 is the words `TBD — Program 08`.
 - The ten general decisions in `vision.md` stay. Edit candidate-map row 1, and the Episode 1 sentence that says "power, dome, telescope, receiver".
-- The hero-prop example is the Scene 1 generator, flagged for Raimonds in this folder's README note. It is a template slot: the class line stays a template, and the example must not change the generator's scene budget (set piece, ≤ 3,000 tris). The GDD set-piece row stays as Scene 1 wrote it.
+- The hero-prop example is the Scene 1 generator, flagged for the product owner in this folder's README note. It is a template slot: the class line stays a template, and the example must not change the generator's scene budget (set piece, ≤ 3,000 tris). The GDD set-piece row stays as Scene 1 wrote it.
 - `docs/story/` stays untouched. No new scenes, Voice name, or camera choice.
 - Do not push. Do not run Bugbot.
 

@@ -21,7 +21,7 @@ Do not ask Continue?. After each Deliverable, next heading. After the ship gate,
 
 ## Out of scope for P5
 
-- Accepting or stripping the manifest columns (Raimonds). Until that exists, the manifests stay untracked.
+- Accepting or stripping the manifest columns (product owner). Until that exists, the manifests stay untracked.
 - Enabling Git LFS
 
 ## P5.0 — Pointers

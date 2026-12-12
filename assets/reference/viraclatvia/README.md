@@ -2,7 +2,7 @@
 
 # VIRAC (Irbene, Latvia): real-world reference media
 
-Photographs and video from Raimonds Krauklis's own camera at VIRAC, Irbene, shot on 25 and 26 September 2026 (Europe/Riga). They are **reference material** for *The Lost Observatory* Episode 1: geometry, lighting, texture, props and story beats for the environment art. They are not game-ready assets and must not be shipped as-is.
+Photographs and video from the product owner's own camera at VIRAC, Irbene, shot on 25 and 26 September 2026 (Europe/Riga). They are **reference material** for *The Lost Observatory* Episode 1: geometry, lighting, texture, props and story beats for the environment art. They are not game-ready assets and must not be shipped as-is.
 
 Text sources for this place live in `corpus/viraclatvia/` (facts, fiction boundaries, source links). This folder is the media counterpart of that corpus entry; `corpus/viraclatvia/gallery.md` deliberately stores no images.
 
@@ -15,7 +15,7 @@ Text sources for this place live in `corpus/viraclatvia/` (facts, fiction bounda
 ## Folders (scene zones)
 
 - `exterior/abandoned_town/` (2 files): The apartment blocks passed on the approach; forest reclaiming the town
-- `exterior/capsule/` (2 files): The white capsule that is the tunnel entrance (confirmed by Raimonds), sitting on the slab pad by the small dish
+- `exterior/capsule/` (2 files): The white capsule that is the tunnel entrance (confirmed by the product owner), sitting on the slab pad by the small dish
 - `exterior/control_building/` (3 files): The small white command centre (tower with cupola) and its concrete apron
 - `exterior/roof_views/` (8 files): Views from the control-building roof
 - `exterior/rt32_dish/` (2 files): The 32 m RT-32 radio telescope
@@ -45,7 +45,7 @@ Text sources for this place live in `corpus/viraclatvia/` (facts, fiction bounda
 
 ## Git / LFS note
 
-Camera binaries (HEIC, MOV, JPG, etc.) are ignored by `.gitignore`; Git LFS stays off. Only this README and any other text files in `assets/reference/` are tracked. The manifests (`manifest.csv`, `manifest.json`) describe the local media but are not committed until Raimonds accepts the column set.
+Camera binaries (HEIC, MOV, JPG, etc.) are ignored by `.gitignore`; Git LFS stays off. Only this README and any other text files in `assets/reference/` are tracked. The manifests (`manifest.csv`, `manifest.json`) describe the local media but are not committed until the product owner accepts the column set.
 
 ## Adding another place or shoot
 

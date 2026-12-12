@@ -1,11 +1,11 @@
 # Agent Coordination Sandbox
 
 **Status:** parallel, unindexed learning sandbox — started 2026-12-12 (Europe/Riga).
-**Repo:** `rocky-observatory` — **public** (confirmed by Raimonds, 2026-12-12). Assume every file here is readable by anyone.
+**Repo:** `rocky-observatory` — **public** (confirmed by the product owner, 2026-12-12). Assume every file here is readable by anyone.
 
 ## Purpose & learning goals
 
-Raimonds wants to learn to use and coordinate agents effectively. This project is also the sandbox where we try coordination ideas in practice, one small experiment at a time, and keep only what proves useful.
+The product owner wants to learn to use and coordinate agents effectively. This project is also the sandbox where we try coordination ideas in practice, one small experiment at a time, and keep only what proves useful.
 
 Actors we coordinate:
 
@@ -18,15 +18,15 @@ Questions we want answered:
 
 1. How to split work cleanly between supervisor, cloud agents, routines and local IDE agents.
 2. What is the smallest record that lets each side know what the other did, without adding bookkeeping the IDE agents already do in their docs.
-3. How much of the loop can run on a schedule without bothering Raimonds with approval prompts.
+3. How much of the loop can run on a schedule without bothering the product owner with approval prompts.
 
 ## Current v1 baseline (what Program 01 is testing)
 
 - **Folder naming:** numbered programs use `<NN>-<short-descriptive-slug>`; wider or non-sequential folders (like this one) have no numeric prefix.
 - **Simple checklist:** each program's `README.md` has one `## Checklist` split into `### IDE Agent` and `### Supervisor (Sofi & Co)`. Tick the box, optionally add a one-line note (commit SHA, blocker). No `status.md`, no logs.
-- **Self-contained `prompts/` files:** Raimonds hands one over with `@docs/programs/<NN>-<slug>/prompts/<file>.md`.
+- **Self-contained `prompts/` files:** The product owner hands one over with `@docs/programs/<NN>-<slug>/prompts/<file>.md`.
 - **5-skill IDE loop** as listed above; the IDE agents keep updating their own plan/review/execution docs as they already do.
-- **No push without Raimonds.** Local commits are fine.
+- **No push without the product owner.** Local commits are fine.
 
 Note: the "Programs" index in [`../README.md`](../README.md) still describes the earlier `status.md` protocol in places; the checklist approach above is the current one.
 

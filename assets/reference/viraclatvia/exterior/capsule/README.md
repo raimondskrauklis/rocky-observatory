@@ -2,7 +2,7 @@
 
 # exterior/capsule
 
-The white capsule that is the tunnel entrance (confirmed by Raimonds), sitting on the slab pad by the small dish.
+The white capsule that is the tunnel entrance (confirmed by the product owner), sitting on the slab pad by the small dish.
 
 Real-world reference from the VIRAC shoot (25-26 Sep 2026). Reference only: do not ship these files in the game. Machine-readable details are in the site-level `manifest.csv` / `manifest.json`.
 
