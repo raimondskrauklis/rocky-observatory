@@ -14,6 +14,7 @@ Planned layout: `apps/game-unity` (Unity 6.3 LTS / C#), `apps/web` (React + Type
 | **Orchestration** | [docs/agents/README.md](docs/agents/README.md) |
 | **Quick ref** | [docs/utils/CURSOR_AGENT_WORKFLOW.md](docs/utils/CURSOR_AGENT_WORKFLOW.md) |
 | **Bugbot (pre-push)** | [.cursor/BUGBOT.md](.cursor/BUGBOT.md) |
+| **Programs / handoff index** | [docs/programs/README.md](docs/programs/README.md) — poll: `grep -n '^- \[[ x]\]' docs/programs/*/README.md` |
 | **Roles + verbs** | [docs/agents/prompts/ROLES.md](docs/agents/prompts/ROLES.md) |
 
 Active LOOP program: see review-context SSOT → `active_program` (`null` when idle).
@@ -36,7 +37,7 @@ Not installed: `sentry-fix-issues` (no Sentry MCP yet), `staging-validation`.
 
 Re-audit: invoke `bootstrap-workflow` against `pack_source.path` (sibling `../agent-workflow`).
 
-**Default gate:** local Bugbot before every ship.
+**Default gate:** Bugbot runs once, immediately before the last push, and only when that program's last execution file says so. Not before each commit.
 
 **Scope:** manifest default is `docs/**` until application trees exist. Widen in `.revy/review-context.json` `programs[].scope` (then copy to `.agent/`) when a program needs `.agent/**`, `.cursor/**`, `apps/**`, or `infrastructure/**`.
 
