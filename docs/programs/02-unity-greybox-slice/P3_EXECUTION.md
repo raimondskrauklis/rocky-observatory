@@ -45,7 +45,7 @@ Do not ask Continue?. After each Deliverable, next heading. After the ship gate,
 
 **Files:** `Scripts/Player/Interactor.cs`, `Scripts/Systems/Switch.cs` (+ `.meta`), `Editor/GreyboxSceneBuilder.cs`, `Scenes/Greybox.unity`
 
-**Deliverable:** EditMode `Tests/EditMode/SwitchGatingTests.cs` passes, driving everything **through `Interactor`** with Sofi's feet at the smoke stand point (2.5, 0, −4.2) and the switch cube at (2.5, 1.6, −4.9) (call `Physics.SyncTransforms()` after placing objects):
+**Deliverable:** EditMode `Tests/EditMode/SwitchGatingTests.cs` passes, driving everything **through `Interactor`** with Sofi's feet at the smoke stand point (2.5, 0, −4.2) and the switch cube at (2.5, 1.6, −4.9) (call `Physics.SyncTransforms()` after placing objects). If physics queries return nothing in EditMode, move `SwitchGatingTests` to `Tests/PlayMode/` (same assertions, one `yield return new WaitForFixedUpdate()` after setup); do not weaken the test or bypass `Interactor`:
 
 - `Interactor` finds the `Switch` (it is the selected interactable);
 - with `requiresPluto` and Pluto 5 m away, interacting raises nothing (`SwitchFlippedRaised` false);
@@ -93,7 +93,7 @@ Pause LOOP only if a subphase above said Pause LOOP (migration).
 1. Branch — not main; the program's own `feat/02-unity-greybox-slice` (one program = one PR, D-006)
 2. Lint: `scripts/check.sh`, plus the recorded EditMode and PlayMode commands
 3. Phase gate above — green (run now, not remembered)
-4. Commit: `feat(02-unity-greybox-slice): P3 Sofi interaction and Pluto`. Stage explicitly: `apps/game-unity/Assets/_Game` (only `.cs`, `.unity`, `.mat`, `.asset`, `.meta`, removed `.gitkeep`), `apps/game-unity/README.md` if changed, `docs/programs/02-unity-greybox-slice/README.md`. Not `evidence.md`. After staging, `git diff --name-only -- apps/game-unity/Assets apps/game-unity/ProjectSettings` → no hits.
+4. Commit: `feat(02-unity-greybox-slice): P3 Sofi interaction and Pluto`. Stage explicitly: `apps/game-unity/Assets/_Game` (only `.cs`, `.unity`, `.mat`, `.asset`, `.meta`, removed `.gitkeep`), `apps/game-unity/README.md` if changed, `docs/programs/02-unity-greybox-slice/README.md`. Not `evidence.md`. After staging, `git diff --name-only -- apps/game-unity/Assets apps/game-unity/ProjectSettings` and `git ls-files --others --exclude-standard -- apps/game-unity/Assets apps/game-unity/ProjectSettings` → no hits.
 5. Do not push.
 6. Set the P3 row in `docs/programs/02-unity-greybox-slice/README.md` to done, with the commit SHA and the test counts from the results XML. This edit rides in the P4 commit.
 7. Open Next immediately.

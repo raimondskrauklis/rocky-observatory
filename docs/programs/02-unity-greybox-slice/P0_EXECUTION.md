@@ -99,7 +99,7 @@ test -d /Applications/Unity/Hub/Editor/6000.3.30f1/PlaybackEngines/WebGLSupport
 ~/.unity/bin/unity license --json | python3 -c 'import json,sys; assert json.load(sys.stdin)["data"]["total"] > 0, "no active Unity license"'
 ```
 
-If any line fails, apply the Blocked rule.
+If either install line fails, apply the Blocked rule. If only the license line fails, ask the product owner once whether Unity Hub shows an active Personal license (a Hub activation may not appear in the CLI list). On yes, record that in README Notes and continue to P0.2; the P0.2 log is then the deciding test (a licensing error there applies the Blocked rule). On no or no answer, apply the Blocked rule.
 
 ## P0.2 — Create the project in place
 

@@ -15,7 +15,7 @@ Do not ask Continue?. After each Deliverable, next heading. After the ship gate,
 - Shell setup (from P0): `U=apps/game-unity` and `UNITY=` from `ProjectVersion.txt`. `PR` = the PR number from the README Notes (P1). Owner/repo: `raimondskrauklis/rocky-observatory`.
 - Never push while Revy is `pending`, `in_progress`, or `queued` (D-007). Never force-push.
 - Bugbot runs once, immediately before this phase's push (D-008). It appears only in the ship gate.
-- **Re-verify rule:** any fix under `apps/game-unity/` re-runs the EditMode and PlayMode commands, the WebGL build, the size command, and the `?smoke=1` Chrome check before its push, and updates the README numbers in the same commit. A fix that touches a P5 doc re-runs `scripts/accept.sh` and commits the new `evidence.md`.
+- **Re-verify rule:** a fix to `GreyboxSceneBuilder.cs` first re-runs `Build()` and stages the regenerated `Greybox.unity` (otherwise `BuildWebGL()` ships the old scene). Any fix under `apps/game-unity/` then re-runs the EditMode and PlayMode commands, the WebGL build, the size command, and the `?smoke=1` Chrome check before its push, and updates the README numbers in the same commit. A fix that touches a P5 doc re-runs `scripts/accept.sh` and commits the new `evidence.md`.
 - `active_program` → `null` only after `gap-table.md` has no `fix now` row. Keep the 02 `programs[]` entry and `rule_packs_catalog`.
 - The "close Program" box is ticked only when `evidence.md` shows `Result: PASS` (`scripts/check.sh` enforces it). Human rows stay FAIL until the product owner's words are in `human-gates.md`; list them as blockers and do not write words for the product owner.
 - Do not merge the PR.
@@ -53,6 +53,7 @@ Do not ask Continue?. After each Deliverable, next heading. After the ship gate,
 ! grep -n 'fix now' docs/programs/02-unity-greybox-slice/gap-table.md
 scripts/accept.sh docs/programs/02-unity-greybox-slice   # → only human rows (AC5/10/11/12) may fail; each listed as a blocker or pending human
 git diff --name-only -- apps/game-unity/Assets apps/game-unity/ProjectSettings   # → no hits
+git ls-files --others --exclude-standard -- apps/game-unity/Assets apps/game-unity/ProjectSettings   # → no hits
 scripts/check.sh
 ```
 
@@ -66,7 +67,7 @@ scripts/check.sh
 4. Set the P6 execution row to done with the SHA of the last WHILE-loop push (the tip Revy approved; a commit cannot hold its own SHA).
 5. Re-run `scripts/accept.sh docs/programs/02-unity-greybox-slice` so `evidence.md` reflects the AC10/AC11 answers.
 6. Commit `feat(02-unity-greybox-slice): P6 idle review context`, poll Revy idle, push.
-7. Poll Revy once more until idle on the new tip. If it raises actionable findings, list them as follow-ups in the final report to the product owner (comment links). Do not reopen the WHILE loop, do not re-run Bugbot, and do not commit or push again for them.
+7. Poll Revy once more until idle on the new tip. If it raises actionable findings, reply once on each PR comment ("Follow-up after Program 02 close; not fixed on this PR") and list them as follow-ups in the final report to the product owner (comment links). Do not reopen the WHILE loop, do not re-run Bugbot, and do not commit or push again for them.
 
 **Files:** `.revy/review-context.json`, `.agent/review-context.json`, `.cursor/BUGBOT.md`, `docs/programs/02-unity-greybox-slice/README.md`, `docs/programs/02-unity-greybox-slice/human-gates.md` (only with the product owner's words), `docs/programs/02-unity-greybox-slice/evidence.md`
 
@@ -77,6 +78,7 @@ python3 -c 'import json; p=json.load(open(".revy/review-context.json")); assert 
 diff -q .revy/review-context.json .agent/review-context.json
 scripts/check.sh
 git status -sb | head -1   # → no "ahead"
+git status --short --untracked-files=all -- . ':!apps/game-unity/Library' ':!apps/game-unity/Logs' ':!apps/game-unity/Build'   # → no hits (only ignored files left)
 gh pr checks $PR 2>&1 | grep -iE 'revy'   # → not pending/in_progress/queued
 ```
 

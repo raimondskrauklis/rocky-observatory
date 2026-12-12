@@ -95,6 +95,7 @@ m1=$(cat $U/Assets/_Game/ScriptableObjects/GameEvents.asset.meta $U/Assets/_Game
 ```bash
 scripts/accept.sh docs/programs/02-unity-greybox-slice; grep -E '^\| AC7 \|.*\| PASS \|' docs/programs/02-unity-greybox-slice/evidence.md   # → prints the AC7 row
 git diff --name-only -- $U/Assets $U/ProjectSettings    # → no hits (evidence and tests rewrote nothing)
+git ls-files --others --exclude-standard -- $U/Assets $U/ProjectSettings    # → no hits
 ```
 
 **Phase gate:**

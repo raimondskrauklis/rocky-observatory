@@ -118,7 +118,10 @@ Then: write the `Build` and `BuildWebGL` lines into `apps/game-unity/README.md` 
 ```bash
 scripts/accept.sh docs/programs/02-unity-greybox-slice; grep -E '^\| AC3a \|.*\| PASS \|' docs/programs/02-unity-greybox-slice/evidence.md
 git diff --name-only -- $U/Assets $U/ProjectSettings $U/Packages    # → no hits (the evidence run rewrote nothing)
-``` Copy the byte count, the `real` time, the Unity patch, and "URP" or "Built-in (reason)" into README Notes from the command output. Over 5 MB (5242880): investigate and write what you found (D-024).
+git ls-files --others --exclude-standard -- $U/Assets $U/ProjectSettings $U/Packages    # → no hits (and created nothing)
+```
+
+Copy the byte count, the `real` time, the Unity patch, and "URP" or "Built-in (reason)" into README Notes from the command output. Over 5 MB (5242880): investigate and write what you found (D-024).
 
 ## P1.4 — Local server and Chrome
 

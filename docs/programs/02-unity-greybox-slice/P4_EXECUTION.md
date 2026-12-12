@@ -107,6 +107,7 @@ scripts/accept.sh docs/programs/02-unity-greybox-slice; true
 grep -cE '^\| (AC1|AC2|AC3a|AC3b|AC4|AC6|AC7|AC8a|AC8b|AC8c|AC9|REPO) \|.*\| PASS \|' docs/programs/02-unity-greybox-slice/evidence.md   # → prints 12
 grep -c 'pending: command not recorded' docs/programs/02-unity-greybox-slice/evidence.md   # → prints 0
 git diff --name-only -- $U/Assets $U/ProjectSettings    # → no hits once the P4 files are staged
+git ls-files --others --exclude-standard -- $U/Assets $U/ProjectSettings    # → no hits
 ```
 
 **Phase gate:**
