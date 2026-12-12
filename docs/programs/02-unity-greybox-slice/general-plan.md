@@ -162,7 +162,7 @@ Every phase ships the items that apply to it. They are not a later phase.
 - **Player settings:** apply the Q4 settings.
 - **Build command:** add `BuildWebGL()` to `GreyboxSceneBuilder.cs`. The build is a release build with Decompression Fallback **off** and output to `apps/game-unity/Build/WebGL/`. Record the exact `Unity -batchmode -quit -projectPath … -executeMethod … -logFile -` line. Batch runs fail while the Editor holds the project open; note that.
 - **Local server:** add `apps/game-unity/tools/serve_webgl.py`, about 30 lines of Python standard library. It binds to `127.0.0.1` only. It serves `*.br` with `Content-Encoding: br` and the right `Content-Type` (`application/wasm`, `application/javascript`, `application/octet-stream`). Load the build in desktop Chrome. [A] If Chrome refuses Brotli over `http://localhost`, keep the measured build as is, make a second playtest build with Decompression Fallback on, and record both sizes.
-- **Size:** measure the release build with `find apps/game-unity/Build/WebGL -type f -print0 | xargs -0 stat -f%z | awk '{s+=$1} END {print s}'`. That covers the whole output folder, including `index.html` and `TemplateData/`.
+- **Size:** measure the release build with `find apps/game-unity/Build/WebGL -type f -exec cat {} + | wc -c`. That covers the whole output folder, including `index.html` and `TemplateData/`.
 - **Out of scope:** gameplay, and the test command (P2).
 
 **Deliverables:**
@@ -170,7 +170,7 @@ Every phase ships the items that apply to it. They are not a later phase.
 - The size in bytes, build time, Unity patch, and URP-or-Built-in outcome are recorded in the README notes.
 - The steering criterion 4 settings are read from `ProjectSettings.asset` and recorded.
 - The build command is run green once and written in `apps/game-unity/README.md`.
-- `acceptance.sh`: AC3a `pending` is replaced with that build command, and the AC4 key names are checked against the generated `ProjectSettings.asset`. `scripts/accept.sh` → AC3a, AC3b, AC4 PASS.
+- `acceptance.sh`: AC3a `pending` is replaced with that build command, and AC4 `pending` is replaced with greps of the real keys and enum values in the generated `ProjectSettings.asset`. `scripts/accept.sh` → AC3a, AC3b, AC4 PASS.
 
 **Depends on:** P0.
 

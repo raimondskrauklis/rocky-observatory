@@ -112,7 +112,7 @@ Seen in the earlier full read but **line not captured [A — IDE must grep]**:
 | `create-execution-plan/SKILL.md:63` | "Lint (from backend/: `pipenv run ruff check --fix .` …)" | Same | Same |
 | `create-execution-plan/SKILL.md:139,149–153,170` | `python -m json.tool`, sample `"scope": ["backend/**"]`, `backend/...` | Sample content | Use `docs/**` sample; `python3 -m json.tool` is fine only if Python exists (**[A]**) |
 
-**Not leftovers — keep:** Revy / Bugbot / LOOP / ship gates (`create-execution-plan:29–31, 97–108`; `phase-execution`; `ship-changes`). This repo has `hosting.kind = github`, `integrations.revy: true` (`.agent/manifest.json`), and `AGENTS.md` requires local Bugbot before every ship. Only the *backend/frontend rule-pack mapping* and *pipenv/pytest* lines are foreign.
+**Not leftovers — keep:** Revy / Bugbot / LOOP / ship gates (`create-execution-plan:29–31, 97–108`; `phase-execution`; `ship-changes`). This repo has `hosting.kind = github`, `integrations.revy: true` (`.agent/manifest.json`), and `AGENTS.md` keeps local Bugbot (since 2026-12-12: once per program, immediately before the last push — D-008). Only the *backend/frontend rule-pack mapping* and *pipenv/pytest* lines are foreign.
 
 ### F3 — Review scope **[V]**
 

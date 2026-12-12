@@ -16,12 +16,10 @@ check  AC2  "16 runtime scripts + scene builder, each with .meta" \
          test -f $U/Assets/_Game/Editor/GreyboxSceneBuilder.cs || { echo 'no GreyboxSceneBuilder.cs'; exit 1; }
          for f in \$(find $U/Assets/_Game/Scripts $U/Assets/_Game/Editor -name '*.cs'); do test -f \"\$f.meta\" || { echo \"no meta: \$f\"; exit 1; }; done"
 pending AC3a "WebGL release build from the recorded batch command"                  # P1 fills: Unity -batchmode … -executeMethod GreyboxSceneBuilder.BuildWebGL
+# Portable byte count (wc -c works on macOS and Linux).
 check  AC3b "Compressed WebGL build < 10 MB (10485760 bytes)" \
-  sh -c "s=\$(find $B -type f -print0 | xargs -0 stat -f%z | awk '{s+=\$1} END {print s+0}'); echo \"\$s bytes\"; [ \"\$s\" -gt 0 ] && [ \"\$s\" -lt 10485760 ]"
-# AC4 key names are [A]; P1 checks them against the generated ProjectSettings.asset and fixes this row.
-check  AC4  "WebGL settings: Brotli, threading off, stripping High, heap 2048" \
-  sh -c "f=$U/ProjectSettings/ProjectSettings.asset
-         grep -qE 'webGLCompressionFormat: 0' \$f && grep -qE 'webGLThreadsSupport: 0' \$f && grep -qE 'webGLMemorySize: 2048|webGLMaximumMemorySize: 2048' \$f || { echo 'settings mismatch'; exit 1; }"
+  sh -c "s=\$(find $B -type f -exec cat {} + | wc -c | tr -d ' '); echo \"\$s bytes\"; [ \"\${s:-0}\" -gt 0 ] && [ \"\$s\" -lt 10485760 ]"
+pending AC4  "WebGL settings: WebGL2, Brotli, threading off, stripping High, heap 2048" # P1 fills: grep the real keys/enum values in ProjectSettings.asset
 human  AC5  "Manual Chrome playthrough (dated checklist in README notes)"
 pending AC6  "?smoke=1 success beacon and forced-failure beacon within 5 s"         # P4 fills: PlayMode smoke test command
 pending AC7  "EditMode + PlayMode tests green (tone, camera height, switch gating, light order)" # P2 fills; P3/P4 extend
