@@ -17,12 +17,12 @@ Tone guard (repo is public): the place is *broken, not ruined*; child-lens wonde
 ## Checklist
 
 ### IDE Agent
-- [ ] Draft `general-plan.md` (`create-general-plan`)
+- [x] Draft `general-plan.md` (`create-general-plan`)
 - [ ] Run `architecture-peer-review` (pass with `BLOCK: no`)
 - [ ] Draft execution plan(s) (`create-execution-plan`)
 - [ ] Run `phase-execution` and verify Bugbot clean
 - [ ] WebGL build loads in Chrome; `?smoke=1` beacons success; compressed size recorded (numbers in Notes)
-- **Notes / what's done:** _(date — one line, commit SHA if any, open questions)_
+- **Notes / what's done:** 2026-12-12 — `general-plan.md` drafted (P0–P6). It runs on branch `feat/01-docs-and-skills-align` in the same PR, per Raimonds. It accepts Q5, Q6, Q8–Q10, Q12–Q14, and Q16, and fixes the Q7 layout. The approved extras are `SmokeSteps.cs` and `Editor/GreyboxSceneBuilder.cs`. Unity is still not installed, so Q1 blocks P0. Q11, Q17, and Q20 are open. Supervisor ruling needed: steering says Bugbot before each commit, `AGENTS.md` says once before the last push, and the plan follows `AGENTS.md`.
 
 ### Supervisor (Sofi & Co)
 - [x] Draft `findings.md` and `steering.md` (2026-12-12)
