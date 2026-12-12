@@ -1,0 +1,13 @@
+# IDE integration and crash files written at the project root.
+# Library/, Temp/, Obj/, Logs/, Build/, Builds/, UserSettings/ are ignored by the repo .gitignore.
+*.csproj
+*.sln
+*.slnx
+.vs/
+.vscode/
+.idea/
+.vsconfig
+*.userprefs
+.utmp/
+mono_crash.*
+sysinfo.txt

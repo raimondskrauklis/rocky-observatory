@@ -8,8 +8,8 @@ U=apps/game-unity
 B=$U/Build/WebGL
 # Editor for AC3a/AC6/AC7. accept.sh runs a fresh bash, so the agent's shell UNITY is not inherited unless exported.
 UNITY=${UNITY:-/Applications/Unity/Hub/Editor/$(sed -n 's/^m_EditorVersion: //p' $U/ProjectSettings/ProjectVersion.txt 2>/dev/null)/Unity.app/Contents/MacOS/Unity}
-# Scope base for AC8c/AC9. P0 replaces this with the SHA Program 02 starts from (PR #2 also carries Program 01).
-BASE=${P02_BASE:-origin/main}
+# Scope base for AC8c/AC9: main at the Program 01 merge (PR #2), where Program 02's branch starts.
+BASE=${P02_BASE:-8792a463}
 
 check  AC1  "Unity 6000.3.x pinned" \
   grep -q '^m_EditorVersion: 6000\.3\.' $U/ProjectSettings/ProjectVersion.txt
@@ -32,7 +32,7 @@ absent AC8b "No art or audio files added under Art/ or Audio/" \
 absent AC8c "No image, model, or audio file added by this program" \
   sh -c "git diff --name-only --diff-filter=A $BASE...HEAD | grep -iE '\.(png|jpe?g|tga|psd|exr|hdr|fbx|obj|glb|gltf|blend|wav|mp3|ogg|m4a)$'"
 absent AC9  "Changes stay in scope (Unity app, this program, slice doc, review bookkeeping, repo checks)" \
-  sh -c "git diff --name-only $BASE...HEAD | grep -vE '^(apps/game-unity/|docs/programs/02-unity-greybox-slice/|docs/programs/01-docs-and-skills-align/|docs/game-design/greybox-slice.md|\.revy/review-context.json|\.agent/review-context.json|\.cursor/BUGBOT.md)'"
+  sh -c "git diff --name-only $BASE...HEAD | grep -vE '^(apps/game-unity/|docs/programs/02-unity-greybox-slice/|docs/game-design/greybox-slice.md|\.revy/review-context.json|\.agent/review-context.json|\.cursor/BUGBOT.md)'"
 human  AC10 "Commit per phase; Bugbot clean once before the last push; pushed on the product owner's word"
 human  AC11 "README checklist ticked; open D-rows re-listed or answered"
 human  AC12 "Feel gate: dark to light reads as wonder with a hint of spooky (D-031)"
