@@ -3,7 +3,7 @@
 # Program 02 — Unity Grey-Box Slice: steering
 
 **Owner:** Raimonds. **Written by:** supervisor (Grok Bot), 2026-12-12. **Evidence:** [findings.md](findings.md).
-Change this file only on Raimonds's word. The IDE agent never edits it; it records disagreement in the `README.md` checklist notes instead.
+Change this file only on Raimonds's word. (2026-12-12: Bugbot cadence and push rules updated on his word to match `AGENTS.md` and the shared PR #2.) The IDE agent never edits it; it records disagreement in the `README.md` checklist notes instead.
 
 ## Goal
 
@@ -28,7 +28,7 @@ A Unity 6.3 LTS **WebGL2** build of `docs/game-design/greybox-slice.md` exists i
 - Save/load, pause menu, settings, dialogue, story, scenes 0, 2–5.
 - The camera-mode decision (Program 07), art direction (Program 06), asset import (Program 05).
 - Editing `vision.md`, `docs/programs/README.md`, `.agent/manifest.json` (unless Raimonds approves the `test_commands` change in Q13), or anything outside this program's folder and `apps/game-unity/` — **except** the `greybox-slice.md` corrections in T8.
-- Pushing, opening PRs, enabling Git LFS, committing `Library/`, `Temp/`, `Logs/`, `UserSettings/`, `Build/` output.
+- Pushing without Raimonds's word, opening new PRs, enabling Git LFS, committing `Library/`, `Temp/`, `Logs/`, `UserSettings/`, `Build/` output.
 
 ## Locked decisions
 
@@ -42,7 +42,7 @@ Tone guard (public repo): *broken, not ruined*; child-lens wonder, slightly spoo
 - No secrets, personal data, or camera media in the client or the repo.
 - Facts are sourced or marked invented; scene-derived behaviour cites `01-power.md`, never copies story content into the slice.
 - Docs sync: whatever is added or renamed updates `apps/game-unity` README (create a short one if useful), `docs/game-design/greybox-slice.md`, and this program's README in the same commit.
-- Local Bugbot before each commit (`AGENTS.md`); **no push**.
+- Bugbot runs once, immediately before the last push, only when that execution file says so (`AGENTS.md`). Push only on Raimonds's word, on PR #2 with Program 01 (Raimonds, 2026-12-12).
 - Unity-specific: commit `.meta` files with their assets; never commit generated folders; scene and prefab serialisation stays text (Force Text) so diffs are reviewable [A].
 - Keep scripts small and boring; no frameworks, no DI containers, no third-party packages beyond Unity's own (Input System, Test Framework, URP).
 
@@ -83,7 +83,7 @@ Tone guard (public repo): *broken, not ruined*; child-lens wonder, slightly spoo
 7. Tests: EditMode tests pass for — tone buffer has `44100 × 0.5` (or the chosen rate × 0.5) samples, peak ≤ 1.0, first and last samples within 0.01 of 0, and a 440 Hz zero-crossing rate; camera world Y − feet Y = 1.0 ± 0.01; `Switch` with `requiresPluto=true` and Pluto far away does not fire its event; `LightSequence` turns lights on in list order with the configured delay (± 0.1 s in PlayMode or exact with a fake clock). The commands used are recorded.
 8. Hygiene: `git status --short` shows no `Library/`, `Temp/`, `Logs/`, `UserSettings/`, `Build/`; no file under `Assets/_Game/Art/` or `Audio/` other than `.gitkeep`/`.meta`; no image, model or audio file added by this program; `find apps/game-unity docs/programs/02-unity-greybox-slice -type f -exec perl -CSD -ne 'print "$ARGV:$.\n" if /\p{Cyrillic}/' {} +` → no hits.
 9. Scope check: nothing outside `apps/game-unity/`, `docs/programs/02-unity-greybox-slice/`, and the T8 doc corrections changed; `.agent/manifest.json` changed only if Raimonds approved Q13.
-10. `git log --oneline` shows local commits per phase; nothing pushed; local Bugbot clean before each commit.
+10. `git log --oneline` shows a local commit per phase; Bugbot clean once, immediately before the last push; pushed only on Raimonds's word.
 11. README checklist fully ticked, notes carry the numbers from criteria 3–7, and Q1, Q11, Q17, Q20 are re-listed as open or marked answered with Raimonds's words.
 12. **Human gate (Q20):** Raimonds plays the build and says the dark → light moment feels right. The program is not closed without that word.
 
@@ -93,5 +93,5 @@ Tone guard (public repo): *broken, not ruined*; child-lens wonder, slightly spoo
 - At start and end of every prompt: update the checklist in this folder's [README.md](README.md). Tick only your own boxes under **### IDE Agent** and rewrite the **Notes** line (date, one line, commit SHA, open questions). No `status.md` file, no log tables.
 - Blocked (typically Q1: no Unity)? Leave the box unticked, write one Notes line saying what you need and from whom, and stop. Do not stub Unity files by hand to get past it. Do not guess on Q1, Q11, Q17, Q20.
 - A routine can poll progress with: `grep -n '^- \[' docs/programs/02-unity-greybox-slice/README.md`.
-- Do not push. Raimonds decides.
+- Push only when Raimonds says so, on the existing PR #2. Never push while Revy is `pending` / `in_progress` / `queued`.
 

@@ -63,7 +63,7 @@ Contracts in the doc:
 - No Unity Hub, no Unity editor: `ls /Applications | grep -i unity` empty; `/Applications/Unity/Hub/Editor` missing; `find / -maxdepth 4 -iname "Unity*.app"` empty; no `~/Library/Application Support/Unity*`. (An editor could be elsewhere, but nothing is on standard paths.) → **Q1 is a hard prerequisite.**
 - Present: Google Chrome and Safari (`/Applications`); 604 GiB free disk; Cursor.
 - Git: branch `docs/readme-align`, uncommitted `.gitignore`, `assets/`, `docs/programs/…` changes belong to other work — Program 02 must not touch them.
-- `.agent/manifest.json`: `apps/game-unity/**` is an *available* scope but `default_scope` is `["docs/**"]`; `test_commands` is `{}`; its note says "Do not invent pipenv/ruff or Unity batch commands" and "pack ADAPT has no C# recipe". So Unity test/build commands must be **discovered and run green once**, then recorded — not guessed (Q13). The manifest's `hosting.note` still says "Private GitHub"; Raimonds confirmed the repo is **public** on 2026-12-12 — stale text, owned by Program 01 (Q18).
+- `.agent/manifest.json`: `apps/game-unity/**` is an *available* scope but `default_scope` is `["docs/**"]`; `test_commands` is `{}`; its note says "Do not invent pipenv/ruff or Unity batch commands" and "pack ADAPT has no C# recipe". So Unity test/build commands must be **discovered and run green once**, then recorded — not guessed (Q13). The manifest's `hosting.note` said "Private GitHub" when this was written; Program 01 P1 changed it to public (Q18, done).
 
 ## F5 — Platform constraints the slice must respect [V] (`docs/initial-planning/game-platform-base-plan_v2.1.md`)
 
@@ -155,7 +155,7 @@ Scene 2 (crossword lock, drive room, gallery) and Scene 0 (forest, dish, Puddle/
 | Q15 | Camera mode | **locked for this slice** | First-person at 1.0 m (slice line 12). The real camera decision (first-person vs low third-person) is **Program 07**; keep the rig a swappable child object |
 | Q16 | Fix the doc as we learn | proposed | At closeout the IDE agent edits `docs/game-design/greybox-slice.md`: 15 C# files (+ editor builder if kept), `SmokeSuccess` typo, tone trigger, resolved layout, camera rule, measured build size — and updates the programs index text that says "14 scripts" |
 | Q17 | Index overlap: `02-unity-baseline` + `03-greybox-slice` vs this single program (D11) | **open — Raimonds / index owner** | Proposal: Program 02 = baseline + greybox (baseline is its P0, too small to stand alone); index row 02 renamed `02-unity-greybox-slice`, row 03 retired or reused; Program 05 depends on 02 (and 04) |
-| Q18 | Manifest says "Private GitHub" (F4) | proposed — Program 01 | Not touched here; flagged so Program 01 fixes it |
+| Q18 | Manifest said "Private GitHub" (F4) | **done — Program 01** | `.agent/manifest.json` hosting note now says public (Program 01 P1) |
 | Q19 | Scene-1 extras (dish red light, lever-box lamp, hum, spider, dead-end cable, hold-to-interact) | **locked out** | Not in the slice; they belong to Programs 11/13 |
 | Q20 | "Done when… the creator feels something" (roadmap Phase 2) | **open — Raimonds** | Subjective gate: Raimonds plays the build and says whether dark → light reads as wonder-with-a-hint-of-spooky (not grim, not sterile). Closeout is blocked on this word |
 
