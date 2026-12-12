@@ -139,7 +139,7 @@ Phase **P0** of [`general-plan.md`](./general-plan.md). Baseline: [`findings.md`
 - item → **P1**
 
 ## P0.0 — Program PR review context
-**What:** `.revy/review-context.json` + `.cursor/BUGBOT.md`. One `programs[]` entry. `rule_packs` from scope (`apps/api` → `platform`+`backend`; `apps/web` → `platform`+`frontend`; both → all three; `apps/game-unity` / `tools/blender` / `docs/**` → `[]`). List pack files on `paths[]` (`description: "rules"`). Keep `rule_packs_catalog`. The entry lists three program docs. Do not ask which packs. Do not run Bugbot in P0.
+**What:** `.revy/review-context.json` + `.cursor/BUGBOT.md`. One `programs[]` entry. `rule_packs` from scope (`apps/api/**` → `platform`+`backend`; `apps/web/**` → `platform`+`frontend`; both → all three; `apps/game-unity/**` / `tools/blender/**` / `docs/**` → `[]`). List pack files on `paths[]` (`description: "rules"`). Keep `rule_packs_catalog`. The entry lists three program docs. Do not ask which packs. Do not run Bugbot in P0.
 **Files:** those two paths
 **Deliverable:** `python -m json.tool .revy/review-context.json`
 

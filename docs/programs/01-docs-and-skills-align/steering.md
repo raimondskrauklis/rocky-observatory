@@ -38,7 +38,7 @@ Carried from the findings registry — do not reopen: **Q1–Q8, Q11, Q12**. Ope
 - Facts are sourced or marked invented; scene-derived text uses the product owner's words verbatim where they exist.
 - Reference photos are vibe, not 1:1.
 - Docs sync: every moved or renamed thing updates `README.md` / `docs/game-design/README.md` / indexes in the same commit.
-- Local Bugbot before each commit (`AGENTS.md`); no push.
+- Bugbot runs once, immediately before the last push, only when that execution file says so (`AGENTS.md`, D-008); no push.
 - Review context and `README.md checklist` stay in step (`README.md checklist` rule 4/6 in [../README.md](../README.md)).
 
 ## Inputs to read, in order
