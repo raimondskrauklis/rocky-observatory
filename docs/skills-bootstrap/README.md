@@ -16,4 +16,4 @@ Install the sibling **agent-workflow** pack into this product repo (The Lost Obs
 
 **Re-audit triggers** — run `bootstrap-workflow` against `../agent-workflow` when any of these appear: `apps/*` trees (fill `test_commands`, switch `default_scope`), a Sentry MCP (`sentry-fix-issues`), or a pack version bump.
 
-**Hosting (2026-09-09):** Q2 (`hosting.kind = none`) was superseded by private GitHub `raimondskrauklis/rocky-observatory`. Q6 (Revy off) was superseded the same day: `integrations.revy: true`, skill `babysit-revy-pr`, SSOT `.revy/review-context.json`. Consumer GitHub steps: [docs/runbooks/github-revy.md](../runbooks/github-revy.md). The findings file below is the bootstrap-time baseline.
+**Hosting (2026-09-09):** Q2 (`hosting.kind = none`) was superseded by public GitHub `raimondskrauklis/rocky-observatory`. Q6 (Revy off) was superseded the same day: `integrations.revy: true`, skill `babysit-revy-pr`, SSOT `.revy/review-context.json`. Consumer GitHub steps: [docs/runbooks/github-revy.md](../runbooks/github-revy.md). The findings file below is the bootstrap-time baseline.

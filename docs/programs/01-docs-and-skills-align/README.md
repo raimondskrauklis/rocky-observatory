@@ -15,7 +15,7 @@ Linear order for `phase-execution`. Every phase is `Push: local` because this pr
 | Phase | File | Push | Status |
 |:---|:---|:---|:---|
 | P0 — Review context | [P0_EXECUTION.md](./P0_EXECUTION.md) | local | done |
-| P1 — Repo stays public | [P1_EXECUTION.md](./P1_EXECUTION.md) | local | pending |
+| P1 — Repo stays public | [P1_EXECUTION.md](./P1_EXECUTION.md) | local | done |
 | P2 — Handoff convention | [P2_EXECUTION.md](./P2_EXECUTION.md) | local | pending |
 | P3 — Planning skills | [P3_EXECUTION.md](./P3_EXECUTION.md) | local | pending |
 | P4 — Design docs match the RT-32 | [P4_EXECUTION.md](./P4_EXECUTION.md) | local | pending |

@@ -30,7 +30,7 @@
     "kind": "github",
     "pr_tool": "gh",
     "review_bot": "revy",
-    "note": "Private GitHub raimondskrauklis/rocky-observatory. Production Revy (revy.createit.digital) reviews PRs — same GitHub App as raimondskrauklis/revy (dogfood). Push when the user asks; do not open PRs unless asked. Never push while Revy is pending."
+    "note": "Public GitHub raimondskrauklis/rocky-observatory. Production Revy (revy.createit.digital) reviews PRs — same GitHub App as raimondskrauklis/revy (dogfood). Push when the user asks; do not open PRs unless asked. Never push while Revy is pending."
   },
   "test_commands": {},
   "review_context": {
