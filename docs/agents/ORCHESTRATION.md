@@ -6,18 +6,18 @@
 
 ---
 
-## Golden rule: local Bugbot before **every** ship
+## Golden rule: Bugbot once, before the last push
 
-Master **blocks run** until the gate is green.
+Master **blocks that push** until the gate is green. Earlier phases commit without Bugbot.
 
 ```text
-implement → tests → lint → phase gate → LOCAL BUGBOT → commit
+implement → tests → lint → phase gate → commit
   → local: next phase
   → first-push: push/PR if hosting allows
-  → batch: fetch review bot first when GitHub+Revy, then one push
+  → batch (last file): fetch review bot first when GitHub+Revy → Bugbot → one push
 ```
 
-**Cadence:** P0 local; P1 first-push; mid phases local; last batch. Bugbot every phase.
+**Cadence:** P0 local; P1 first-push; mid phases local; last batch. Bugbot only on that last file, immediately before its push. A last file with `Push: local` does not run Bugbot.
 
 **Closeout:** final phase = gap pass (`post-finish-gap-pass`) + doc sync — not optional.
 
@@ -37,8 +37,8 @@ On program switch: edit `.revy/review-context.json` first, copy to `.agent/revie
 |----|-------|
 | Read **only** current phase execution file | Re-read entire findings every subphase |
 | Deliverable green, then next heading immediately | Implement several subphases then test once |
-| Poll Bugbot (and Revy if applicable) until clean | Ask “Continue?” mid-LOOP |
+| Run Bugbot only when the current file's ship gate includes it | Ask “Continue?” mid-LOOP |
 | `feat/<topic>` from default branch | Implement on `main` / `master` |
 | Pause only after a migration subphase | Stop between ordinary subphases |
 
-**Sequential:** code complete → Bugbot → fix → re-Bugbot if blockers → push (when the ship gate says so).
+**Sequential:** code complete → commit. On the last file only, immediately before its push: Bugbot → fix → re-Bugbot if blockers → push.

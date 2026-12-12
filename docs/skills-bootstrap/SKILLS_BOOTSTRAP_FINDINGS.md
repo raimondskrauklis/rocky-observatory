@@ -4,7 +4,7 @@
 
 **Status:** baseline for the general plan — no implementation steps.
 
-**Verified against:** workspace root `/Users/raimonds.krauklis/projects/observatory`, sibling pack `/Users/raimonds.krauklis/projects/agent-workflow` (`d0f8027`), and `game-platform-base-plan.md`. There is no application tree and no database in this folder.
+**Verified against:** workspace root `~/projects/observatory`, sibling pack `~/projects/agent-workflow` (`d0f8027`), and `game-platform-base-plan.md`. There is no application tree and no database in this folder.
 
 ---
 
@@ -38,7 +38,7 @@ This directory is **not** a new git repo.
 
 | Signal | Value |
 |:---|:---|
-| Path | `/Users/raimonds.krauklis/projects/observatory` |
+| Path | `~/projects/observatory` |
 | Branch | `feat/ur-etl-weekly-ckan` tracking `origin/feat/ur-etl-weekly-ckan` |
 | `origin` | `git@github.com:raimondskrauklis/kp-platform.git` |
 | HEAD | `686b29d8` — `fix(ur-etl): reject empty live CKAN resource_name in YAML` |

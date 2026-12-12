@@ -11,7 +11,7 @@ All statements below are sourced. Source keys in brackets refer to `gallery.md`.
 - Coordinates: approx. 57.553 N, 21.855 E. Elevation about 20 m. [KM]
 - Operator: Engineering Research Institute VIRAC of Ventspils University of Applied Sciences. [V2]
 - Status today: **operational**. RT-32 is used for radio astronomy and European VLBI Network observations. [V2][EVN]
-- Soviet code name: **Zvyozdochka** (Звёздочка, "Little Star"); the town was called "Star" (Звезда). The road through the town was "Naberezhnaya" (Embankment). [V1][CW]
+- Soviet code name: **Zvyozdochka** ("Little Star"); the town was called "Star" (Zvezda). The road through the town was "Naberezhnaya" (Embankment). [V1][CW]
 - Local nicknames for RT-32: "Saturn", "the Big Dish", "THA 400". [V1]
 
 ## Instruments

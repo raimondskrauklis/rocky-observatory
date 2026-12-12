@@ -4,14 +4,15 @@
 
 ---
 
-## Four layers (don't mix them)
+## Five layers (don't mix them)
 
 | Layer | What | Where | Agent reads when |
 |-------|------|-------|------------------|
 | **1. Contract** | Locked decisions, phase scope, **ship gate** | The current `*_Pn_EXECUTION.md` | Implementing a phase |
 | **2. Process** | How to start a LOOP | `.cursor/skills/phase-execution` | User attaches a plan folder |
 | **3. Wiring** | Reviewers see the contract | `manifest.review_context.ssot`, `.cursor/BUGBOT.md` | First LOOP iteration; program switch |
-| **4. Evidence** | What we learned on a real PR | `docs/agents/dogfood/` (optional) | After push; before next phase |
+| **4. Evidence** | Acceptance re-run as commands | Program `acceptance.sh` → `scripts/accept.sh` → `evidence.md` ([Done is measured](../programs/README.md#done-is-measured)) | Closeout; supervisor close |
+| **5. Decisions** | Rules that outlive a program | [`docs/decisions.md`](../decisions.md) (`D-NNN`) | Planning; when a plan restates a rule |
 
 ---
 
@@ -20,13 +21,16 @@
 ```text
 Read ONLY this phase's execution file
         ↓
-FOR each subphase: implement → Deliverable green → next heading immediately
+FOR each subphase: implement → run Deliverable command → expected result → next heading immediately
         ↓
-Lint + phase gate + Bugbot CLOSE → commit
+Lint + phase gate (always scripts/check.sh) → commit
+        ↓
+last file: scripts/accept.sh → evidence.md → gap table
         ↓
 Push kind: local → next phase
            first-push → push/PR if hosting allows → next phase
-           batch → fetch review bot first when GitHub+Revy → one push
+           batch (last file) → fetch review bot first when GitHub+Revy
+             → Bugbot CLOSE → one push
         ↓
 next phase immediately (no “Continue?”)
 ```
@@ -52,6 +56,6 @@ next phase immediately (no “Continue?”)
 
 - Duplicate contract into `agents/` — point at program docs
 - Bloat root `AGENTS.md` — one workflow section; detail here
-- Push without local Bugbot
+- Run Bugbot before any push except the last one in the execution plan
 - Ask “Continue?” or end the turn mid-LOOP (except migration pause)
 - Assume GitHub / Revy / pipenv when the manifest says otherwise

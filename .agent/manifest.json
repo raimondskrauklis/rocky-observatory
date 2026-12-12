@@ -18,7 +18,7 @@
       "tools/**",
       "infrastructure/**"
     ],
-    "note": "No application lockfiles yet. test_commands stay empty until each app documents a real runner. Do not invent pipenv/ruff or Unity batch commands. Unity is a first-class scope; pack ADAPT has no C# recipe. When apps exist, re-run bootstrap-workflow to fill test_commands and switch default_scope to one primary app glob."
+    "note": "No application lockfiles yet. test_commands holds only the repo-wide scripts/check.sh (key \"**\") until each app documents a real runner; then add one entry per app glob. Do not invent pipenv/ruff or Unity batch commands. Unity is a first-class scope; pack ADAPT has no C# recipe. When apps exist, re-run bootstrap-workflow to fill test_commands and switch default_scope to one primary app glob."
   },
   "pack_source": {
     "kind": "sibling",
@@ -30,9 +30,11 @@
     "kind": "github",
     "pr_tool": "gh",
     "review_bot": "revy",
-    "note": "Private GitHub raimondskrauklis/rocky-observatory. Production Revy (revy.createit.digital) reviews PRs — same GitHub App as raimondskrauklis/revy (dogfood). Push when the user asks; do not open PRs unless asked. Never push while Revy is pending."
+    "note": "Public GitHub raimondskrauklis/rocky-observatory. Production Revy (revy.createit.digital) reviews PRs — same GitHub App as raimondskrauklis/revy (dogfood). Push when the user asks; do not open PRs unless asked. Never push while Revy is pending."
   },
-  "test_commands": {},
+  "test_commands": {
+    "**": "scripts/check.sh"
+  },
   "review_context": {
     "ssot": ".revy/review-context.json",
     "agent_mirror": ".agent/review-context.json",
@@ -83,7 +85,10 @@
     "index_doc": null,
     "memo_pattern": null,
     "template_pack_path": null,
-    "metrics_scripts": [],
+    "metrics_scripts": [
+      "scripts/check.sh",
+      "scripts/accept.sh"
+    ],
     "evidence_runbook": null
   }
 }

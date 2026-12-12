@@ -14,7 +14,7 @@ Do not copy kp-platform rules, Pipenv commands, or GitHub/Revy assumptions.
 - Identity — Keycloak at `auth.createit.digital` (Compose profile `identity`, off until a consumer exists)
 - Runtime — Docker Compose + host Nginx; DigitalOcean Managed PostgreSQL
 
-Follow lint and tests the repo actually has. Do not invent runners. Manifest `test_commands` is empty until apps exist.
+Follow lint and tests the repo actually has. Do not invent runners. Manifest `test_commands` holds only `scripts/check.sh` until apps exist (D-014 in `docs/decisions.md`).
 
 ## Collaboration
 
@@ -28,4 +28,4 @@ Follow lint and tests the repo actually has. Do not invent runners. Manifest `te
 
 ## Hosting
 
-Private GitHub `raimondskrauklis/rocky-observatory` (`hosting.kind = github`). Production Revy reviews PRs (same GitHub App as `raimondskrauklis/revy`). Push when the user asks. Do not open a PR unless asked. Never push while Revy is `pending` / `in_progress` / `queued`. Setup: `docs/runbooks/github-revy.md`.
+Public GitHub `raimondskrauklis/rocky-observatory` (`hosting.kind = github`). Production Revy reviews PRs (same GitHub App as `raimondskrauklis/revy`). Push when the user asks. Do not open a PR unless asked. Never push while Revy is `pending` / `in_progress` / `queued`. Setup: `docs/runbooks/github-revy.md`.

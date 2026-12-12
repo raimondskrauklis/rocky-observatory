@@ -104,7 +104,7 @@ Not fixed. The order and the places will move as the learning ladder settles.
 
 | Episode | Place (modelled on real artefacts) | What wakes | What Sofi learns |
 |:---|:---|:---|:---|
-| 1 | A small abandoned optical observatory | Power, dome, telescope, an old receiver | Dark and light; counting; patterns repeat |
+| 1 | The VIRAC RT-32 radio observatory, Latvia | Power, dish drive, receiver, antenna | Dark and light; counting; patterns repeat |
 | 2 | A radio telescope dish, long silent | The dish, the feed, the recorder | Sound and frequency; the same signal, heard differently |
 | 3 | A shut-down supercomputing centre | Cooling, racks, one job left unfinished | Storing, sorting, decoding; what a computer actually does |
 | 4 | A great mountain observatory | Mirrors, alignment, the sky at altitude | Optics; why bigger sees further; what stars are |
@@ -179,7 +179,7 @@ Release contract sketch (the GDD makes it precise):
 
 - One small location: the observatory and its immediate grounds.
 - Sofi walks, looks, interacts. Pluto flows, changes form, talks.
-- One restoration chain: power, dome, telescope, receiver.
+- One restoration chain: power, dish drive, receiver, antenna.
 - One basic or two, learned through the place: dark and light; counting; a pattern that repeats.
 - The signal is heard. Sofi and Pluto count it. They answer. Silence. One clear tone comes back, and it points somewhere.
 - Clear beginning, restoration, and pull. Roughly 10–15 minutes.

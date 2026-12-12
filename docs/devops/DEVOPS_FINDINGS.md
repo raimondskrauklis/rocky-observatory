@@ -4,7 +4,7 @@
 
 **Status:** baseline for the general plan. Foreign patterns distilled from Revy into [operations/](./operations/README.md) on 2026-09-09.
 
-**Verified against:** [game-platform-base-plan_v2.1.md](../../game-platform-base-plan_v2.1.md), [docs/devops/README.md](./README.md), repo tree (no `infrastructure/`, no droplets in-repo), and the Revy production deployment (`~/projects/revy` @ `bf39ce5`: `deploy/nginx/`, `deploy/keycloak/`, `deploy/env-examples/`, `.github/workflows/deploy.yml`, `docs/utils/CERTBOT_DIGITALOCEAN_DNS_RENEWAL.md`, `deploy-user-migration.md`, `DATABASE_CONNECTION_GUIDE.md`, `backend/app/core/auth.py`, `jwks.py`, `frontend/src/lib/keycloak.ts`). No live DigitalOcean inventory in this workspace.
+**Verified against:** [game-platform-base-plan_v2.1.md](../initial-planning/game-platform-base-plan_v2.1.md), [docs/devops/README.md](./README.md), repo tree (no `infrastructure/`, no droplets in-repo), and the Revy production deployment (`~/projects/revy` @ `bf39ce5`: `deploy/nginx/`, `deploy/keycloak/`, `deploy/env-examples/`, `.github/workflows/deploy.yml`, `docs/utils/CERTBOT_DIGITALOCEAN_DNS_RENEWAL.md`, `deploy-user-migration.md`, `DATABASE_CONNECTION_GUIDE.md`, `backend/app/core/auth.py`, `jwks.py`, `frontend/src/lib/keycloak.ts`). No live DigitalOcean inventory in this workspace.
 
 ---
 
@@ -103,7 +103,7 @@ Each stream becomes one general-plan phase (or a tight pair). Exact method for N
 | Q6 | Database | **locked** | DigitalOcean Managed PostgreSQL; not a production container. |
 | Q7 | Registry | **locked** | DigitalOcean Container Registry; pinned tags. |
 | Q8 | Foreign patterns | **resolved** | Distilled from Revy (`~/projects/revy`) into `operations/*.md` with per-file source + delta. Not pasted. |
-| Q9 | GitHub | **locked** (updated 2026-09-09) | Product remote is private `raimondskrauklis/rocky-observatory` (`hosting.kind = github`). Production Revy reviews PRs — same GitHub App as `raimondskrauklis/revy` (dogfood). Consumer setup: [docs/runbooks/github-revy.md](../runbooks/github-revy.md). DevOps runtime is DigitalOcean, not GitHub Actions. |
+| Q9 | GitHub | **locked** (updated 2026-09-09) | Product remote is public `raimondskrauklis/rocky-observatory` (`hosting.kind = github`). Production Revy reviews PRs — same GitHub App as `raimondskrauklis/revy` (dogfood). Consumer setup: [docs/runbooks/github-revy.md](../runbooks/github-revy.md). DevOps runtime is DigitalOcean, not GitHub Actions. |
 | Q10 | Staging DNS names | **deferred** (default proposed) | Not needed until the staging Droplet exists (Q3). Default: `staging.observatory.createit.digital` + `auth.staging.observatory.createit.digital`, one SAN cert on the staging Droplet. Confirm when that phase starts. |
 | Q11 | Launch Compose set | **locked** (plan v2.1, revised 2026-09-09) | `web`, `api`, `redis` (cache). Profile `identity`: `keycloak` — off (Q16). Profile `jobs`: broker Redis + Celery/Beat — off until a named task exists. Weekly Droplet backups on. |
 | Q12 | Port 80 / TLS challenge | **locked** (from Revy) | Certbot DNS-01 with the DigitalOcean plugin; port 80 closed in UFW and Cloud Firewall; no HTTP→HTTPS redirect exists, publish `https://` links only. |
@@ -145,6 +145,6 @@ Pass when each environment that this program claims to own has: SSH-key login, U
 
 ## References
 
-- [game-platform-base-plan_v2.1.md](../../game-platform-base-plan_v2.1.md) — topology, Nginx duties, container policy, security, docs list
+- [game-platform-base-plan_v2.1.md](../initial-planning/game-platform-base-plan_v2.1.md) — topology, Nginx duties, container policy, security, docs list
 - [docs/devops/README.md](./README.md) — program vs runbook split
 - [operations/README.md](./operations/README.md) — per-component specs distilled from Revy

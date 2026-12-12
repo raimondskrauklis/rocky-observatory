@@ -2,7 +2,7 @@
 
 # VIRAC — Sources and Images
 
-No images are stored here. Reference by URL. Source keys are used in `facts.md`.
+No images are stored here; reference by URL or see the local camera media in `assets/reference/viraclatvia/` (binaries ignored; README tracked). Source keys are used in `facts.md`.
 
 ## Sources
 

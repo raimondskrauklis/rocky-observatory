@@ -2,7 +2,7 @@
 
 # Operations — distilled from Revy, adapted for Observatory
 
-Source of truth for how each hosting component is set up **here**. Distilled from the working Revy deployment (`~/projects/revy`, `bf39ce5`) and rewritten for the Observatory topology in [game-platform-base-plan_v2.1.md](../../../game-platform-base-plan_v2.1.md).
+Source of truth for how each hosting component is set up **here**. Distilled from the working Revy deployment (`~/projects/revy`, `bf39ce5`) and rewritten for the Observatory topology in [game-platform-base-plan_v2.1.md](../../initial-planning/game-platform-base-plan_v2.1.md).
 
 Every file marks **verified in Revy** (running today) vs **new for Observatory** (Unity Web delivery, `web` image, Compose profiles, operator-only realm). Do not copy Revy hostnames, container names, or the `revy` realm.
 

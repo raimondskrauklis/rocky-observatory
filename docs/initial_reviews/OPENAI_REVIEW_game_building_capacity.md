@@ -32,7 +32,7 @@ Earlier wording could be read as "cut the backend because it is too much."
 
 That is not the point.
 
-Raimonds can implement and maintain Keycloak, Managed PostgreSQL, Redis, Celery, Nginx, and the droplet. That is not the constraint. He already owns that class of work.
+The product owner can implement and maintain Keycloak, Managed PostgreSQL, Redis, Celery, Nginx, and the droplet. That is not the constraint. The product owner already owns that class of work.
 
 They are later for a different reason: the first release does not need them for play, and the son's first job is not operating them. They stay in the architecture as real pieces, used when a real feature needs them (cross-device progress, purchases, moderation). They are not temporary toys, and they are not the first lesson.
 
@@ -67,8 +67,8 @@ Not a tour of the droplet.
 
 The capacity, in order:
 
-1. A loop he can press Play on, without containers.
-2. A public URL someone else can open, and a broken moment he sees with his own eyes.
+1. A loop the product owner can press Play on, without containers.
+2. A public URL someone else can open, and a broken moment the product owner sees first-hand.
 3. A version number, a rollback, and a reason those exist.
 4. A second small game that reuses the release path, not a new religion.
 5. Identity, cloud save, and money only when a feature cannot exist without them.
@@ -78,7 +78,7 @@ The production stack is the father's instrument. It becomes his instrument when 
 ## Lock
 
 - Value = game-building capacity. First game = proof, free, offline, public.
-- Keycloak and PostgreSQL: Raimonds can build and keep them. They wait for a feature, not for courage.
+- Keycloak and PostgreSQL: the product owner can build and keep them. They wait for a feature, not for courage.
 - Son's first job: the playable loop and the public link. Father's job: ops.
 - No platform product. No paywall on v1.
 - Money waits for a later game that matches a store, or for studio work under createit. Not for this foundation.

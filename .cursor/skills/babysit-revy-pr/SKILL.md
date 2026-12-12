@@ -2,8 +2,8 @@
 name: babysit-revy-pr
 description: >-
   Poll Revy PR check until idle (120s), fetch revybot comments, fix valid
-  findings, local Bugbot until clean, commit and push, loop until solved. Use
-  when user says babysit revy, fix revy on pr, revy poll loop, or /babysit-revy-pr.
+  findings, commit and push, loop until solved. Use when user says babysit
+  revy, fix revy on pr, revy poll loop, or /babysit-revy-pr.
 ---
 
 # Babysit Revy PR
@@ -32,7 +32,7 @@ If no Revy check row on the PR (app suspended), poll step is a no-op — still f
 - **In LOOP:** dedicated Revy execution phase in a batch-push program (`phase-execution` runs the `WHILE` from that file — primary path).
 - **Ad hoc:** user says *babysit revy*, *fix revy on pr*, *revy poll loop*, `/babysit-revy-pr`, or gives a PR number/URL with Revy follow-up.
 
-**Not** a substitute for local Bugbot before each commit in the LOOP. **Not** part of default one-shot `ship-changes` unless user asks.
+This loop does not run Bugbot. **Not** part of default one-shot `ship-changes` unless user asks.
 
 ---
 
@@ -46,12 +46,11 @@ Repeat until **no unresolved actionable Revy findings** remain **and** Revy chec
 3. Fetch Revy comments — see below
 4. Triage → fix valid findings only
 5. Lint + tests per manifest test_commands and program scope
-6. Local Bugbot (review-bugbot) until clean
-7. Commit + push (feature branch only; Revy idle first)
-8. Go to step 2 (Revy re-runs after push)
+6. Commit + push (feature branch only; Revy idle first)
+7. Go to step 2 (Revy re-runs after push)
 ```
 
-**Solved:** no open `revybot` inline threads/comments requiring code changes, Revy idle, local Bugbot clean.
+**Solved:** no open `revybot` inline threads/comments requiring code changes, Revy idle.
 
 **Stop early (report):** Revy suspended (no check row), user says stop, or only non-actionable INFO with explicit skip rationale.
 
@@ -122,14 +121,13 @@ Filter: `author.login` matches `revy`, `revybot`, `revybot[bot]`; skip `isResolv
 
 ---
 
-## Step 4–7 — Fix, gate, ship
+## Step 4–6 — Fix, gate, ship
 
 | Step | Rule |
 |------|------|
 | Triage | Fix valid bugs and pack anti-patterns on **touched files** (even unchanged lines). Skip file-wide restyle / ~150-line nits (state why). Prefer minimal diff. |
 | Lint | Per manifest `test_commands` — e.g. `backend_lint_fix` then `backend_lint`; `frontend_lint` when TS/TSX touched |
 | Tests | Targeted pytest / Vitest for touched modules; `backend_test` / `frontend_test` for broad regressions per scope |
-| Bugbot | Invoke **`review-bugbot`** on `uncommitted changes`; [VALIDATE → CLOSE](../../../docs/agents/prompts/OUTPUT_FORMAT.md); fix blockers; re-run until clean |
 | Commit | Plain message — no `--trailer`, no `Co-authored-by: Cursor` — e.g. `fix(line-count): address Revy findings on PR #<n>` |
 | Push | Feature branch only; **never** while Revy `pending` / `in_progress` / `queued` — see [ship-changes Revy gate](../ship-changes/SKILL.md#revy-gate-before-push) |
 
@@ -153,5 +151,5 @@ Final line: PR URL, last commit sha, Revy check status, open thread count.
 
 - Push while Revy is running.
 - Commit on `main` / `master` / default prod branch.
-- Push with open local Bugbot blockers.
+- Run Bugbot in this loop.
 - Empty commit unless re-triggering Revy after idle with no code changes (rare — see ship-changes).

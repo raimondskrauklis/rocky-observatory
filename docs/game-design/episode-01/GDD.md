@@ -12,9 +12,9 @@
 
 ### Summary
 
-Sofi saw aliens in a cartoon and wants to find one. She and Pluto arrive at a big telescope deep in a forest (VIRAC, Latvia). It is dark, dusty, and quiet except for one small ticking sound somewhere inside. She restores the power, opens the dome, wakes the telescope, and discovers that an old receiver left behind by someone before her is picking up a signal. The receiver clicks in a repeating pattern. Sofi counts it. Pluto hums it back to the sky as a tone. Silence. One clear tone comes back. Its pitch matches a number in the old notes — and the notes point to another place.
+Sofi saw aliens in a cartoon and wants to find one. She and Pluto arrive at a big radio dish deep in a forest (VIRAC, Latvia). It is dark, dusty, and quiet except for one small ticking sound somewhere inside. She restores the power, turns the dish, wakes the receiver, and discovers that an old receiver left behind by someone before her is picking up a signal. The receiver clicks in a repeating pattern. Sofi counts it. Pluto hums it back to the sky as a tone. Silence. One clear tone comes back. Its pitch matches a number in the old notes — and the notes point to another place.
 
-Roughly 10–15 minutes. Sofi starts knowing nothing about radio. She learns counting, shadows, and that telescopes are for looking at space. The facts underneath are real (she is at VIRAC). The wonder is hers.
+Roughly 10–15 minutes. Sofi starts knowing nothing about radio astronomy. She learns counting, shadows, and that big dishes listen to space. The facts underneath are real (she is at VIRAC). The wonder is hers.
 
 ## Release contract 0.1
 
@@ -37,12 +37,13 @@ The facts (coordinates, instruments, real history) live in `corpus/viraclatvia/`
 ```text
 Grounds        Gate → path → shed (generator) → main door (tall, heavy)
 Ground floor   Entrance hall → workshop (notes, diagrams, the receiver under a cloth)
-               → stair to the dome
-Dome           Telescope on its mount, dome shutter closed, control desk
-Roof / ledge   Reached by Pluto Ladder: the antenna the observer rigged
+               → stair to the dish gallery
+Dish gallery   The 32 m dish under the sky, control desk, the antenna the observer rigged
 ```
 
-Five spaces. All geometry present from the start; light states change as systems wake (`art-direction.md`, The transformation).
+Three spaces. All geometry present from the start; light states change as systems wake (`art-direction.md`, The transformation).
+
+*TBD — Program 08: scenes past the accepted opening (Scenes 0–2) will be crafted in Program 08.*
 
 ## Restoration chain
 
@@ -53,11 +54,14 @@ Four systems, in a fixed order the environment teaches. Each one changes the lig
 | # | System | The problem Sofi sees | Pluto's form | What wakes |
 |:---|:---|:---|:---|:---|
 | 1 | Power (`scenes/01-power.md`, accepted) | Generator room at the tower base; lever too high; one cut cable with a spider's web across the gap | Hand (pull the lever together), **Conductor** (pour a strand across the gap; the silver seam stays) | Lever box green; stair bulbs climb the tower one by one; one red light at the dish rim; low hum + first rhythm layer |
-| 2 | Dish drive (`scenes/02-dish.md`, accepted) | Drive room (visual only) and control room; the observer's computer wants a two-digit number hidden in a magazine crossword; artefacts help or kindly don't | Ladder (the hatch to the gallery); Pluto reads aloud for the first time | The 600-tonne dish turns; gear wall walks; Sofi watches from the gallery under the sky; strings enter |
-| 3 | Telescope | The telescope has no eyepiece; the observer's notes show a lens shape | Diagram (Pluto becomes the shape in the notes so Sofi understands), **Lens** (Pluto becomes the eyepiece) | Sofi sees the sky through it for the first time; the theme swells |
-| 4 | Receiver | Under a cloth in the workshop; it clicks faintly; the antenna on the roof is disconnected | Ear (make the faint click loud enough to follow), Ladder (roof), Conductor (reconnect antenna) | The receiver wakes and repeats a count. Score drops to almost nothing |
+| 2 | Dish drive (`scenes/02-dish.md`, accepted) | Drive room (visual only) and control room; the observer's computer wants a two-digit number hidden in a magazine crossword; artefacts help or kindly don't | Ladder (the hatch to the gallery); Pluto reads aloud for the first time | The 32 m dish turns; gear wall walks; Sofi watches from the gallery under the sky; strings enter |
+| 3 | Receiver | Under a cloth in the workshop; it clicks faintly; the antenna on the gallery is disconnected | Ear (make the faint click loud enough to follow), Ladder (gallery), Conductor (reconnect antenna) | The receiver wakes and repeats a count. Score drops to almost nothing |
 
-The order is enforced gently: the dome crank is visible from the start but unreachable in the dark; the telescope is visible but meaningless with the shutter closed; the receiver clicks from the start, but Sofi only follows the sound once the hall is lit and quiet enough.
+*TBD — Program 08: any systems past Scenes 0–2 will be crafted in Program 08.*
+
+The order is enforced gently: the dish is visible from the start but still in the dark; the receiver clicks from the start, but Sofi only follows the sound once the hall is lit and quiet enough.
+
+*TBD — Program 08: scene pacing and teaching beats past Scenes 0–2.*
 
 ## Learning beats
 
@@ -65,9 +69,11 @@ Two basics introduced, one reinforced (`episodes.md` rule).
 
 | Basic | Where | How it is taught (no text required) |
 |:---|:---|:---|
-| Dark and light | Systems 1, 2 | The same rooms, twice. Sofi names it: "It was dark. Now it's not." Shadows move when the dome opens |
+| Dark and light | Systems 1, 2 | The same rooms, twice. Sofi names it: "It was dark. Now it's not." Shadows move when the dish gallery lights up |
 | Counting | System 4, the signal | The receiver clicks in groups. Sofi counts aloud. The player repeats the count on Pluto |
 | A pattern repeats (reinforced) | Signal | The count comes again. And again. Pluto: "Then it starts again." |
+
+*TBD — Program 08: Lens form and sky-looking beats are deferred until later scenes are crafted.*
 
 The Lens form quietly seeds optics for Episode 4 without teaching it.
 
@@ -83,7 +89,7 @@ The heart of the episode. Every earlier system exists to make this room quiet en
    the receiver keeps repeating, patiently. No fail state.
 4. Pluto hums three tones to the antenna. 
 5. Silence. The score is gone. Room tone only. Long enough to feel it (target 4–6 s).
-6. One clear tone returns. Different timbre from Pluto. The dome lights respond faintly.
+6. One clear tone returns. Different timbre from Pluto. The dish lights respond faintly.
 7. Sofi: "It heard us."  Pluto, quietly: "Someone was here before us. They heard it too."
 8. The tone's pitch matches a number circled in the observer's notes on the desk, next to a direction: south.
 9. Sofi: "Where does it go? Can we go there?"  Cut to the version card. Episode ends.
@@ -98,7 +104,7 @@ None of this is required to finish. All of it rewards the patient player.
 - **Notes.** Six notes are placed. Pluto reads each aloud. Finding all six unlocks a seventh under the receiver cloth: the observer's last line.
 - **The scratched count.** Somewhere a wall has tally marks. A player who notices can count them before the receiver ever wakes; Sofi reacts if the player already knows the number.
 - **The second pattern.** After the returning tone, if the player waits instead of leaving, a second, longer count comes: a taste of Episode 2. Most players will never hear it. That is fine.
-- **Sky.** With the Lens, the player can look at the sky before the receiver is fixed. Nothing is required there; the constellations are simply there.
+- **Sky.** *TBD — Program 08.*
 
 ## Pluto forms in this episode
 
@@ -121,8 +127,8 @@ The score follows restoration (`vision.md`, Audio is a design input).
 | Room tone / ambient | Start | Loop, mono, low bitrate |
 | Quiet piano motif | Start | Sparse; the loneliness |
 | Low hum + rhythm | Power | |
-| Strings | Dome | |
-| Full theme | Telescope | |
+| Strings | Dish drive | |
+| Full theme | Receiver | |
 | Silence | Signal event step 5 | Score stops; only room tone |
 | One clear tone | Step 6 | Synthesised, not a file |
 | Unresolved phrase | Ending | Short; the pull |
@@ -135,9 +141,9 @@ Per class budgets from `art-direction.md`; pipeline from `asset-pipeline.md`.
 
 | Class | Assets |
 |:---|:---|
-| Environment modules | Wall, floor, ceiling, stair, dome ring segment, dome shutter segment, path, gate, ground |
-| Set pieces | Generator, control desk, workbench, telescope mount, receiver, antenna rig |
-| Hero props | Telescope tube |
+| Environment modules | Wall, floor, ceiling, stair, path, gate, ground |
+| Set pieces | Generator, control desk, workbench, receiver, antenna rig |
+| Hero props | TBD — Program 08 (the generator stays a set piece; it is not a hero prop) |
 | Small props | Switch, lever, hand-crank, cable ends, cloth, lamp, notes (6 + 1), mug, tally marks decal |
 | Characters | Sofi; Pluto base + 10 form meshes or morphs |
 | Sky | Skybox or star field (decision in `art-direction.md`) |
@@ -169,6 +175,6 @@ Anything the count-and-answer puzzle does not need
 
 - Three or four clicks in the base count.
 - Voice lines recorded, or text plus tone, for 0.1.
-- Whether the dome opens before or after the telescope gets its Lens (current order: dome first, so moonlight motivates looking).
+- Whether Scene 0 or a later scene introduces the dish gallery.
 - How Sofi arrived: shown in a short opening, or simply present at the gate.
 - Whether the seventh note reveals anything about Pluto (proposed: no; keep it about the observer).

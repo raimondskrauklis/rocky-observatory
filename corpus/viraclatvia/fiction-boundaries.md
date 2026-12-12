@@ -8,7 +8,7 @@ What the game keeps real, what it changes, what it invents. Any agent writing a 
 
 **Tone rules (from the creative director):**
 
-- No Cyrillic on screen. "Little Star" appears in the game's language (Latvian build: "Zvaigznīte"), never as Звёздочка.
+- Never Cyrillic — not on screen, not in any file (D-017). "Little Star" appears in the game's language (Latvian build: "Zvaigznīte"); the original name is only ever transliterated (Zvyozdochka).
 - No Soviet nostalgia. The military past is a fact in the notes, not an aesthetic.
 - No Chernobyl comparisons, no disaster imagery. Spooky is allowed and positive: cobwebs, spiders, moths at a lamp, an owl, wind in a broken window. Never dread.
 - The place is broken, not ruined. Everything can be fixed. That is the point.

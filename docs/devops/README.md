@@ -2,7 +2,7 @@
 
 # DevOps program
 
-DigitalOcean hosting for Observatory: droplets, host Nginx, domains, TLS, firewall, container registry, Compose deploy. Product topology is locked in [game-platform-base-plan_v2.1.md](../../game-platform-base-plan_v2.1.md). This folder is the **program**. Living how-to lives under `docs/runbooks/`.
+DigitalOcean hosting for Observatory: droplets, host Nginx, domains, TLS, firewall, container registry, Compose deploy. Product topology is locked in [game-platform-base-plan_v2.1.md](../initial-planning/game-platform-base-plan_v2.1.md). This folder is the **program**. Living how-to lives under `docs/runbooks/`.
 
 **Provider:** DigitalOcean. **Not** Terraform, Kubernetes, or CDN (game plan: out of current scope).
 
@@ -62,7 +62,7 @@ Game plan also requires `docs/runbooks/deploy.md`, `rollback.md`, `restore.md`, 
 - Host Nginx and UFW stay on the Droplet; app processes stay in Compose.
 - PostgreSQL is DigitalOcean Managed — not a Droplet Postgres container in production.
 - Offline play is a product contract; hosting work must not make the game require the API to start.
-- Product git is private GitHub `raimondskrauklis/rocky-observatory` (`hosting.kind = github`). Revy reviews PRs (same production App as `raimondskrauklis/revy`). Setup: [github-revy.md](../runbooks/github-revy.md). DevOps runtime is DigitalOcean — do not copy kp-platform GitHub Actions.
+- Product git is public GitHub `raimondskrauklis/rocky-observatory` (`hosting.kind = github`). Revy reviews PRs (same production App as `raimondskrauklis/revy`). Setup: [github-revy.md](../runbooks/github-revy.md). DevOps runtime is DigitalOcean — do not copy kp-platform GitHub Actions.
 
 ---
 

@@ -23,3 +23,26 @@ Build/
 Builds/
 UserSettings/
 sidecar/
+
+# Local reference media: track READMEs only. Camera media and manifests stay local.
+# Manifests carry original file names, capture times and people-in-frame flags; the repo is public.
+# Remove the two manifest lines only after the product owner accepts or strips those columns.
+assets/reference/**/manifest.csv
+assets/reference/**/manifest.json
+assets/reference/**/_rejected/
+assets/reference/**/*.HEIC
+assets/reference/**/*.heic
+assets/reference/**/*.MOV
+assets/reference/**/*.mov
+assets/reference/**/*.MP4
+assets/reference/**/*.mp4
+assets/reference/**/*.JPG
+assets/reference/**/*.jpg
+assets/reference/**/*.JPEG
+assets/reference/**/*.jpeg
+assets/reference/**/*.PNG
+assets/reference/**/*.png
+assets/reference/**/*.WAV
+assets/reference/**/*.wav
+assets/reference/**/*.M4A
+assets/reference/**/*.m4a

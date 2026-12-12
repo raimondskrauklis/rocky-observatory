@@ -103,7 +103,7 @@ Before writing briefs for the whole episode, we make one real asset through the 
 
 ### What it contains
 
-- One Astra brief: the telescope tube (hero prop) from `episode-01/GDD.md`.
+- One Astra brief: the Scene 1 generator (hero prop / set piece, ≤ 3,000 tris) from `episode-01/GDD.md`. It is a template slot: the class line stays a template, and the example must not change the set-piece scene budget.
 - One `bpy` script, run headless, validated against the budget.
 - One `.blend` and one `.glb` output, checked and imported into Unity.
 - One provenance record in `manifest/`.
@@ -123,7 +123,7 @@ Before writing briefs for the whole episode, we make one real asset through the 
 
 ### Done when
 
-The telescope tube sits in the grey-box room from Phase 2. It is in budget, its provenance record exists, and the creator says the scale and silhouette are right.
+The Scene 1 generator sits in the grey-box room from Phase 2. It is in budget, its provenance record exists, and the creator says the scale and silhouette are right.
 
 ## Phase 4 — Finish the GDD
 

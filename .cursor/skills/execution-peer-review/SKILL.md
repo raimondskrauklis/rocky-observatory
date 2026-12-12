@@ -178,19 +178,21 @@ If a file is clean: `**Pn — no gaps found.**` + one line verified.
 | **Out of scope** lists later phases | |
 | **3–6 subphases** (flag if >8) | |
 | Each subphase: `**What**` / `**Files**` / `**Deliverable**` — **no** `**Stop:**` / “do not start Pn+1” (except `Pause LOOP` on a migration subphase) | |
-| **Deliverable** includes verify command or concrete assertion | |
-| **Phase gate** — copy-paste `pytest` / `npm test` block | |
-| **`LOOP ship gate` inlined** — full Bugbot REPEAT (not “run Bugbot”); not “see README” / “see skill” | |
-| **Bugbot** — `REPEAT until CLOSE` in this file | |
+| **Deliverable** is a command + expected result (`→ exit 0`, `→ no hits`, `→ prints N < X`), a dated manual line, or a `human-gates.md` row — never "works" / "looks right" | |
+| Subphases that discover a command replace the matching `pending` row in `acceptance.sh` | |
+| **Phase gate** — copy-paste the manifest `test_commands` for the changed scope, always including `scripts/check.sh` | |
+| **`LOOP ship gate` inlined** — full gate in the file, not “see README” / “see skill” | |
+| **Bugbot** — absent on every file except the last; that file has one `REPEAT until CLOSE` immediately before its push. A last file with `Push: local` has no Bugbot block | |
 | **Push policy** — header `Push:` is `local` / `first-push` / `batch`; ship gate matches; P0 local; P1 first-push; last is batch | |
 | **Revy** — `first-push` does not drain comments; `batch` fetches **before** push + WHILE after | |
-| **P0.0** — `rule_packs` + pack `paths[]` (`description: "rules"`) match `scope`; `rule_packs_catalog` kept; Bugbot three program docs only | |
+| **P0.0** — `rule_packs` + pack `paths[]` (`description: "rules"`) match `scope`; `rule_packs_catalog` kept; the entry lists three program docs; P0 does not run Bugbot | |
 | **Migration** subphase flagged + handwritten-only + Pause LOOP if Alembic | |
 | **Human gate** if spike/ops/sign-off | |
 | **Next** → following execution file | |
 | No TBD / no open options / no “choose A or B” | |
 | FE phase has frontend gate when `frontend/` touched | |
-| **Closeout** — last file is `batch` with gap table + doc sync + `active_program` clear, unless general plan already split Revy/doc/gap | |
+| **Closeout** — last file is `batch` with evidence run (`scripts/accept.sh` → `evidence.md`) + gap table + doc sync + `active_program` clear, unless general plan already split Revy/doc/gap | |
+| Global rules cited as `D-NNN`, not restated beyond the pasted ship gate | |
 
 ---
 
@@ -201,8 +203,9 @@ If a file is clean: `**Pn — no gaps found.**` + one line verified.
 - APIs, services, models, hooks, components match real names.
 - Test paths in **Deliverable** / phase gate exist or named **new** in subphase.
 - Flag stale line numbers, renamed symbols, wrong module paths.
+- Run every Deliverable command that can run today (greps, `scripts/check.sh`, JSON checks). One that cannot succeed even after the subphase is a finding.
 
-Mark **verified** (with path) vs **assumption** if not read.
+Mark **verified** (with path or command output) vs **assumption** if not run or read.
 
 ---
 

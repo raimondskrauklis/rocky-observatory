@@ -33,6 +33,7 @@ The roadmap runs lock the world → lock the look → grey-box slice → art and
 | [`docs/devops/`](docs/devops/) | Hosting operations: droplet, DNS, TLS, Nginx, registry, deploy. |
 | [`docs/agents/`](docs/agents/) | How agents and humans work in this repo. |
 | [`.cursor/skills/craft-scene/`](.cursor/skills/craft-scene/) | The creative producer's workflow for crafting scenes. Agents and humans follow the same process. |
+| [`assets/reference/`](assets/reference/) | Real-world reference photos and video, organised by corpus slug. Camera binaries stay ignored; only text READMEs are tracked. Start with [`assets/reference/viraclatvia/README.md`](assets/reference/viraclatvia/README.md). |
 
 ## What's not here yet
 

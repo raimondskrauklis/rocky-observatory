@@ -1,10 +1,10 @@
 ---
 name: create-findings
 description: >-
-  Investigate a feature/problem against the real codebase, DB, and docs, then
-  write a concise findings doc that becomes the baseline for a general plan. Use
-  when the user asks to research a topic, make findings, or scope new work
-  before planning.
+  Investigate a feature/problem against the real codebase, docs, assets, and
+  corpus, then write a concise findings doc that becomes the baseline for a
+  general plan. Use when the user asks to research a topic, make findings, or
+  scope new work before planning.
 ---
 
 # Create Findings
@@ -18,17 +18,17 @@ When the user needs more than a gap inventory, the same doc may also carry **adv
 ## Process
 
 1. Read `.cursorrules`.
-2. Investigate: **codebase + DB (`docs/DATABASE_CONNECTION_GUIDE.md`) + relevant docs**. Newer docs win, but **always verify against code** — docs go stale. Cite `file.py:line`, migrations, MV names.
+2. Investigate: **codebase + docs + assets + corpus**. Newer docs win, but **always verify against code/assets** — docs go stale. Cite `path:line`, the Unity LTS pin, manifests, or asset provenance.
 3. **Discuss decisions one at a time in chat. Push back; don't agree by default.** Don't poll uselessly.
 4. **Ground every claim.** Mark **verified** (with path) vs **assumption**. Never assert a "current behavior" you haven't read.
-5. Bake in **build principles**: real data only / **no fallbacks/imputation**; **never mislead** (precise or N/A); full **lineage/transparency** where the product needs it; **no corner-cutting** (fix shared infra so all consumers benefit); reuse math, don't fork.
+5. Bake in **build principles**: preserve offline play unless the change explicitly modifies that contract; **never mislead** (precise or N/A); full transparency where the product needs it; **no corner-cutting** (fix shared infra so all consumers benefit); do not trust client-submitted competitive, financial, or entitlement state; do not put secrets in the Unity client.
 6. Keep it living — update as decisions resolve. Record every **exclusion + coverage**.
 
 ## File
 
-`docs/<area>/<TOPIC>_FINDINGS.md`.
+Default: `docs/programs/<NN>-<slug>/findings.md`.
 
-Use `docs/<area>/<topic>/` + `README.md` when the topic is large, multi-phase, or will spawn several related docs — not only for one product vertical.
+The legacy `docs/<area>/<TOPIC>_FINDINGS.md` path is still valid **only** for `docs/devops/`. Use `docs/<area>/<topic>/` + `README.md` when the topic is large, multi-phase, or will spawn several related docs — not only for one product vertical.
 
 ## Structure (drop sections that don't apply)
 
@@ -37,13 +37,14 @@ Use `docs/<area>/<topic>/` + `README.md` when the topic is large, multi-phase, o
 - **What exists vs genuinely new** — inventory with **reuse caveats / traps** (stale filters, wrong grain, scope coupling).
 - **Catalog** — capabilities, screens, jobs, or workstreams; each with rationale (domain or literature basis) and exact method. For large programs, split into **phases or tracks** with verification gates — labels should match the topic, not a fixed template.
 - **Advice / options** *(optional)* — recommended path, alternatives, defer/reject — when the ask is directional, not only descriptive.
-- **External research / patterns** *(optional)* — outside methods or prior art; explicit **adopt / defer / reject** for this project.
+- **External research / patterns** *(optional)* — outside methods or prior art; explicit **adopt / defer / reject** for this project. May include handoff-style external research notes.
 - **Data scope & exclusions** — universes, what's excluded (compute-time vs filter-late), why.
 - **Edge cases** — the hard things, named, not swallowed.
-- **Decisions registry** — table: `Q# | question | status | resolution`. One source of truth.
+- **Decisions registry** — table: `Q# | question | status | resolution`, program-local. Before adding a row, check [`docs/decisions.md`](../../../docs/decisions.md): if a global `D-NNN` already settles it, cite the D-ID instead of restating it. If a locked row will bind later programs, add it to `docs/decisions.md` as the next `D-NNN` and cite that ID here.
 - **Parking lot** — open items + **Phase-0 prerequisites** (foundation/shared-infra repairs).
 - **Devil's advocate** — what would undermine this.
-- **Experiment / verification** — pass/fail outputs to measure, not just wall-clock.
+- **Experiment / verification** — pass/fail outputs to measure, not just wall-clock. Write each as a runnable command (see *Evidence* below).
+- **Evidence commands** — the commands that re-prove every **verified** claim above, so a reviewer re-runs instead of re-reading.
 - **References** — code paths, docs, literature.
 
 ## Rules
@@ -52,3 +53,7 @@ Use `docs/<area>/<topic>/` + `README.md` when the topic is large, multi-phase, o
 - Reconcile contradictions before declaring baseline-ready; run a peer-review pass (`architecture-peer-review`).
 - Verify, don't trust. The biggest risk is a confident stale claim.
 - Do not force every section or a subfolder — use what fits the topic's size and shape.
+- **Every claim carries a command or `path:line`.** Otherwise mark it `[A]` (assumption).
+- **Steering acceptance criteria are measurable** ([`docs/programs/README.md` § Done is measured](../../../docs/programs/README.md#done-is-measured)): each is a `check` (exit 0), `absent` (grep prints nothing), or `human` (the product owner's word). Draft `acceptance.sh` in the program folder alongside `steering.md`; use `pending` for commands that do not exist yet (for example, the Unity batch test command), and name the phase that must fill them in.
+- One program = one branch = one PR (`D-006`). Full path for numbered programs (`D-009`).
+- `scripts/check.sh` green before handing over.

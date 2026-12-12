@@ -37,13 +37,13 @@ This is the same posture the platform takes toward everything deployable: versio
 tools/blender/
 ├── BLENDER_VERSION
 ├── briefs/                     # one .md per asset: the brief given to Astra
-│   └── hero_telescope.md
+│   └── scene01_generator.md
 ├── scripts/                    # one .py per asset (or per family), bpy
-│   └── hero_telescope.py
+│   └── scene01_generator.py
 ├── lib/                        # shared bpy helpers: materials, naming, export, validation
 ├── validate.py                 # headless: opens output, measures budgets, writes report
 └── manifest/                   # one .json per asset: provenance record
-    └── hero_telescope.json
+    └── scene01_generator.json
 
 apps/game-unity/Assets/_Game/Art/
 ├── Models/<class>/             # .glb outputs (LFS)
@@ -58,16 +58,16 @@ Hand-edited `.blend` files are allowed but change the rules: see *Regeneration r
 Every asset starts with a brief. Astra receives the brief plus `art-direction.md` and the shared `lib/` helpers.
 
 ```text
-Asset:          hero_telescope
-Class:          hero prop            → triangles ≤ 8,000; textures ≤ 1×2048² or 2×1024²; materials ≤ 3
+Asset:          scene01_generator
+Class:          set piece           → triangles ≤ 3,000; textures ≤ 1×1024²; materials ≤ 2
 Episode:        01
-Purpose:        The observatory's main instrument. Rotates on the mount (pivot at mount axis).
-Silhouette:     Long tube, counterweight, fork mount. Readable from Sofi's eye height (1.0 m).
-Scale:          Tube 4.5 m long, 0.6 m diameter. 1 unit = 1 m.
-States:         Dead (dusty, matte) / Alive (same geometry; lighting does the change).
-Parts (named):  Telescope_Tube, Telescope_Mount, Telescope_Counterweight, Telescope_Eyepiece
-Origin:         At mount rotation axis.
-Materials:      mat_brass_worn, mat_paint_cream, mat_glass_dark  (from lib)
+Purpose:        The generator Sofi restores in Scene 1. Sits in a small shed at the tower base.
+Silhouette:     Boxy diesel generator on a skid frame,readable from Sofi's eye height (1.0 m).
+Scale:          1.2 m wide, 0.8 m deep, 1.0 m tall. 1 unit = 1 m.
+States:         Dead (dusty, matte) / Alive (same geometry; small emissive panel lights up).
+Parts (named):  Generator_Body, Generator_Panel, Generator_CableEnd, Generator_Skid
+Origin:         On the skid base, centred.
+Materials:      mat_paint_cream, mat_rust_worn  (from lib)
 Export:         GLB, +Y up, apply modifiers, no cameras/lights, no hidden geometry.
 Must not:       Exceed budget; use textures outside the shared atlas without approval; include text.
 Reference:      [words or image paths — inspiration, not copying]
@@ -105,17 +105,17 @@ Copied into `validate.py` as assertions; kept here so humans can read it.
 
 ```json
 {
-  "asset": "hero_telescope",
-  "class": "hero",
+  "asset": "scene01_generator",
+  "class": "set_piece",
   "episode": "01",
-  "brief": "tools/blender/briefs/hero_telescope.md",
-  "script": "tools/blender/scripts/hero_telescope.py",
+  "brief": "tools/blender/briefs/scene01_generator.md",
+  "script": "tools/blender/scripts/scene01_generator.py",
   "script_sha256": "…",
   "blender_version": "5.2.1",
   "authored_by": "GPT Astra via Codex, session <id or date>",
   "reviewed_by": "<name>",
   "date": "2026-…",
-  "measured": { "triangles": 6120, "textures": 1, "materials": 3, "glb_bytes": 412000 },
+  "measured": { "triangles": 2400, "textures": 1, "materials": 2, "glb_bytes": 180000 },
   "hand_edited": false,
   "license": "original — this project"
 }

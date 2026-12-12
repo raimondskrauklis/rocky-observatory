@@ -17,23 +17,28 @@ A general plan = **phases and their goals/deliverables**. **NOT execution** (no 
 2. **Phase 0 = foundations/prerequisites** — shared-infra repairs, enums, schema, anything every later phase depends on. Schedule first; never discover mid-build.
 3. Order phases **on evidence**. If cost/feasibility is unknown, put an **experiment/spike phase early**. Many phases is fine; group into **waves** if needed — never a v1/v2 split.
 4. Carry findings decisions as **locked**. The only open items are calibration (numbers from experiment). Don't re-open direction.
+5. Cite global decisions by ID (`D-NNN` from [`docs/decisions.md`](../../../docs/decisions.md)); do not restate workflow rules (push, Bugbot cadence, review context). Link `AGENTS.md` instead.
+6. Map every steering acceptance criterion to the phase that proves it. Every `pending` row in `acceptance.sh` names the phase that replaces it with a real command.
+7. One program = one branch = one PR (`D-006`). The last phase runs `scripts/accept.sh` and commits `evidence.md` (`D-013`).
 
 ## File
 
-`docs/<area>/<TOPIC>_GENERAL_PLAN.md`.
+Default: `docs/programs/<NN>-<slug>/general-plan.md`.
+
+The legacy `docs/<area>/<TOPIC>_GENERAL_PLAN.md` path is still valid **only** for `docs/devops/`.
 
 ## Phase format (one tight block each)
 
 - **Goal** — one line.
 - **Scope** — in / out.
-- **Deliverables** — the outcomes (not the steps).
+- **Deliverables** — the outcomes (not the steps). Each is checkable: a command with its expected result, a dated manual observation, or the product owner's word. Name the steering criterion (`AC<n>`) it proves.
 - **Depends on** — prior phase(s).
 
 ## Cross-cutting (state once as first-class, woven through every phase)
 
-**Lineage/explainability, coverage + exclusion surfacing, visualization, i18n (EN+LV), unit tests** are not a final phase — each phase ships them. Call this out explicitly; when findings require it, prioritize visualization + full lineage + user-facing explainability.
+The Observatory cross-cutting concerns are: **RT-32 radio-observatory baseline** (no optical-telescope / dome drift), **Unity 6.3 LTS C#**, **Blender `bpy`** where assets are produced, **WebGL2 budgets** (quicksilver, draw calls, audio), **manifest gates** (`manifest.csv`/`manifest.json` + provenance), **offline play as a product contract**, **no client trust for competitive/financial/entitlement state**, and **no secrets in the Unity client**. Each phase ships the items that apply to it; call this out explicitly.
 
-**Refactor / line-count programs:** schedule explicit **review** phase (Revy loop) and **closeout** phase (gap pass + platform doc sync + optional API smoke) after implementation — see `create-execution-plan` batch-push table. Execution files must **inline** LOOP ship gates and `REPEAT`/`WHILE` loops per phase (not a separate gates doc).
+**Refactor / doc-sync programs:** schedule explicit **review** phase (Revy loop) and **closeout** phase (gap pass + platform doc sync + optional API smoke) after implementation — see `create-execution-plan` batch-push table. Execution files must **inline** LOOP ship gates and `REPEAT`/`WHILE` loops per phase (not a separate gates doc).
 
 ## Rules
 
