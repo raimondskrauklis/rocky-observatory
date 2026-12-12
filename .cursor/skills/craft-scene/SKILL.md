@@ -20,7 +20,7 @@ The output is always a markdown document. The process is always talk first, then
 
 The human says anything like:
 
-- "Let's design the dome room"
+- "Let's design the receiver room"
 - "Craft the generator puzzle"
 - "Walk me through how Sofi enters the observatory"
 - "Scene 3 — the workshop — needs a rewrite"
@@ -38,7 +38,8 @@ Before any creative work, open and read (do not edit) these documents:
 | `docs/game-design/world.md` | Sofi and Pluto (voices, behaviour, Pluto's form catalogue), the previous observer, the Voice, the tonal language rules, real artefact references | Always |
 | `docs/game-design/art-direction.md` | Two states (dead/alive), quicksilver treatment, scale (Sofi 1.1 m, camera 1.0 m), per-class asset budgets, naming conventions | When describing a room's look |
 | `docs/game-design/places.md` | Which real place this episode is set in. Episode 1 = VIRAC, Latvia, locked. Fiction boundaries per place. | Before naming anything geographically |
-| `corpus/viraclatvia/` | Real facts about the place: coordinates, instruments, history, geography. `fiction-boundaries.md` marks what is invented. | When you need real detail |
+| `corpus/viraclatvia/facts.md` | Real facts about the place: coordinates, instruments, history, geography. | When you need real detail |
+| `corpus/viraclatvia/fiction-boundaries.md` | What is invented for the game. | Before adding anything not in the facts |
 | `docs/game-design/episodes.md` | The episode map, learning ladder, and rules for adding a scene or episode | When you're adding scenes to the arc |
 
 **Rule:** if a general decision is in `vision.md`, do not challenge it in a scene. If a scene genuinely needs one changed, tell the human and stop. Change the vision first, then the scene.
@@ -84,7 +85,7 @@ If a check fails, fix the scene or flag it for the human.
 
 ### Step 4: Write the scene into the GDD
 
-The output goes into the episode's GDD file. For Episode 1, that is `docs/game-design/episode-01/GDD.md`.
+The output goes into the episode's GDD file or a per-scene file under `docs/game-design/episode-01/scenes/`. For Episode 1, accepted scenes live in `docs/game-design/episode-01/scenes/`; the GDD is updated when a scene is accepted.
 
 A scene section follows this structure:
 
@@ -136,22 +137,26 @@ Paste the scene into the chat. Ask one question: "Does this feel right?" Do not 
 
 ## The full GDD — scene map for Episode 1
 
-The episode GDD (`episode-01/GDD.md`) currently defines five spaces. When crafting a new scene, check whether it extends an existing space or adds a new one. The document may need its scene list updated after new scenes are added.
+The episode scene map is the source of truth in `docs/game-design/episode-01/scenes/README.md`. When crafting a new scene, check whether it extends an existing scene or adds a new one, then update that README.
 
-Existing Episode 1 spaces (from the base draft):
+Existing Episode 1 scenes (from the scene README):
 
-1. **Grounds** — gate, path, generator shed
-2. **Ground floor** — entrance hall, workshop (notes, diagrams, the receiver under a cloth), stair to dome
-3. **Dome** — telescope on mount, dome shutter, control desk
-4. **Roof / ledge** — antenna the observer rigged, reached by Pluto Ladder
+| # | Scene | Space | System | Status |
+|:---|:---|:---|:---|:---|
+| 0 | [Little Star](docs/game-design/episode-01/scenes/opening.md) — arrival, the dish, meeting Pluto, getting in | Forest edge / tower door | — (first light via Pluto Lens) | **Accepted** |
+| 1 | [Power](docs/game-design/episode-01/scenes/01-power.md) — generator, cut cable, spider, loop closes | Generator room at the tower base | Power | **Accepted** |
+| 2 | [The Dish Turns](docs/game-design/episode-01/scenes/02-dish.md) — drive room, control room, crossword lock, gallery | Top of the tower | Dish drive | **Accepted** |
+| 3 | The receiver | Workshop / control room | Receiver | Not started |
+| 4 | The antenna and the answer | Roof / vertex | Antenna, signal event | Not started |
+| 5 | Waking | Sofi's room | — | Not started |
 
-The restoration chain (four systems) is already designed. If a new scene changes the chain, discuss with the human before rewriting it.
+Scenes 0–2 are accepted and enough for the grey-box slice. Scenes 3–5 are crafted in Program 08 after the slice has taught us what a Pluto form and a puzzle actually cost.
 
 ## Crafting the opening — a special scene
 
-The opening scene is not on the current scene list. It is the first thing the player sees and hears. It must be crafted first, because it sets the tone for everything that follows. The current GDD summary says: "Sofi saw aliens in a cartoon and wants to find one. She and Pluto arrive at a big telescope deep in a forest." The opening is the moment of arrival.
+The opening scene is `docs/game-design/episode-01/scenes/opening.md` and is **accepted**. It is the first thing the player sees and hears, and it sets the tone for everything that follows. Read it before crafting Scene 1 or any later scene.
 
-Start here. The human should describe: what Sofi sees when she first arrives, what Pluto is doing, whether they talk, what the weather is, what the telescope looks like from the outside, and whether the door is already open or not.
+The current GDD summary says: "Sofi saw aliens in a cartoon and wants to find one. She and Pluto arrive at a big radio dish deep in a forest." The opening is the moment of arrival.
 
 ## After the scene is in the GDD
 
@@ -173,5 +178,5 @@ The creative producer does not do any of these. The creative producer's delivera
 - `docs/game-design/places.md` — real places per episode, fiction boundaries
 - `corpus/README.md` — how the corpus works, genAI readiness
 - `corpus/INDEX.json` — machine-readable place index
-- `corpus/viraclatvia/facts.md` — real facts for Episode 1 (populate as needed)
-- `corpus/viraclatvia/fiction-boundaries.md` — what is invented for Episode 1
+- `corpus/viraclatvia/facts.md` — real facts for Episode 1 (populated)
+- `corpus/viraclatvia/fiction-boundaries.md` — what is invented for Episode 1 (populated)

@@ -19,7 +19,7 @@ Design documentation for *The Lost Observatory*, an episodic exploration series 
 | 4 | [places.md](places.md) | Real places per episode; Episode 1 = VIRAC locked; fiction boundaries | Base draft — iterate |
 | 5 | [episodes.md](episodes.md) | Series arc, episode map, learning ladder, rules for adding an episode | Base draft — iterate |
 | 6 | [episode-01/GDD.md](episode-01/GDD.md) | Episode 1, the observatory: layout, restoration chain, signal event, audio, assets, release contract | Base draft — iterate |
-| — | [episode-01/scenes/](episode-01/scenes/README.md) | Per-scene breakdown of Episode 1, crafted by the creative producer | Opening scene not started |
+| — | [episode-01/scenes/](episode-01/scenes/README.md) | Per-scene breakdown of Episode 1, crafted by the creative producer | Opening scene accepted; Scenes 1–2 accepted; Scenes 3–5 TBD in Program 08 |
 | — | [roadmap.md](roadmap.md) | Phased sequence from vision through first playable; no dates | Active |
 
 ### Corpus (parallel track)

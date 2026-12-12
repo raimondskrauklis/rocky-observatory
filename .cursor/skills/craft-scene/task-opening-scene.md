@@ -10,7 +10,7 @@
 
 The first thing the player sees in Episode 1. Sofi and Pluto arrive at VIRAC, deep in a Latvian forest, at dusk.
 
-The current vision says: "Sofi saw aliens in a cartoon and wants to find one. She and Pluto arrive at a big telescope deep in a forest."
+The current vision says: "Sofi saw aliens in a cartoon and wants to find one. She and Pluto arrive at a big radio dish deep in a forest."
 
 The opening is:
 
@@ -30,8 +30,8 @@ Read these documents (do not edit them):
 - `docs/game-design/world.md` — Sofi's and Pluto's proposed sample lines (use them, or ask the human to rewrite them)
 - `docs/game-design/art-direction.md` — dead state palette, camera at 1.0 m, scale conventions
 - `docs/game-design/places.md` — Episode 1 = VIRAC, Latvia. Real facts: forest, remote, former Soviet site, RT-32 dish. The building is real; the interior and the story are ours.
-- `corpus/viraclatvia/facts.md` — currently empty. Research VIRAC on the web. Find: what the site looks like from the approach road, what the main building looks like, what the forest is like, what the weather is like in autumn.
-- `corpus/viraclatvia/fiction-boundaries.md` — currently empty. Decide what is invented and write it here as a table.
+- `corpus/viraclatvia/facts.md` — populated. Read it first; add or verify facts with web research if needed.
+- `corpus/viraclatvia/fiction-boundaries.md` — populated. Add new inventions here as a table.
 
 ## Questions to discuss with the human first
 
@@ -47,9 +47,7 @@ Do not write a single word of the scene until you have the human's answers to th
 
 ## What to produce
 
-A document `docs/game-design/episode-01/scenes/opening.md` following the scene template in the craft-scene SKILL.md. Or, if the human prefers, edit the scene directly into `docs/game-design/episode-01/GDD.md` as a new section before the existing spaces.
-
-The output must include:
+A document `docs/game-design/episode-01/scenes/opening.md` following the scene template in the craft-scene SKILL.md. The opening scene is already accepted; treat it as the base and do not rewrite it unless the human explicitly asks.
 
 - "What Sofi feels" — using the human's words verbatim
 - "The real place" — a real fact about VIRAC from web research, cited
@@ -58,7 +56,7 @@ The output must include:
 
 ## After you finish
 
-The human approves. Then the next task is the first interior scene (probably the entrance hall or the generator shed). The creative producer continues crafting scenes in order until the whole episode is described.
+The opening scene is accepted. The next task is Scene 1 (`docs/game-design/episode-01/scenes/01-power.md`) if it has not been crafted, or the next unstarted scene in the README map. The creative producer continues crafting scenes in order until the whole episode is described.
 
 ## Important
 
