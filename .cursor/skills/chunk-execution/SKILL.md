@@ -19,7 +19,7 @@ description: >-
 1. Read the product `.cursorrules` / `AGENTS.md` for stack anti-patterns (migrations, etc.).
 2. Open execution file; identify **single** subphase (e.g. P0.1).
 3. Create **2–5** TODOs for that subphase only — target files, deliverable, verify command.
-4. Implement → run deliverable tests → mark TODOs done.
+4. Implement → run the Deliverable command and `scripts/check.sh` → mark TODOs done only on the expected result. If the subphase discovered a command, replace the matching `pending` row in the program's `acceptance.sh`.
 5. If subphase is **P0.0 / PR review context**: wire SSOT + `.cursor/BUGBOT.md` per `phase-execution` P0.0 and `manifest.review_context`.
 6. **Stop here.** Report what shipped and what subphase is next. **`ship-changes`** if the user wants commit/push.
 

@@ -23,7 +23,12 @@ Announce once: files, order, Push kinds from the README, hosting kind.
 
 Read **only** the current `*_Pn_EXECUTION.md`. Do what it says. Do not substitute this skill, README, or chat history for the ship gate.
 
-- Subphases in order. Deliverable green → next heading immediately.
+- Subphases in order. Deliverable green → next heading immediately. **Green means you ran the Deliverable command in this session and saw the expected result.** Copy measured numbers from the command output; never retype or estimate them.
+- When a subphase discovers a real command (build, test), replace the matching `pending` row in the program's `acceptance.sh` in the same commit.
+- Never write the product owner's words into `human-gates.md` yourself. Ask, or leave the row failing and list it as a blocker.
+- **Green means you ran it.** Run the Deliverable's command in this session and compare it with the expected result. Never mark green from memory, from a previous session, or because the code "should" work. Copy measured numbers from command output into the README notes.
+- When a Deliverable discovers a real command (Unity build, tests), replace the matching `pending` row in the program's `acceptance.sh` in the same commit.
+- Never write the product owner's words into `human-gates.md` yourself. Ask, or list the row as a blocker.
 - Then the file’s **LOOP ship gate** (commit, push kind). Run Bugbot only when that gate includes it: the last file, immediately before its push.
 - Then open **Next**. Do **not** ask “Continue?”.
 - **Pause** only if a subphase says **Pause LOOP** (migration) or the user scoped the run.
@@ -72,12 +77,14 @@ Prefer fixing the execution file over improvising.
 
 ## Lint
 
-Use `test_commands` from the consumer manifest for each changed scope glob. Never assume pipenv.
+Use `test_commands` from the consumer manifest for each changed scope glob. Never assume pipenv. The `"**"` entry (`scripts/check.sh`) runs on every phase.
 
 ---
 
 ## After the last file
 
-Chat summary: SHAs, PR URL or remote (if any), `active_program` null if the last file required it. Tick the completed checkbox in the program folder's `README.md` checklist.
+Run `scripts/accept.sh docs/programs/<NN>-<slug>` and commit `evidence.md` (the last file normally already does this).
+
+Chat summary: SHAs, PR URL or remote (if any), `active_program` null if the last file required it, and the `evidence.md` Result line with any FAIL rows. Tick the completed checkbox in the program folder's `README.md` checklist and link `evidence.md` next to it. Do not tick a "close Program" box unless `evidence.md` says `Result: PASS`.
 
 **Invoke:** attach folder or file + `/phase-execution`. **no pr** skips GitHub PR even on `github`.

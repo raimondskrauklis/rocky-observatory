@@ -9,6 +9,7 @@ Tone guard (repo is public): the place is *broken, not ruined*; child-lens wonde
 - [steering.md](./steering.md) — goal, scope, locked decisions, tasks T1–T8, pass/fail acceptance criteria, handoff rules
 - [prompts/01-create-general-plan.md](./prompts/01-create-general-plan.md) — first IDE prompt: `@docs/programs/02-unity-greybox-slice/prompts/01-create-general-plan.md`
 - [general-plan.md](./general-plan.md) — phases P0–P6 (revision 2)
+- [acceptance.sh](./acceptance.sh) — steering criteria 1–12 as commands; `scripts/accept.sh docs/programs/02-unity-greybox-slice` writes `evidence.md` (`pending` rows are filled by P1, P2, P4)
 - [reviews/architecture-peer-review/](./reviews/architecture-peer-review/README.md) — peer-review passes
 - Later, written by the IDE agent: `P*_EXECUTION.md`; by the supervisor: `prompts/02..04`
 

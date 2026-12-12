@@ -154,6 +154,12 @@ create-findings → create-general-plan → architecture-peer-review (pass 1)
 
 Mark **verified** (with path) vs **assumption** if not read.
 
+**Run, don't read.** Every finding cites a command you ran (with its output) or a `path:line`. Re-run the findings' *Evidence commands* and the steering `acceptance.sh` greps that already apply; a stale claim is a finding. Check `scripts/check.sh` is green.
+
+**Measurability check:** every steering criterion is a `check`, `absent`, or `human` row in `acceptance.sh`, and every general-plan phase Deliverable names a criterion or command. A criterion that can only be ticked by an agent's say-so is **high**.
+
+**Global decisions:** locked rules the plan restates instead of citing `D-NNN` ([`docs/decisions.md`](../../../docs/decisions.md)) are **low**; restated rules that *contradict* a D-row are **high**.
+
 **Questions:** only if blocking — collect in pass file `## Open questions` (max 3).
 
 ---
@@ -195,6 +201,10 @@ Use general-plan phase ids (`P0.0`, `P0`, `P1`, …) or spec section headings.
 | Push strategy + batch push phases explicit | |
 | Wave gate test commands exist or named **new** | |
 | No TBD / no open options in decisions table | |
+| Locked rows match `docs/decisions.md`; no contradicting D-ID | |
+| Every steering criterion is in `acceptance.sh`; each `pending` row names the phase that fills it | |
+| Last phase runs `scripts/accept.sh` and commits `evidence.md` | |
+| One program = one branch = one PR (`D-006`) | |
 
 ---
 

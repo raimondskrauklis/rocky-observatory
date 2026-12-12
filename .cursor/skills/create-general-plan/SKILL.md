@@ -17,6 +17,9 @@ A general plan = **phases and their goals/deliverables**. **NOT execution** (no 
 2. **Phase 0 = foundations/prerequisites** — shared-infra repairs, enums, schema, anything every later phase depends on. Schedule first; never discover mid-build.
 3. Order phases **on evidence**. If cost/feasibility is unknown, put an **experiment/spike phase early**. Many phases is fine; group into **waves** if needed — never a v1/v2 split.
 4. Carry findings decisions as **locked**. The only open items are calibration (numbers from experiment). Don't re-open direction.
+5. Cite global decisions by ID (`D-NNN` from [`docs/decisions.md`](../../../docs/decisions.md)); do not restate workflow rules (push, Bugbot cadence, review context). Link `AGENTS.md` instead.
+6. Map every steering acceptance criterion to the phase that proves it. Every `pending` row in `acceptance.sh` names the phase that replaces it with a real command.
+7. One program = one branch = one PR (`D-006`). The last phase runs `scripts/accept.sh` and commits `evidence.md` (`D-013`).
 
 ## File
 
@@ -28,7 +31,7 @@ The legacy `docs/<area>/<TOPIC>_GENERAL_PLAN.md` path is still valid **only** fo
 
 - **Goal** — one line.
 - **Scope** — in / out.
-- **Deliverables** — the outcomes (not the steps).
+- **Deliverables** — the outcomes (not the steps). Each is checkable: a command with its expected result, a dated manual observation, or the product owner's word. Name the steering criterion (`AC<n>`) it proves.
 - **Depends on** — prior phase(s).
 
 ## Cross-cutting (state once as first-class, woven through every phase)

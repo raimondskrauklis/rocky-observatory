@@ -17,9 +17,11 @@ Reviewer → Bugbot subagent; one task per spawn
 ```
 
 ```text
-implement → tests → lint → commit (every phase)
-last execution file only: LOCAL BUGBOT → push only if hosting + ship gate
+implement → Deliverable command → scripts/check.sh → commit (every phase)
+last execution file only: scripts/accept.sh → evidence.md → LOCAL BUGBOT → push only if hosting + ship gate
 ```
+
+One program = one branch = one PR. Global rules: [decisions.md](../decisions.md).
 
 Bugbot runs once, immediately before the last push, and only when that file's ship gate says so ([AGENTS.md](../../AGENTS.md) default gate).
 

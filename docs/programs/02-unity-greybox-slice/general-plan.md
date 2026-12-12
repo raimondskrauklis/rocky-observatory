@@ -6,6 +6,8 @@
 
 **Before P0:** Program 01's post-ship fixes are committed (Program 01 [pass 3](../01-docs-and-skills-align/reviews/architecture-peer-review/pass-03-2026-12-12.md)). On the product owner's push word, push them and run `babysit-revy-pr` on PR #2 until Revy is idle. That way, Program 02's Revy loop reviews only Unity work. Revy must not be `pending`, `in_progress`, or `queued` when you push.
 
+**Global decisions:** [`docs/decisions.md`](../../decisions.md) — D-021 (keep Pluto simple and readable), D-022–D-027 (Unity), D-013 (done is measured). **Acceptance:** [`acceptance.sh`](acceptance.sh) holds steering criteria 1–12 as commands; `scripts/accept.sh docs/programs/02-unity-greybox-slice` writes `evidence.md`. Each phase below replaces the `pending` rows it owns.
+
 **Locked, not reopened:** Q2, Q3 (URP first, Built-in escape), Q4, Q15, Q19. **Open and not decided here:** Q1, Q11, Q20. **Q17** is handled in the index: Program 01 marked row 03 as overlapping. Retiring that row is still the product owner's call.
 
 ## Proposed rows — rulings
@@ -145,6 +147,7 @@ Every phase ships the items that apply to it. They are not a later phase.
 - The project opens with zero console errors.
 - `git status` shows no generated folders.
 - The JSON is valid, the mirror matches, and `programs[]` has both ids.
+- `acceptance.sh` `BASE` is set to the commit P0 starts from, so AC8c and AC9 see only Program 02 changes. `scripts/accept.sh` → AC1 PASS.
 
 **Depends on:** Q1 (product owner); Program 01 fixes pushed and Revy idle (see Before P0).
 
@@ -167,6 +170,7 @@ Every phase ships the items that apply to it. They are not a later phase.
 - The size in bytes, build time, Unity patch, and URP-or-Built-in outcome are recorded in the README notes.
 - The steering criterion 4 settings are read from `ProjectSettings.asset` and recorded.
 - The build command is run green once and written in `apps/game-unity/README.md`.
+- `acceptance.sh`: AC3a `pending` is replaced with that build command, and the AC4 key names are checked against the generated `ProjectSettings.asset`. `scripts/accept.sh` → AC3a, AC3b, AC4 PASS.
 
 **Depends on:** P0.
 
@@ -191,6 +195,7 @@ Every phase ships the items that apply to it. They are not a later phase.
 - A PlayMode `LightSequence` test passes: lights turn on in order, 0.5 ± 0.1 s apart, then `StairLightsOn` fires.
 - An EditMode test passes: raising `SwitchFlipped` on a fresh `GameEvents` turns on `LightGroup` lights, and disabling the listener stops it.
 - The test commands are run green once and recorded.
+- `acceptance.sh`: AC7 `pending` is replaced with the EditMode + PlayMode commands. AC2 is expected to fail until P4.
 
 **Depends on:** P1.
 
@@ -245,6 +250,7 @@ Every phase ships the items that apply to it. They are not a later phase.
 - The steering criterion 5 Chrome checklist is dated in the notes.
 - `?smoke=1` logs the success beacon.
 - The release build is under 10 MB, and the size is recorded with the P1 command.
+- `acceptance.sh`: AC6 `pending` is replaced with the PlayMode smoke command (success and forced failure). `scripts/accept.sh` → AC1–AC4, AC6–AC9 PASS.
 
 **Depends on:** P3.
 
@@ -253,7 +259,9 @@ Every phase ships the items that apply to it. They are not a later phase.
 **Goal:** The evidence is re-checked, the docs match what was built, and the program is ready to push.
 
 **Scope:**
-- Run `post-finish-gap-pass` against steering criteria 1–12. Write `gap-table.md` with the columns Gap, Severity, and Action.
+- Run `scripts/accept.sh docs/programs/02-unity-greybox-slice` first; commit `evidence.md`. No `pending` row may remain.
+- Run `post-finish-gap-pass`: every FAIL row in `evidence.md` becomes a row in `gap-table.md` (Gap, Severity, Action).
+- Human rows (AC5, AC10–AC12) pass only from the product owner's words in `human-gates.md`. The agent asks; it never writes them.
 - Make the Q16 corrections in `greybox-slice.md`:
   - the file list (15 + `SmokeSteps.cs` + `Editor/GreyboxSceneBuilder.cs`)
   - `SmokeSuccess`
@@ -271,7 +279,7 @@ Every phase ships the items that apply to it. They are not a later phase.
 - **Out of scope:** editing `steering.md`, and editing `docs/programs/README.md` (Program 01 owns the index).
 
 **Deliverables:**
-- Each criterion in the gap table passes or has a row.
+- `evidence.md` shows every non-human row PASS; each human row is PASS or listed as a blocker.
 - The hygiene and scope checks (criteria 8 and 9) are clean. For criterion 9, the review-context and `BUGBOT.md` edits count as program bookkeeping, under steering Scope item 5.
 - Q20 is either recorded in the product owner's words or listed as the blocker.
 
@@ -295,7 +303,8 @@ Every phase ships the items that apply to it. They are not a later phase.
 - The branch is pushed.
 - Revy is idle, with every finding fixed or answered.
 - The review context is idle, with the mirror identical.
-- The README checklist is ticked.
+- `scripts/accept.sh` re-run on the final tip; `evidence.md` committed in the last commit.
+- The README checklist is ticked, linking `evidence.md`.
 
 **Depends on:** P5, and the product owner's push word. **Ship:** `Push: remote` (same PR).
 

@@ -40,10 +40,11 @@ The legacy `docs/<area>/<TOPIC>_FINDINGS.md` path is still valid **only** for `d
 - **External research / patterns** *(optional)* — outside methods or prior art; explicit **adopt / defer / reject** for this project. May include handoff-style external research notes.
 - **Data scope & exclusions** — universes, what's excluded (compute-time vs filter-late), why.
 - **Edge cases** — the hard things, named, not swallowed.
-- **Decisions registry** — table: `Q# | question | status | resolution`. One source of truth.
+- **Decisions registry** — table: `Q# | question | status | resolution`, program-local. Before adding a row, check [`docs/decisions.md`](../../../docs/decisions.md): if a global `D-NNN` already settles it, cite the D-ID instead of restating it. If a locked row will bind later programs, add it to `docs/decisions.md` as the next `D-NNN` and cite that ID here.
 - **Parking lot** — open items + **Phase-0 prerequisites** (foundation/shared-infra repairs).
 - **Devil's advocate** — what would undermine this.
-- **Experiment / verification** — pass/fail outputs to measure, not just wall-clock.
+- **Experiment / verification** — pass/fail outputs to measure, not just wall-clock. Write each as a runnable command (see *Evidence* below).
+- **Evidence commands** — the commands that re-prove every **verified** claim above, so a reviewer re-runs instead of re-reading.
 - **References** — code paths, docs, literature.
 
 ## Rules
@@ -52,3 +53,7 @@ The legacy `docs/<area>/<TOPIC>_FINDINGS.md` path is still valid **only** for `d
 - Reconcile contradictions before declaring baseline-ready; run a peer-review pass (`architecture-peer-review`).
 - Verify, don't trust. The biggest risk is a confident stale claim.
 - Do not force every section or a subfolder — use what fits the topic's size and shape.
+- **Every claim carries a command or `path:line`.** Otherwise mark it `[A]` (assumption).
+- **Steering acceptance criteria are measurable** ([`docs/programs/README.md` § Done is measured](../../../docs/programs/README.md#done-is-measured)): each is a `check` (exit 0), `absent` (grep prints nothing), or `human` (the product owner's word). Draft `acceptance.sh` in the program folder alongside `steering.md`; use `pending` for commands that do not exist yet (for example, the Unity batch test command), and name the phase that must fill them in.
+- One program = one branch = one PR (`D-006`). Full path for numbered programs (`D-009`).
+- `scripts/check.sh` green before handing over.
