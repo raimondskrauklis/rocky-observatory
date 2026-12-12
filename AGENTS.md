@@ -14,6 +14,8 @@ Planned layout: `apps/game-unity` (Unity 6.3 LTS / C#), `apps/web` (React + Type
 | **Orchestration** | [docs/agents/README.md](docs/agents/README.md) |
 | **Quick ref** | [docs/utils/CURSOR_AGENT_WORKFLOW.md](docs/utils/CURSOR_AGENT_WORKFLOW.md) |
 | **Bugbot (pre-push)** | [.cursor/BUGBOT.md](.cursor/BUGBOT.md) |
+| **Global decisions** | [docs/decisions.md](docs/decisions.md) — `D-NNN`; cite, don't restate |
+| **Repo checks / done** | `scripts/check.sh` (pre-commit: `git config core.hooksPath .githooks`); `scripts/accept.sh <program>` → `evidence.md` — [Done is measured](docs/programs/README.md#done-is-measured) |
 | **Programs / handoff index** | [docs/programs/README.md](docs/programs/README.md) — poll: `grep -n '^- \[[ x]\]' docs/programs/*/README.md` |
 | **Reference media** | [`assets/reference/viraclatvia/README.md`](assets/reference/viraclatvia/README.md) — camera binaries ignored; only text READMEs tracked |
 | **Roles + verbs** | [docs/agents/prompts/ROLES.md](docs/agents/prompts/ROLES.md) |

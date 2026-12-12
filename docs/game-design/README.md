@@ -26,7 +26,7 @@ Design documentation for *The Lost Observatory*, an episodic exploration series 
 
 | Folder | Purpose | Status |
 |:---|:---|:---|
-| [corpus/](../corpus/README.md) | Real reference material per place; machine-readable INDEX.json; genAI-ready | Structure created — populate per episode |
+| [corpus/](../../corpus/README.md) | Real reference material per place; machine-readable INDEX.json; genAI-ready | Structure created — populate per episode |
 
 ## Reading order
 

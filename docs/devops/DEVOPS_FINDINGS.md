@@ -4,7 +4,7 @@
 
 **Status:** baseline for the general plan. Foreign patterns distilled from Revy into [operations/](./operations/README.md) on 2026-09-09.
 
-**Verified against:** [game-platform-base-plan_v2.1.md](../../game-platform-base-plan_v2.1.md), [docs/devops/README.md](./README.md), repo tree (no `infrastructure/`, no droplets in-repo), and the Revy production deployment (`~/projects/revy` @ `bf39ce5`: `deploy/nginx/`, `deploy/keycloak/`, `deploy/env-examples/`, `.github/workflows/deploy.yml`, `docs/utils/CERTBOT_DIGITALOCEAN_DNS_RENEWAL.md`, `deploy-user-migration.md`, `DATABASE_CONNECTION_GUIDE.md`, `backend/app/core/auth.py`, `jwks.py`, `frontend/src/lib/keycloak.ts`). No live DigitalOcean inventory in this workspace.
+**Verified against:** [game-platform-base-plan_v2.1.md](../initial-planning/game-platform-base-plan_v2.1.md), [docs/devops/README.md](./README.md), repo tree (no `infrastructure/`, no droplets in-repo), and the Revy production deployment (`~/projects/revy` @ `bf39ce5`: `deploy/nginx/`, `deploy/keycloak/`, `deploy/env-examples/`, `.github/workflows/deploy.yml`, `docs/utils/CERTBOT_DIGITALOCEAN_DNS_RENEWAL.md`, `deploy-user-migration.md`, `DATABASE_CONNECTION_GUIDE.md`, `backend/app/core/auth.py`, `jwks.py`, `frontend/src/lib/keycloak.ts`). No live DigitalOcean inventory in this workspace.
 
 ---
 
@@ -145,6 +145,6 @@ Pass when each environment that this program claims to own has: SSH-key login, U
 
 ## References
 
-- [game-platform-base-plan_v2.1.md](../../game-platform-base-plan_v2.1.md) — topology, Nginx duties, container policy, security, docs list
+- [game-platform-base-plan_v2.1.md](../initial-planning/game-platform-base-plan_v2.1.md) — topology, Nginx duties, container policy, security, docs list
 - [docs/devops/README.md](./README.md) — program vs runbook split
 - [operations/README.md](./operations/README.md) — per-component specs distilled from Revy

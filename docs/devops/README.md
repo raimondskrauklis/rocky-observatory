@@ -2,7 +2,7 @@
 
 # DevOps program
 
-DigitalOcean hosting for Observatory: droplets, host Nginx, domains, TLS, firewall, container registry, Compose deploy. Product topology is locked in [game-platform-base-plan_v2.1.md](../../game-platform-base-plan_v2.1.md). This folder is the **program**. Living how-to lives under `docs/runbooks/`.
+DigitalOcean hosting for Observatory: droplets, host Nginx, domains, TLS, firewall, container registry, Compose deploy. Product topology is locked in [game-platform-base-plan_v2.1.md](../initial-planning/game-platform-base-plan_v2.1.md). This folder is the **program**. Living how-to lives under `docs/runbooks/`.
 
 **Provider:** DigitalOcean. **Not** Terraform, Kubernetes, or CDN (game plan: out of current scope).
 
