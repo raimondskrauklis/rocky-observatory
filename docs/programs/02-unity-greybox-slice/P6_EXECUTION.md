@@ -33,33 +33,42 @@ Do not ask Continue?. After each Deliverable, next heading. After the ship gate,
 
 **Deliverable:** `gh pr checks $PR 2>&1 | grep -iE 'revy'` shows no `pending`/`in_progress`/`queued`; every Revy comment has a fix commit or a reply (list them in README Notes as `<comment id> → <sha | reply>`).
 
-## P6.1 — Ask for AC10 and AC11
+## P6.1 — Re-ask AC5 and AC12 (if still open)
 
-**What:** AC10 (commit per phase; Bugbot once before the last push; pushed on the product owner's word) and AC11 (README checklist ticked; open D-rows re-listed) are human rows. Show the product owner `git log --oneline 8792a463..HEAD` and the README checklist, and ask once (AskQuestion) for their word on each. Also re-ask AC5 and AC12 if P5 left them as blockers. Write `human-gates.md` lines only from their words.
+**What:** If P5 left AC5 (manual Chrome checklist) or AC12 (Q20 feel gate) as blockers, ask the product owner once (AskQuestion) for their word on each. Write `human-gates.md` lines only from their words. Do **not** ask for AC10 or AC11 here: Bugbot, the push, and the checklist ticks have not happened yet. They are asked in P6.3.
 
 **Files:** `docs/programs/02-unity-greybox-slice/human-gates.md` (only with the product owner's words), `docs/programs/02-unity-greybox-slice/README.md`
 
-**Deliverable:** `grep -cE '^- AC(5|10|11|12):' docs/programs/02-unity-greybox-slice/human-gates.md` prints the count of answered rows, and each unanswered row is named as a blocker in README Notes (`grep -n blocker docs/programs/02-unity-greybox-slice/README.md`).
+**Deliverable:** each of AC5 and AC12 either has a line (`grep -nE '^- AC(5|12):' docs/programs/02-unity-greybox-slice/human-gates.md`) or is named as a blocker in README Notes. README Notes lists AC10 and AC11 as "pending human (after push)" (`grep -nE 'AC1[01].*pending human' docs/programs/02-unity-greybox-slice/README.md` hits).
 
 ## P6.2 — Final evidence before the push
 
-**What:** `active_program` stays `02-unity-greybox-slice` for the push and the Revy loop, so Revy keeps scope. Tick the IDE Agent boxes in this folder's README that `evidence.md` supports, linking `evidence.md`. Re-run the acceptance script last and commit its output with this phase.
+**What:** `active_program` stays `02-unity-greybox-slice` for the push and the Revy loop, so Revy keeps scope. Tick the IDE Agent boxes in this folder's README that `evidence.md` supports, linking `evidence.md`, **except** any box that depends on Bugbot or the push (for example "Run `phase-execution` and verify Bugbot clean"); those are ticked in P6.3. Re-run the acceptance script last and commit its output with this phase.
 
 **Files:** `docs/programs/02-unity-greybox-slice/README.md`, `docs/programs/02-unity-greybox-slice/evidence.md`
 
 **Deliverable:**
 
 ```bash
-grep -n 'fix now' docs/programs/02-unity-greybox-slice/gap-table.md && exit 1 || true
-scripts/accept.sh docs/programs/02-unity-greybox-slice   # → Result: PASS, or only human rows failing and listed as blockers
+! grep -n 'fix now' docs/programs/02-unity-greybox-slice/gap-table.md
+scripts/accept.sh docs/programs/02-unity-greybox-slice   # → only human rows (AC5/10/11/12) may fail; each listed as a blocker or pending human
+git diff --name-only -- apps/game-unity/Assets apps/game-unity/ProjectSettings   # → no hits
 scripts/check.sh
 ```
 
 ## P6.3 — Idle review context (after the WHILE loop in the ship gate)
 
-**What:** Run this only after ship gate step 8 ends with Revy idle and clean. Set `active_program` to `null` in `.revy/review-context.json` (keep the 02 entry and `rule_packs_catalog`), copy to `.agent/review-context.json`, point `.cursor/BUGBOT.md` at idle, set the P6 execution row to done with the final SHA. Re-run `scripts/accept.sh` if anything changed since P6.2. Commit `feat(02-unity-greybox-slice): P6 idle review context`, poll Revy idle, push.
+**What:** Run this only after ship gate step 8 ends with Revy idle and clean. In order:
 
-**Files:** `.revy/review-context.json`, `.agent/review-context.json`, `.cursor/BUGBOT.md`, `docs/programs/02-unity-greybox-slice/README.md`, `docs/programs/02-unity-greybox-slice/evidence.md` (if re-run)
+1. Tick the Bugbot/push-dependent README boxes held back in P6.2 (Bugbot ran clean in step 6; the push happened in step 7).
+2. Ask the product owner once (AskQuestion) for AC10 (commit per phase; Bugbot once before the last push; pushed) and AC11 (README checklist ticked; open D-rows re-listed). Show `git log --oneline 8792a463..HEAD` and the README checklist. Write `human-gates.md` lines only from their words; an unanswered row stays a blocker in README Notes.
+3. Set `active_program` to `null` in `.revy/review-context.json` (keep the 02 entry and `rule_packs_catalog`), copy to `.agent/review-context.json`, point `.cursor/BUGBOT.md` at idle.
+4. Set the P6 execution row to done with the SHA of the last WHILE-loop push (the tip Revy approved; a commit cannot hold its own SHA).
+5. Re-run `scripts/accept.sh docs/programs/02-unity-greybox-slice` so `evidence.md` reflects the AC10/AC11 answers.
+6. Commit `feat(02-unity-greybox-slice): P6 idle review context`, poll Revy idle, push.
+7. Poll Revy once more until idle on the new tip. If it raises actionable findings, list them as follow-ups in the final report to the product owner (comment links). Do not reopen the WHILE loop, do not re-run Bugbot, and do not commit or push again for them.
+
+**Files:** `.revy/review-context.json`, `.agent/review-context.json`, `.cursor/BUGBOT.md`, `docs/programs/02-unity-greybox-slice/README.md`, `docs/programs/02-unity-greybox-slice/human-gates.md` (only with the product owner's words), `docs/programs/02-unity-greybox-slice/evidence.md`
 
 **Deliverable:**
 
@@ -68,6 +77,7 @@ python3 -c 'import json; p=json.load(open(".revy/review-context.json")); assert 
 diff -q .revy/review-context.json .agent/review-context.json
 scripts/check.sh
 git status -sb | head -1   # → no "ahead"
+gh pr checks $PR 2>&1 | grep -iE 'revy'   # → not pending/in_progress/queued
 ```
 
 **Phase gate:**
@@ -76,7 +86,7 @@ git status -sb | head -1   # → no "ahead"
 scripts/check.sh
 "$UNITY" -batchmode -projectPath $U -runTests -testPlatform EditMode -testResults $U/Logs/editmode-results.xml -logFile $U/Logs/editmode.log
 "$UNITY" -batchmode -projectPath $U -runTests -testPlatform PlayMode -testResults $U/Logs/playmode-results.xml -logFile $U/Logs/playmode.log
-find apps/game-unity docs/programs/02-unity-greybox-slice -type f -not -path '*/Library/*' -not -path '*/Build/*' -exec perl -CSD -ne 'print "$ARGV:$.\n" if /\p{Cyrillic}/' {} + | grep . && exit 1 || true
+! find apps/game-unity docs/programs/02-unity-greybox-slice -type f -not -path '*/Library/*' -not -path '*/Build/*' -exec perl -CSD -ne 'print "$ARGV:$.\n" if /\p{Cyrillic}/' {} + | grep .
 ```
 
 API smoke: N/A.
@@ -92,11 +102,11 @@ Pause LOOP only if a subphase above said Pause LOOP (migration).
 4. Commit: `feat(02-unity-greybox-slice): P6 final evidence`. Stage explicitly the files from P6.0–P6.2.
 5. Fetch Revy first (comments from the P1 PR — include outdated / unresolved, not only Files-changed):
 REPEAT until Revy status is NOT pending/in_progress/queued:
-  gh pr checks <PR> 2>&1 | grep -iE 'revy|Revy' || true
+  gh pr checks $PR 2>&1 | grep -iE 'revy|Revy' || true
   IF pending/in_progress/queued: poll again (do not push, do not ask)
 END REPEAT
-   gh pr view <PR> --comments
-   gh api repos/raimondskrauklis/rocky-observatory/pulls/<PR>/comments --paginate --jq '.[] | select(.user.login|test("revy";"i"))'
+   gh pr view $PR --comments
+   gh api repos/raimondskrauklis/rocky-observatory/pulls/$PR/comments --paginate --jq '.[] | select(.user.login|test("revy";"i"))'
    Fix what still applies to current HEAD. Skip obsolete with a one-line note. Lint. Commit Revy fixes.
    Re-fetch comments once. If new actionable arrived: fix → lint → commit (still the same upcoming push).
 6. Bugbot, once, immediately before this push:

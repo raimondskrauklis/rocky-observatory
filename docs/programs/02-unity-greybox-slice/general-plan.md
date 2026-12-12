@@ -58,7 +58,7 @@ These are serialized fields on the components; the builder writes these values. 
 | Sofi walk speed | 2.0 m/s |
 | Mouse look | 0.1 °/pixel; pitch clamp −80…80° |
 | Step bob (`Camera` local Y only) | 0.02 m amplitude, 1.8 Hz, 0 when still |
-| Interact range (`Interactor`) | Proximity check: the nearest `IInteractable` collider within **1.2 m** horizontally of Sofi's feet. No aiming (the slice allows "raycast or trigger check"). |
+| Interact range (`Interactor`) | Proximity check: the nearest `IInteractable` collider within **1.2 m** horizontally of Sofi's feet, at any height up to 2.2 m (a vertical capsule query, not a sphere at the feet, so the switch at y 1.6 is reachable). No aiming (the slice allows "raycast or trigger check"). |
 | Pluto idle point | (−3.5, 0.8, 3.5). It wakes when Sofi is within 2.0 m, or on `Call()`. |
 | Pluto follow offset | 0.5 m right, 0.8 m up, 0.6 m behind Sofi. Smooth time 0.3 s, max speed 4 m/s. |
 | Pluto collider | Sphere, radius 0.25, **trigger**, kinematic. It never pushes Sofi. Clipping a doorway corner while following is accepted in the grey-box. |

@@ -17,9 +17,11 @@ Do not ask Continue?. After each Deliverable, next heading. After the ship gate,
 - Keep Pluto simple and readable (D-021): effort goes into how Pluto follows and reacts. No state machine framework, no forms beyond sphere and stretched sphere.
 - `PlayerIntent` is a `public struct` declared in `SimpleController.cs`: `Vector2 move`, `Vector2 look`, `bool interact`. `SimpleController` has `public PlayerIntent? overrideIntent`; when null, it reads the Input System (WASD, mouse delta, E) each frame. Smoke and tests set `overrideIntent`.
 - Camera (D-027, Q6): `Sofi` pivot at the feet; capsule 1.2 m tall, centre (0, 0.6, 0); `CameraRig` child at local (0, 1.0, 0); `Camera` child of the rig; step bob moves only `Camera` local Y. The rig is a swappable child (Q15).
-- `Interactor`: on interact, find the nearest `IInteractable` collider within 1.2 m horizontally of Sofi's feet (`Physics.OverlapSphere` then horizontal filter). No aiming.
+- `Interactor`: on interact, `Physics.OverlapCapsule` from Sofi's feet to feet + 2.2 m up, radius 1.2 (so it covers her full reach height; the switch is at y 1.6), `QueryTriggerInteraction.Collide`. Keep colliders with an `IInteractable` whose horizontal (XZ) distance from the feet to `collider.ClosestPoint(feet + up * 1.6)` is ≤ 1.2 m; pick the nearest. No aiming, no sphere at the feet.
 - `Switch`: `requiresPluto` (true in the scene); without Pluto near (`PlutoFollower.isNear(switch, 2.0)`), `Interact` does nothing; with Pluto near, it asks `PlutoAssist` to flip it at the top of the rise; without `requiresPluto`, it flips directly. A flip invokes the `UnityEvent onFlipped`, which the builder wires (persistent listener) to `GameEvents.RaiseSwitchFlipped`.
-- `PlutoFollower`: idles at (−3.5, 0.8, 3.5) until Sofi is within 2.0 m or `Call()` runs, then follows with `Vector3.SmoothDamp`. Exposes `bool isNear(Vector3 target, float range)` (horizontal distance) and `bool isNear(Component target, float range)`. Sheen = material colour lerp when within 2.0 m of any `IInteractable` or the `CableGap` marker. Sphere collider radius 0.25, trigger, kinematic Rigidbody: Pluto never pushes Sofi.
+- `PlutoFollower`: idles at (−3.5, 0.8, 3.5) until Sofi is within 2.0 m or `Call()` runs, then follows with `Vector3.SmoothDamp`. Exposes `bool isNear(Vector3 target, float range)` (horizontal distance) and `bool isNear(Component target, float range)`. Sheen = colour lerp through a `MaterialPropertyBlock` on Pluto's renderer (`_BaseColor` for URP Lit, `_Color` for Standard) when within 2.0 m of any `IInteractable` or the `CableGap` marker. Never write `sharedMaterial` or `Greybox_Grey.mat`; the walls must not change colour and the tracked `.mat` must not change in Play mode. Sphere collider radius 0.25, trigger, kinematic Rigidbody: Pluto never pushes Sofi.
+- `PlutoAssist` exposes `public bool IsAssisting { get; }` (true from rise start until return ends).
+- `Greybox.unity` is generated (P2 rule): run `Build()` once per builder change in this phase and commit the regenerated scene here.
 - `PlutoStretch`: arms after `SwitchFlipped`; triggers once when Pluto is within 2.0 m of `CableGap`: move 0.4 s, stretch 0.8 s, the `CableLine` joins (gap closed), `GameEvents.RaiseCircuitClosed()`, then back to follow.
 - Q11 (click hint, D-029) stays open: no on-screen hint unless the product owner answers. First click locks the pointer silently.
 
@@ -31,7 +33,7 @@ Do not ask Continue?. After each Deliverable, next heading. After the ship gate,
 
 ## P3.0 — Sofi
 
-**What:** Write `Scripts/Player/SimpleController.cs` (with `PlayerIntent`): Rigidbody (freeze rotation X/Z, interpolate) + `CapsuleCollider`; walk 2.0 m/s from `move`; yaw on the body, pitch on `CameraRig` clamped −80…80° at 0.1 °/pixel; bob 0.02 m at 1.8 Hz on `Camera` local Y, 0 when still; pointer lock on first click (skipped when `overrideIntent` is set). Builder adds the components, `CameraRig`, and `Camera` (moved from the P1 root camera, which is deleted).
+**What:** Write `Scripts/Player/SimpleController.cs` (with `PlayerIntent`): Rigidbody (freeze rotation X/Z, interpolate) + `CapsuleCollider`; walk 2.0 m/s from `move`; yaw on the body, pitch on `CameraRig` clamped −80…80° at 0.1 °/pixel; bob 0.02 m at 1.8 Hz on `Camera` local Y, 0 when still; pointer lock on first click (skipped when `overrideIntent` is set). Builder adds the components and `CameraRig`, and creates the `Camera` under `CameraRig` instead of the P2 root `Camera` (which the builder no longer writes).
 
 **Files:** `Scripts/Player/SimpleController.cs` (+ `.meta`), `Editor/GreyboxSceneBuilder.cs`, `Scenes/Greybox.unity`
 
@@ -43,7 +45,14 @@ Do not ask Continue?. After each Deliverable, next heading. After the ship gate,
 
 **Files:** `Scripts/Player/Interactor.cs`, `Scripts/Systems/Switch.cs` (+ `.meta`), `Editor/GreyboxSceneBuilder.cs`, `Scenes/Greybox.unity`
 
-**Deliverable:** EditMode `Tests/EditMode/SwitchGatingTests.cs` passes: with `requiresPluto` and Pluto 5 m away, `Interact` raises nothing (`SwitchFlippedRaised` false); with Pluto within 2.0 m, the assist starts (`PlutoAssist.IsAssisting` true or a test hook equivalent). EditMode command → exit 0.
+**Deliverable:** EditMode `Tests/EditMode/SwitchGatingTests.cs` passes, driving everything **through `Interactor`** with Sofi's feet at the smoke stand point (2.5, 0, −4.2) and the switch cube at (2.5, 1.6, −4.9) (call `Physics.SyncTransforms()` after placing objects):
+
+- `Interactor` finds the `Switch` (it is the selected interactable);
+- with `requiresPluto` and Pluto 5 m away, interacting raises nothing (`SwitchFlippedRaised` false);
+- with Pluto within 2.0 m, interacting starts the assist (`PlutoAssist.IsAssisting` true);
+- with Sofi at spawn (0, 0, 0), `Interactor` finds nothing.
+
+EditMode command → exit 0.
 
 ## P3.2 — Pluto follows, assists, stretches
 
@@ -55,7 +64,7 @@ Do not ask Continue?. After each Deliverable, next heading. After the ship gate,
 "$UNITY" -batchmode -quit -projectPath $U -executeMethod Observatory.Greybox.EditorTools.GreyboxSceneBuilder.Build -logFile $U/Logs/p3-build.log
 ```
 
-**Deliverable:** build exits 0; `git diff --quiet -- $U/Assets/_Game/ScriptableObjects/GameEvents.asset.meta $U/Assets/_Game/Scenes/Greybox_Grey.mat.meta` exits 0; `find $U/Assets/_Game/Scripts -name '*.cs' | wc -l` → prints 12; EditMode and PlayMode commands → exit 0.
+**Deliverable:** build exits 0; `git diff --quiet -- $U/Assets/_Game/ScriptableObjects/GameEvents.asset.meta $U/Assets/_Game/Scenes/Greybox_Grey.mat.meta $U/Assets/_Game/Scenes/Greybox_Grey.mat` exits 0 (after the PlayMode run too, so the sheen never wrote the shared material); `find $U/Assets/_Game/Scripts -name '*.cs' | wc -l` → prints 12; EditMode and PlayMode commands → exit 0.
 
 ## P3.3 — Editor playthrough and T5 finding
 
@@ -63,7 +72,7 @@ Do not ask Continue?. After each Deliverable, next heading. After the ship gate,
 
 **Files:** `docs/programs/02-unity-greybox-slice/README.md`
 
-**Deliverable (manual):** one dated README Notes line, for example "2026-12-…, Unity <patch> Editor Play: E with Pluto idle did nothing; Pluto woke at <x> m; switch lit the room; gap closed; stair lights climbed bottom to top." Plus one Notes line answering steering T5: does the stretched sphere read as a bridge, or is a cylinder swap needed (finding, not a fix in this program unless it is a one-line scale change)?
+**Deliverable (manual):** one dated README Notes line, for example "2026-12-…, Unity <patch> Editor Play: E with Pluto idle did nothing; Pluto woke at <x> m; switch lit the room; gap closed; stair lights climbed bottom to top." Plus one Notes line answering steering T5: does the stretched sphere read as a bridge, or is a cylinder swap needed (finding, not a fix in this program unless it is a one-line scale change)? If the agent cannot drive the Editor by hand, write "NOT RUN by agent (<reason>)" for the playthrough and leave T5 for the product owner's P5.3 playtest; do not invent observations.
 
 **Phase gate:**
 
@@ -71,7 +80,7 @@ Do not ask Continue?. After each Deliverable, next heading. After the ship gate,
 scripts/check.sh
 "$UNITY" -batchmode -projectPath $U -runTests -testPlatform EditMode -testResults $U/Logs/editmode-results.xml -logFile $U/Logs/editmode.log
 "$UNITY" -batchmode -projectPath $U -runTests -testPlatform PlayMode -testResults $U/Logs/playmode-results.xml -logFile $U/Logs/playmode.log
-find apps/game-unity docs/programs/02-unity-greybox-slice -type f -not -path '*/Library/*' -not -path '*/Build/*' -exec perl -CSD -ne 'print "$ARGV:$.\n" if /\p{Cyrillic}/' {} + | grep . && exit 1 || true
+! find apps/game-unity docs/programs/02-unity-greybox-slice -type f -not -path '*/Library/*' -not -path '*/Build/*' -exec perl -CSD -ne 'print "$ARGV:$.\n" if /\p{Cyrillic}/' {} + | grep .
 ```
 
 API smoke: N/A.
@@ -84,7 +93,7 @@ Pause LOOP only if a subphase above said Pause LOOP (migration).
 1. Branch — not main; the program's own `feat/02-unity-greybox-slice` (one program = one PR, D-006)
 2. Lint: `scripts/check.sh`, plus the recorded EditMode and PlayMode commands
 3. Phase gate above — green (run now, not remembered)
-4. Commit: `feat(02-unity-greybox-slice): P3 Sofi interaction and Pluto`. Stage explicitly: `apps/game-unity/Assets/_Game` (only `.cs`, `.unity`, `.meta`, removed `.gitkeep`), `apps/game-unity/README.md` if changed, `docs/programs/02-unity-greybox-slice/README.md`. Not `evidence.md`.
+4. Commit: `feat(02-unity-greybox-slice): P3 Sofi interaction and Pluto`. Stage explicitly: `apps/game-unity/Assets/_Game` (only `.cs`, `.unity`, `.mat`, `.asset`, `.meta`, removed `.gitkeep`), `apps/game-unity/README.md` if changed, `docs/programs/02-unity-greybox-slice/README.md`. Not `evidence.md`. After staging, `git diff --name-only -- apps/game-unity/Assets apps/game-unity/ProjectSettings` → no hits.
 5. Do not push.
 6. Set the P3 row in `docs/programs/02-unity-greybox-slice/README.md` to done, with the commit SHA and the test counts from the results XML. This edit rides in the P4 commit.
 7. Open Next immediately.

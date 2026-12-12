@@ -18,6 +18,8 @@ Do not ask Continue?. After each Deliverable, next heading. After the ship gate,
 - Project settings are applied **by code**: `GreyboxSceneBuilder.ApplyProjectSettings()` uses `PlayerSettings`, `GraphicsSettings`, and `QualitySettings` APIs (or `SerializedObject` on the settings asset where no API exists, such as Active Input Handling). No hand edits to `ProjectSettings/*.asset` (D-025 applies the same rule to settings). `Packages/manifest.json` may be edited by hand; it is a plain dependency list.
 - `Assets/_Game/Editor/GreyboxSceneBuilder.cs` is the only editor script (approved extra, general plan file-count table). Namespace `Observatory.Greybox.EditorTools`, `public static class GreyboxSceneBuilder`. All entry points are `public static void` and call `EditorApplication.Exit(0|1)` only when `Application.isBatchMode`.
 - In P1, `Build()` writes a near-empty `Assets/_Game/Scenes/Greybox.unity` (one `Camera` at the origin, nothing else) and puts it at Build Settings index 0. P2 replaces its body with the full layout.
+- **`BuildWebGL()` never calls `Build()`** and never writes tracked files. It builds the committed scene as-is and exits 1 if `Greybox.unity` is missing. Regenerating the scene is always an explicit `Build()` run, committed in the phase that changed the builder. So `scripts/accept.sh` (AC3a) leaves the working tree clean.
+- `acceptance.sh` has its own editor path (accept runs a fresh `bash` and does not inherit the agent's shell): the `UNITY=${UNITY:-…ProjectVersion.txt…}` line after `B=`, added by the execution review fix. Keep it; AC3a, AC6, and AC7 all run `"$UNITY"`.
 - Until P2 adds assembly definitions, `GreyboxSceneBuilder.cs` compiles into the default editor assembly, which already sees URP and Input System.
 - `apps/game-unity/tools/serve_webgl.py`: Python standard library only, about 30 lines, binds `127.0.0.1` only, serves `*.br` with `Content-Encoding: br` and the right `Content-Type` for the uncompressed name (`.wasm` → `application/wasm`, `.js` → `application/javascript`, `.data` → `application/octet-stream`).
 - Push opens the Program 02 PR (D-007: the product owner chose this cadence on 2026-12-12).
@@ -38,7 +40,7 @@ Do not ask Continue?. After each Deliverable, next heading. After the ship gate,
 "$UNITY" -batchmode -quit -projectPath $U -logFile $U/Logs/p1-packages.log
 ```
 
-**Deliverable:** the first three exit 0, the last two print nothing.
+**Deliverable:** the first three lines exit 0; the last two print nothing. If `packages-lock.json` still lists `com.unity.ugui` as a dependency of a kept package, write one Notes line (not a failure).
 
 ```bash
 grep -q '"com.unity.render-pipelines.universal"' $U/Packages/manifest.json
@@ -54,7 +56,7 @@ grep -nE 'error CS|Compilation failed|Cannot resolve' $U/Logs/p1-packages.log
 
 - sets Active Input Handling to **Input System Package (New)** only;
 - creates `Assets/_Game/Settings/Greybox_URP.asset` and `Assets/_Game/Settings/Greybox_URP_Renderer.asset` **only if missing**, assigns the pipeline asset in Graphics settings and in every Quality level, and leaves one Quality level (remove the rest through `SerializedObject` on `QualitySettings`, or log in README Notes why not);
-- applies D-024 for WebGL: graphics APIs = `OpenGLES3` only with automatic off; compression Brotli; threads off; decompression fallback off; `ManagedStrippingLevel.High` for `NamedBuildTarget.WebGL`; maximum memory 2048; `PlayerSettings.WebGL.linkerTarget` wasm; development build off.
+- applies D-024 for WebGL: graphics APIs = `OpenGLES3` only with automatic off; compression Brotli; threads off; decompression fallback off; `ManagedStrippingLevel.High` for `NamedBuildTarget.WebGL`; maximum memory 2048; development build off. `PlayerSettings.WebGL.linkerTarget` = wasm only if the property is not obsolete in this patch; if it is (`CS0618`/`CS0619`), skip it and write one Notes line (Unity 6 is wasm-only).
 
 Run it, then a second batch open, because Active Input Handling needs an Editor restart before later batch runs.
 
@@ -68,44 +70,55 @@ Run it, then a second batch open, because Active Input Handling needs an Editor 
 **Deliverable:** both runs exit 0; then read the generated keys and record them.
 
 ```bash
-grep -nE 'activeInputHandler|webGLCompressionFormat|webGLThreadsSupport|webGLDecompressionFallback|webGLMaximumMemorySize|webGLMemorySize|webGLLinkerTarget|managedStrippingLevel|WebGL' $U/ProjectSettings/ProjectSettings.asset
+PS=$U/ProjectSettings/ProjectSettings.asset
+grep -nE 'activeInputHandler|webGLCompressionFormat|webGLThreadsSupport|webGLDecompressionFallback|webGLMaximumMemorySize|webGLMemorySize|webGLLinkerTarget' $PS
+grep -n -A3 'm_BuildTarget: WebGLSupport' $PS          # graphics APIs block: m_APIs + m_Automatic
+grep -n -A12 'managedStrippingLevel:' $PS | grep -nE 'managedStrippingLevel|WebGL'
 ls $U/Assets/_Game/Settings/Greybox_URP.asset $U/Assets/_Game/Settings/Greybox_URP_Renderer.asset
 ```
 
-Copy the printed lines into README Notes and map each value to its enum (for example `WebGLCompressionFormat.Brotli`, `ManagedStrippingLevel.High`, `GraphicsDeviceType.OpenGLES3`) from the Unity scripting reference for this patch. Do not trust remembered enum numbers.
+The graphics-API choice and per-target maps (stripping) are multi-line blocks, so read them with context. Copy the printed lines into README Notes and map each value to its enum (for example `WebGLCompressionFormat.Brotli`, `ManagedStrippingLevel.High`, `GraphicsDeviceType.OpenGLES3`) from the Unity scripting reference for this patch. Do not trust remembered enum numbers.
 
 ## P1.2 — AC4 from the real file
 
-**What:** Replace the `pending AC4` line in `acceptance.sh` with a `check AC4` that greps the exact keys and values P1.1 printed: WebGL graphics API list = OpenGLES3 only (no WebGPU) with automatic off, Brotli, threads off, stripping High for WebGL, memory 2048, decompression fallback off. Prove the check can fail: run it once against a temp copy with one value changed.
+**What:** Add `PS=${P02_PS:-$U/ProjectSettings/ProjectSettings.asset}` to `acceptance.sh`. Replace the `pending AC4` line with a `check AC4` against `$PS` that asserts the exact keys and values P1.1 printed: WebGL graphics API block = the OpenGLES3 value only (no WebGPU) with `m_Automatic: 0` (multi-line: `grep -A3 'm_BuildTarget: WebGLSupport' "$PS" | grep -q …`), Brotli, threads off, stripping High for WebGL (multi-line on the per-target map), memory 2048, decompression fallback off. Prove the check can fail on an altered copy.
 
 **Files:** `docs/programs/02-unity-greybox-slice/acceptance.sh`
 
-**Deliverable:** AC4 passes on the real file and fails on the altered copy.
+**Deliverable:** AC4 passes on the real file, then fails on the altered copy (both greps print one row).
 
 ```bash
 scripts/accept.sh docs/programs/02-unity-greybox-slice; grep -E '^\| AC4 \|.*\| PASS \|' docs/programs/02-unity-greybox-slice/evidence.md
+sed 's/webGLCompressionFormat: .*/webGLCompressionFormat: 9/' $U/ProjectSettings/ProjectSettings.asset > /tmp/ps.asset
+P02_PS=/tmp/ps.asset scripts/accept.sh docs/programs/02-unity-greybox-slice; grep -E '^\| AC4 \|.*\| FAIL \|' docs/programs/02-unity-greybox-slice/evidence.md
 ```
 
-Then copy `$U/ProjectSettings/ProjectSettings.asset` to `/tmp/ps.asset`, change the compression value, point the AC4 greps at `/tmp/ps.asset` by hand once, and see exit 1. Write one Notes line: "AC4 negative check: failed as expected on altered copy, <date>".
+Re-run `scripts/accept.sh` without `P02_PS` afterwards so `evidence.md` reflects the real file.
 
 ## P1.3 — Build command and empty scene
 
-**What:** Add `Build()` (P1 version: empty `Greybox.unity` with one `Camera`, saved, Build Settings index 0) and `BuildWebGL()` to `GreyboxSceneBuilder.cs`. `BuildWebGL()` calls `Build()` first, then `BuildPipeline.BuildPlayer` for `BuildTarget.WebGL` with the Build Settings scenes to `Build/WebGL` (relative to the project), `BuildOptions.None`, and exits 1 unless `report.summary.result == BuildResult.Succeeded`. Time the run.
+**What:** Add `Build()` (P1 version: empty `Greybox.unity` with one `Camera`, saved, Build Settings index 0) and `BuildWebGL()` to `GreyboxSceneBuilder.cs`. `BuildWebGL()` does **not** call `Build()`: it exits 1 if the scene is missing, then runs `BuildPipeline.BuildPlayer` for `BuildTarget.WebGL` with the Build Settings scenes to `Build/WebGL` (relative to the project), `BuildOptions.None`, and exits 1 unless `report.summary.result == BuildResult.Succeeded`. Run `Build()` once, then time `BuildWebGL()`.
 
 **Files:** `apps/game-unity/Assets/_Game/Editor/GreyboxSceneBuilder.cs`, `apps/game-unity/Assets/_Game/Scenes/Greybox.unity` (+ `.meta`), `apps/game-unity/ProjectSettings/EditorBuildSettings.asset`, `apps/game-unity/README.md`, `docs/programs/02-unity-greybox-slice/acceptance.sh`
 
 ```bash
+"$UNITY" -batchmode -quit -projectPath $U -executeMethod Observatory.Greybox.EditorTools.GreyboxSceneBuilder.Build -logFile $U/Logs/p1-build.log
 time "$UNITY" -batchmode -quit -projectPath $U -executeMethod Observatory.Greybox.EditorTools.GreyboxSceneBuilder.BuildWebGL -logFile $U/Logs/build-webgl.log
 ```
 
-**Deliverable:** the build exits 0, and both checks pass.
+**Deliverable:** both runs exit 0, and both checks pass.
 
 ```bash
 ls $U/Build/WebGL/index.html $U/Build/WebGL/Build/*.wasm.br
 find $U/Build/WebGL -type f -exec cat {} + | wc -c    # → prints N < 10485760
 ```
 
-Then: write the exact build line into `apps/game-unity/README.md` **Commands**, and replace the `pending AC3a` line in `acceptance.sh` with `check AC3a` running that same command (it must still exit non-zero on a failed build). Copy the byte count, the `real` time, the Unity patch, and "URP" or "Built-in (reason)" into README Notes from the command output. Over 5 MB (5242880): investigate and write what you found (D-024).
+Then: write the `Build` and `BuildWebGL` lines into `apps/game-unity/README.md` **Commands**. In `acceptance.sh`, confirm the `UNITY=${UNITY:-…}` line is present (`grep -n '^UNITY=' docs/programs/02-unity-greybox-slice/acceptance.sh`) and replace the `pending AC3a` line with `check AC3a` running the `BuildWebGL` line with `"$UNITY"` (it must still exit non-zero on a failed build). Then stage the P1 Unity files (the explicit list from ship gate step 4) and run the evidence; `git diff` compares the working tree to what you staged:
+
+```bash
+scripts/accept.sh docs/programs/02-unity-greybox-slice; grep -E '^\| AC3a \|.*\| PASS \|' docs/programs/02-unity-greybox-slice/evidence.md
+git diff --name-only -- $U/Assets $U/ProjectSettings $U/Packages    # → no hits (the evidence run rewrote nothing)
+``` Copy the byte count, the `real` time, the Unity patch, and "URP" or "Built-in (reason)" into README Notes from the command output. Over 5 MB (5242880): investigate and write what you found (D-024).
 
 ## P1.4 — Local server and Chrome
 
@@ -120,14 +133,14 @@ curl -sI "http://127.0.0.1:8765/Build/$(basename $(ls $U/Build/WebGL/Build/*.was
 kill %1
 ```
 
-**Deliverable:** curl prints both header lines, and the server refuses a non-loopback bind (`grep -n "127.0.0.1" $U/tools/serve_webgl.py` hits; no `0.0.0.0`). Manual: one dated README Notes line, "2026-12-…: empty-scene WebGL build loaded in Chrome <version>, no console errors, <N> bytes, Brotli direct | fallback build".
+**Deliverable:** curl prints both header lines, and the server refuses a non-loopback bind (`grep -n "127.0.0.1" $U/tools/serve_webgl.py` hits; no `0.0.0.0`). Manual: one dated README Notes line, "2026-12-…: empty-scene WebGL build loaded in Chrome <version>, no console errors, <N> bytes, Brotli direct | fallback build". If the agent cannot load it (browser tools unavailable), write "NOT RUN by agent (<reason>)" instead; AC5 then rests on the product owner in P5.3.
 
 **Phase gate:**
 
 ```bash
 scripts/check.sh
 scripts/accept.sh docs/programs/02-unity-greybox-slice; grep -cE '^\| (AC1|AC3a|AC3b|AC4|AC8a|AC8b|AC8c|AC9) \|.*\| PASS \|' docs/programs/02-unity-greybox-slice/evidence.md   # → prints 8
-find apps/game-unity docs/programs/02-unity-greybox-slice -type f -not -path '*/Library/*' -not -path '*/Build/*' -exec perl -CSD -ne 'print "$ARGV:$.\n" if /\p{Cyrillic}/' {} + | grep . && exit 1 || true
+! find apps/game-unity docs/programs/02-unity-greybox-slice -type f -not -path '*/Library/*' -not -path '*/Build/*' -exec perl -CSD -ne 'print "$ARGV:$.\n" if /\p{Cyrillic}/' {} + | grep .
 ```
 
 API smoke: N/A. No HTTP routes (the local server is a dev tool, not an API).

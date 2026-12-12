@@ -34,7 +34,7 @@ Do not ask Continue?. After each Deliverable, next heading. After the ship gate,
 ```bash
 scripts/accept.sh docs/programs/02-unity-greybox-slice; true
 grep -c 'pending: command not recorded' docs/programs/02-unity-greybox-slice/evidence.md   # → prints 0
-grep -E '^\| [A-Z0-9a-z]+ \|.*\| FAIL \|' docs/programs/02-unity-greybox-slice/evidence.md   # → only AC5, AC10, AC11, AC12
+grep -E '\| FAIL \|' docs/programs/02-unity-greybox-slice/evidence.md | grep -vE '^\| AC(5|10|11|12) \|'   # → no hits (only human rows may fail)
 ```
 
 ## P5.1 — Gap table and fixes
@@ -102,7 +102,7 @@ grep -E '\| FAIL \|' docs/programs/02-unity-greybox-slice/evidence.md | grep -vE
 scripts/check.sh
 "$UNITY" -batchmode -projectPath $U -runTests -testPlatform EditMode -testResults $U/Logs/editmode-results.xml -logFile $U/Logs/editmode.log
 "$UNITY" -batchmode -projectPath $U -runTests -testPlatform PlayMode -testResults $U/Logs/playmode-results.xml -logFile $U/Logs/playmode.log
-find apps/game-unity docs/programs/02-unity-greybox-slice -type f -not -path '*/Library/*' -not -path '*/Build/*' -exec perl -CSD -ne 'print "$ARGV:$.\n" if /\p{Cyrillic}/' {} + | grep . && exit 1 || true
+! find apps/game-unity docs/programs/02-unity-greybox-slice -type f -not -path '*/Library/*' -not -path '*/Build/*' -exec perl -CSD -ne 'print "$ARGV:$.\n" if /\p{Cyrillic}/' {} + | grep .
 ```
 
 (`U` and `UNITY` as set in P0.) API smoke: N/A.
@@ -115,7 +115,7 @@ Pause LOOP only if a subphase above said Pause LOOP (migration).
 1. Branch — not main; the program's own `feat/02-unity-greybox-slice` (one program = one PR, D-006)
 2. Lint: `scripts/check.sh`, plus the recorded EditMode and PlayMode commands if `apps/game-unity/**` changed in P5.1
 3. Phase gate above — green (run now, not remembered)
-4. Commit: `feat(02-unity-greybox-slice): P5 evidence gaps and doc sync`. Stage explicitly: `docs/programs/02-unity-greybox-slice/evidence.md`, `gap-table.md`, `findings.md`, `README.md`, `human-gates.md` (if it exists), `docs/game-design/greybox-slice.md`, and paths of fix-now rows.
+4. Commit: `feat(02-unity-greybox-slice): P5 evidence gaps and doc sync`. Stage explicitly: `docs/programs/02-unity-greybox-slice/evidence.md`, `docs/programs/02-unity-greybox-slice/gap-table.md`, `docs/programs/02-unity-greybox-slice/findings.md`, `docs/programs/02-unity-greybox-slice/README.md`, `docs/programs/02-unity-greybox-slice/human-gates.md` (if it exists), `docs/game-design/greybox-slice.md`, and paths of fix-now rows (a builder fix also stages the regenerated `Greybox.unity`). After staging, `git diff --name-only -- apps/game-unity/Assets apps/game-unity/ProjectSettings` → no hits (no evidence run rewrote a tracked Unity file).
 5. Do not push.
 6. Set the P5 row in `docs/programs/02-unity-greybox-slice/README.md` to done, with the commit SHA and the evidence result line copied from `evidence.md`. This edit rides in the P6 commit.
 7. Open Next immediately.

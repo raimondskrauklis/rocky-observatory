@@ -6,6 +6,8 @@ source "$(git rev-parse --show-toplevel)/scripts/accept.sh"
 
 U=apps/game-unity
 B=$U/Build/WebGL
+# Editor for AC3a/AC6/AC7. accept.sh runs a fresh bash, so the agent's shell UNITY is not inherited unless exported.
+UNITY=${UNITY:-/Applications/Unity/Hub/Editor/$(sed -n 's/^m_EditorVersion: //p' $U/ProjectSettings/ProjectVersion.txt 2>/dev/null)/Unity.app/Contents/MacOS/Unity}
 # Scope base for AC8c/AC9. P0 replaces this with the SHA Program 02 starts from (PR #2 also carries Program 01).
 BASE=${P02_BASE:-origin/main}
 
@@ -15,7 +17,7 @@ check  AC2  "16 runtime scripts + scene builder, each with .meta" \
   sh -c "n=\$(find $U/Assets/_Game/Scripts -name '*.cs' | wc -l | tr -d ' '); [ \"\$n\" = 16 ] || { echo \"Scripts/*.cs = \$n\"; exit 1; }
          test -f $U/Assets/_Game/Editor/GreyboxSceneBuilder.cs || { echo 'no GreyboxSceneBuilder.cs'; exit 1; }
          for f in \$(find $U/Assets/_Game/Scripts $U/Assets/_Game/Editor -name '*.cs'); do test -f \"\$f.meta\" || { echo \"no meta: \$f\"; exit 1; }; done"
-pending AC3a "WebGL release build from the recorded batch command"                  # P1 fills: Unity -batchmode … -executeMethod GreyboxSceneBuilder.BuildWebGL
+pending AC3a "WebGL release build from the recorded batch command"                  # P1 fills: "$UNITY" -batchmode … -executeMethod GreyboxSceneBuilder.BuildWebGL (never calls Build(); no tracked writes)
 # Portable byte count (wc -c works on macOS and Linux).
 check  AC3b "Compressed WebGL build < 10 MB (10485760 bytes)" \
   sh -c "s=\$(find $B -type f -exec cat {} + | wc -c | tr -d ' '); echo \"\$s bytes\"; [ \"\${s:-0}\" -gt 0 ] && [ \"\$s\" -lt 10485760 ]"

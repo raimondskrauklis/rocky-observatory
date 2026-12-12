@@ -29,7 +29,9 @@ Do not ask Continue?. After each Deliverable, next heading. After the ship gate,
 - Paths in tracked files are repo-relative or `/Applications/...`; never a home-directory path (D-015). No Cyrillic (D-017).
 - `rule_packs: []` for `apps/game-unity/**` and `docs/**`. Do not run Bugbot in P0.
 
-**Blocked rule (steering Handoff):** if P0.1 shows no editor, or P0.2 fails on licensing (`No valid Unity Editor license found` or similar in the log), leave the review-context changes from P0.0 in place, write one README Notes line naming what is needed from the product owner (for example: sign in with `~/.unity/bin/unity auth login` or Unity Hub to activate a Personal license), commit P0.0 alone with message `feat(02-unity-greybox-slice): P0 review context (blocked on Unity)`, and end the LOOP. Do not stub Unity files to get past it.
+**Blocked rule (steering Handoff):** if any P0.1 line fails (no editor, no WebGL module, or no active license), or P0.2 still fails on licensing (`No valid Unity Editor license found` or similar in the log), stop before any further batch run. Delete anything a failed batch open generated under `apps/game-unity/` (`git status --short --untracked-files=all apps/game-unity`, then remove only untracked paths). Leave the P0.0 changes in place. Write one README Notes line naming what is needed from the product owner: "sign in and activate a Personal license (Unity Hub, or `~/.unity/bin/unity auth login` then `unity license activate`)". Commit exactly `.revy/review-context.json`, `.agent/review-context.json`, `.cursor/BUGBOT.md`, and `docs/programs/02-unity-greybox-slice/README.md` with message `feat(02-unity-greybox-slice): P0.0 review context (blocked on Unity)`, and end the LOOP. Do not stub Unity files to get past it.
+
+**On resume after a block:** re-run the P0.0 Deliverable (expect green with no edit), then start at P0.1. The ship-gate commit then carries only P0.1–P0.3 files and keeps the message `… P0 Unity project and program entry`.
 
 ## Out of scope for P0
 
@@ -79,30 +81,31 @@ Do not ask Continue?. After each Deliverable, next heading. After the ship gate,
 ```bash
 python3 -m json.tool .revy/review-context.json >/dev/null
 diff -q .revy/review-context.json .agent/review-context.json
-python3 -c 'import json; p=json.load(open(".revy/review-context.json")); assert p["active_program"]=="02-unity-greybox-slice"; assert [x["id"] for x in p["programs"]]==["02-unity-greybox-slice"]; assert p["programs"][0]["rule_packs"]==[]; assert "rule_packs_catalog" in p'
+python3 -c 'import json; p=json.load(open(".revy/review-context.json")); assert p["active_program"]=="02-unity-greybox-slice"; assert [x["id"] for x in p["programs"]]==["02-unity-greybox-slice"]; assert p["programs"][0]["rule_packs"]==[]; assert "rule_packs_catalog" in p; assert {"findings","general plan","execution"} <= {d["description"] for d in p["programs"][0]["paths"]}'
 grep -q '02-unity-greybox-slice' .cursor/BUGBOT.md && ! grep -qE 'Active program:\*+ none' .cursor/BUGBOT.md
 ```
 
 ## P0.1 — Unity is installed (Q1, D-028)
 
-**What:** Confirm the editor and the WebGL module exist. Do not install anything else.
+**What:** Confirm the editor, the WebGL module, and an active license exist **before any batch run**. Do not install anything else.
 
 **Files:** none
 
-**Deliverable:** both exit 0.
+**Deliverable:** all three exit 0.
 
 ```bash
 test -x /Applications/Unity/Hub/Editor/6000.3.30f1/Unity.app/Contents/MacOS/Unity
 test -d /Applications/Unity/Hub/Editor/6000.3.30f1/PlaybackEngines/WebGLSupport
+~/.unity/bin/unity license --json | python3 -c 'import json,sys; assert json.load(sys.stdin)["data"]["total"] > 0, "no active Unity license"'
 ```
 
-If either fails, apply the Blocked rule.
+If any line fails, apply the Blocked rule.
 
 ## P0.2 — Create the project in place
 
 **What:** Close any Editor. Run one batch open on the existing folder. Unity writes `ProjectSettings/`, `Packages/manifest.json`, `Packages/packages-lock.json`, and folder `.meta` files under `Assets/`. Then confirm Force Text serialization and Visible Meta Files (Unity 6 defaults). If either is not set, open the Editor GUI, set it in *Project Settings → Editor* (and *Version Control*), and close the Editor. Do not edit the `.asset` file by hand.
 
-Add `apps/game-unity/.gitignore` for files the IDE integration generates at the project root: `*.csproj`, `*.sln`, `*.slnx`, `.vs/`, `.vscode/`, `.idea/`, `*.userprefs`, `.utmp/`. The repo `.gitignore` already covers `Library/`, `Temp/`, `Obj/`, `Logs/`, `Build/`, `Builds/`, `UserSettings/`; do not edit it.
+Add `apps/game-unity/.gitignore` for files the IDE integration generates at the project root: `*.csproj`, `*.sln`, `*.slnx`, `.vs/`, `.vscode/`, `.idea/`, `.vsconfig`, `*.userprefs`, `.utmp/`, `mono_crash.*`, `sysinfo.txt`. The repo `.gitignore` already covers `Library/`, `Temp/`, `Obj/`, `Logs/`, `Build/`, `Builds/`, `UserSettings/`; do not edit it.
 
 **Files:** `apps/game-unity/ProjectSettings/**`, `apps/game-unity/Packages/manifest.json`, `apps/game-unity/Packages/packages-lock.json`, `apps/game-unity/Assets/**/*.meta`, `apps/game-unity/.gitignore`
 
@@ -111,7 +114,7 @@ mkdir -p apps/game-unity/Logs
 "$UNITY" -batchmode -quit -projectPath apps/game-unity -logFile apps/game-unity/Logs/p0-open.log
 ```
 
-**Deliverable:** every line exits 0, and the last two print nothing.
+**Deliverable:** the first three lines exit 0; the last two print nothing.
 
 ```bash
 grep -q '^m_EditorVersion: 6000\.3\.' apps/game-unity/ProjectSettings/ProjectVersion.txt
@@ -128,7 +131,7 @@ Then list `git status --short --untracked-files=all apps/game-unity | grep -v '_
 **What:**
 
 - Write `apps/game-unity/README.md`, at most 30 lines: what the project is (link `docs/game-design/greybox-slice.md`), the pinned version, the `UNITY=` line from the Decisions above, "close the Editor before batch runs", and an empty **Commands** section that P1 and P2 fill with commands that ran green.
-- In `docs/programs/02-unity-greybox-slice/acceptance.sh`, change `BASE=${P02_BASE:-origin/main}` to `BASE=${P02_BASE:-8792a463}` and update its comment (Program 01 merged at that SHA).
+- In `docs/programs/02-unity-greybox-slice/acceptance.sh`, change `BASE=${P02_BASE:-origin/main}` to `BASE=${P02_BASE:-8792a463}` and update its comment (Program 01 merged at that SHA). In the AC9 allow-list regex, drop `docs/programs/01-docs-and-skills-align/|` (Program 01 is merged, so that entry is dead).
 - In this folder's README, add one Notes line: date, Unity patch, anything Unity created outside `_Game/`. (The P0 row goes to done in ship gate step 6.)
 
 **Files:** `apps/game-unity/README.md`, `docs/programs/02-unity-greybox-slice/acceptance.sh`, `docs/programs/02-unity-greybox-slice/README.md`
@@ -145,7 +148,7 @@ grep -qE '^\| AC8a \|.*\| PASS \|' docs/programs/02-unity-greybox-slice/evidence
 
 ```bash
 scripts/check.sh
-find apps/game-unity docs/programs/02-unity-greybox-slice -type f -not -path '*/Library/*' -exec perl -CSD -ne 'print "$ARGV:$.\n" if /\p{Cyrillic}/' {} + | grep . && exit 1 || true
+! find apps/game-unity docs/programs/02-unity-greybox-slice -type f -not -path '*/Library/*' -not -path '*/Build/*' -exec perl -CSD -ne 'print "$ARGV:$.\n" if /\p{Cyrillic}/' {} + | grep .
 grep -q '^m_EditorVersion: 6000\.3\.' apps/game-unity/ProjectSettings/ProjectVersion.txt
 diff -q .revy/review-context.json .agent/review-context.json
 ```
