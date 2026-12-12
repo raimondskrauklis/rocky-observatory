@@ -78,8 +78,8 @@ Then run the builder a second time and run the tests.
 ```bash
 m1=$(cat $U/Assets/_Game/ScriptableObjects/GameEvents.asset.meta $U/Assets/_Game/Scenes/Greybox_Grey.mat.meta | md5)
 "$UNITY" -batchmode -quit -projectPath $U -executeMethod Observatory.Greybox.EditorTools.GreyboxSceneBuilder.Build -logFile $U/Logs/p2-build2.log
-"$UNITY" -batchmode -projectPath $U -runTests -testPlatform EditMode -testResults $U/Logs/editmode-results.xml -logFile $U/Logs/editmode.log
-"$UNITY" -batchmode -projectPath $U -runTests -testPlatform PlayMode -testResults $U/Logs/playmode-results.xml -logFile $U/Logs/playmode.log
+"$UNITY" -batchmode -projectPath $U -runTests -testPlatform EditMode -testResults $PWD/$U/Logs/editmode-results.xml -logFile $U/Logs/editmode.log
+"$UNITY" -batchmode -projectPath $U -runTests -testPlatform PlayMode -testResults $PWD/$U/Logs/playmode-results.xml -logFile $U/Logs/playmode.log
 ```
 
 **Deliverable:** all three exit 0; `[ "$m1" = "$(cat $U/Assets/_Game/ScriptableObjects/GameEvents.asset.meta $U/Assets/_Game/Scenes/Greybox_Grey.mat.meta | md5)" ]` exits 0 (GUIDs unchanged by the second `Build()`); `grep -c '<test-case' $U/Logs/editmode-results.xml` → prints ≥ 2. From P3 on, the same check is `git diff --quiet -- <both .meta files>` after any `Build()`.
@@ -102,8 +102,8 @@ git ls-files --others --exclude-standard -- $U/Assets $U/ProjectSettings    # �
 
 ```bash
 scripts/check.sh
-"$UNITY" -batchmode -projectPath $U -runTests -testPlatform EditMode -testResults $U/Logs/editmode-results.xml -logFile $U/Logs/editmode.log
-"$UNITY" -batchmode -projectPath $U -runTests -testPlatform PlayMode -testResults $U/Logs/playmode-results.xml -logFile $U/Logs/playmode.log
+"$UNITY" -batchmode -projectPath $U -runTests -testPlatform EditMode -testResults $PWD/$U/Logs/editmode-results.xml -logFile $U/Logs/editmode.log
+"$UNITY" -batchmode -projectPath $U -runTests -testPlatform PlayMode -testResults $PWD/$U/Logs/playmode-results.xml -logFile $U/Logs/playmode.log
 ! find apps/game-unity docs/programs/02-unity-greybox-slice -type f -not -path '*/Library/*' -not -path '*/Build/*' -exec perl -CSD -ne 'print "$ARGV:$.\n" if /\p{Cyrillic}/' {} + | grep .
 ```
 

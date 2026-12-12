@@ -36,7 +36,11 @@ check  AC4  "WebGL settings: WebGL2, Brotli, threading off, stripping High, heap
          grep -A3 '^  managedStrippingLevel:' \$f | grep -q '^    WebGL: 3\$' || { echo 'stripping not High'; exit 1; }"
 human  AC5  "Manual Chrome playthrough (dated checklist in README notes)"
 pending AC6  "?smoke=1 success beacon and forced-failure beacon within 5 s"         # P4 fills: PlayMode smoke test command
-pending AC7  "EditMode + PlayMode tests green (tone, camera height, switch gating, light order)" # P2 fills; P3/P4 extend
+# Same lines as apps/game-unity/README.md Commands. -runTests without -quit: exit 0 = all pass, 2 = a test failed.
+# -testResults must be absolute; Unity resolves a relative path against the project folder.
+check  AC7  "EditMode + PlayMode tests green (tone, camera height, switch gating, light order)" \
+  sh -c "\"$UNITY\" -batchmode -projectPath $U -runTests -testPlatform EditMode -testResults \$PWD/$U/Logs/editmode-results.xml -logFile $U/Logs/editmode.log || { echo 'EditMode failed'; exit 1; }
+         \"$UNITY\" -batchmode -projectPath $U -runTests -testPlatform PlayMode -testResults \$PWD/$U/Logs/playmode-results.xml -logFile $U/Logs/playmode.log || { echo 'PlayMode failed'; exit 1; }"
 absent AC8a "No generated Unity folders in git status" \
   sh -c "git status --short --untracked-files=all $U | grep -E '/(Library|Temp|Logs|UserSettings|Build)/'"
 absent AC8b "No art or audio files added under Art/ or Audio/" \
@@ -44,7 +48,7 @@ absent AC8b "No art or audio files added under Art/ or Audio/" \
 absent AC8c "No image, model, or audio file added by this program" \
   sh -c "git diff --name-only --diff-filter=A $BASE...HEAD | grep -iE '\.(png|jpe?g|tga|psd|exr|hdr|fbx|obj|glb|gltf|blend|wav|mp3|ogg|m4a)$'"
 absent AC9  "Changes stay in scope (Unity app, this program, slice doc, review bookkeeping, repo checks)" \
-  sh -c "git diff --name-only $BASE...HEAD | grep -vE '^(apps/game-unity/|docs/programs/02-unity-greybox-slice/|docs/game-design/greybox-slice.md|\.revy/review-context.json|\.agent/review-context.json|\.cursor/BUGBOT.md)'"
+  sh -c "git diff --name-only $BASE...HEAD | grep -vE '^(apps/game-unity/|docs/programs/02-unity-greybox-slice/|docs/game-design/greybox-slice.md|\.revy/review-context.json|\.agent/review-context.json|\.agent/manifest.json|\.cursor/BUGBOT.md)'"   # manifest: Q13 approved 2026-12-13
 human  AC10 "Commit per phase; Bugbot clean once before the last push; pushed on the product owner's word"
 human  AC11 "README checklist ticked; open D-rows re-listed or answered"
 human  AC12 "Feel gate: dark to light reads as wonder with a hint of spooky (D-031)"

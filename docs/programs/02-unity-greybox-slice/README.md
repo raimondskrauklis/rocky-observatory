@@ -20,7 +20,7 @@ Linear order for `phase-execution`. Branch `feat/02-unity-greybox-slice`; one PR
 | Phase | File | Push | Status |
 |:---|:---|:---|:---|
 | P0 — Unity project and program entry | [P0_EXECUTION.md](./P0_EXECUTION.md) | local | done `02a9b5ff` (Unity 6000.3.30f1) |
-| P1 — Web build spike | [P1_EXECUTION.md](./P1_EXECUTION.md) | first-push | pending |
+| P1 — Web build spike | [P1_EXECUTION.md](./P1_EXECUTION.md) | first-push | done (`d79aed7f`, 8,253,648 bytes) |
 | P2 — Core, events, scene builder | [P2_EXECUTION.md](./P2_EXECUTION.md) | local | pending |
 | P3 — Sofi, interaction, Pluto | [P3_EXECUTION.md](./P3_EXECUTION.md) | local | pending |
 | P4 — Tone, smoke, beacon, Web verification | [P4_EXECUTION.md](./P4_EXECUTION.md) | local | pending |
@@ -45,6 +45,9 @@ Linear order for `phase-execution`. Branch `feat/02-unity-greybox-slice`; one PR
 - **Notes / what's done:** 2026-12-13 — P0: the product owner activated a Unity Personal license (`unity license` lists it). One batch open created the project in place with Unity 6000.3.30f1 in 28 s. Force Text and Visible Meta Files are the defaults. Outside `Assets/_Game/`, Unity created only `ProjectSettings/*`, `Packages/manifest.json`, `Packages/packages-lock.json`, and the `_Game.meta` and `ThirdParty.meta` folder metas. The template package `com.unity.multiplayer.center` is removed in P1.0.
 - **Notes / what's done:** 2026-12-13 — P1: URP kept (no fallback needed). Unity 6000.3.30f1. Empty-scene WebGL2 release build: **8,253,648 bytes** Brotli (wasm 6,464,619; data 1,671,258; framework 71,301; loader 26,983), `real` 5:42 with Disk Size + LTO. Without LTO it was 8,769,589 bytes in 106 s. The size is over 5 MB, so we investigated it (D-024). The wasm is the engine plus IL2CPP output of the stripped managed code: UIElements (~1.8 MB IL), mscorlib (~1.3 MB), Input System (~0.85 MB), Core RP + URP (~1.1 MB). The data file is mostly URP shaders and the default resources. It stays under the 10 MB budget. Engine-module stripping and dropping UI Toolkit are the levers if P2–P5 push it toward 10 MB.
 - **Notes / what's done:** 2026-12-13 — P1.4: the empty-scene WebGL build loaded in the Cursor browser tab (Chromium) from `tools/serve_webgl.py`. Canvas 960×600 with an active WebGL2 context, the loading bar hidden, and no warning banner or console errors. 8,253,648 bytes, Brotli served directly (no fallback build). Headers checked with curl: `Content-Encoding: br` and `application/wasm`.
+- **Notes / what's done:** 2026-12-13 — P1 pushed. PR: [#3](https://github.com/raimondskrauklis/rocky-observatory/pull/3). Revy reviews it; comments are handled after the P6 batch push.
+- **Notes / what's done:** 2026-12-13 — Q13: the product owner asked the agent to recommend and apply. **Yes**: `.agent/manifest.json` `test_commands` gains `apps/game-unity/**` with the EditMode then PlayMode batch commands, and AC9 allows `.agent/manifest.json`. Why: the commands are real and ran green. `babysit-revy-pr` and the ship gates read `test_commands`, so a C# change gets the tests without anyone remembering the README. D-014 keeps `scripts/check.sh` as `**`.
+- **Notes / what's done:** 2026-12-13 — P2: four assemblies; six core scripts; `Build()` writes the full Q7 layout (40 objects, every light off, root camera). `Greybox.unity` is generated: review `GreyboxSceneBuilder.cs`, not the scene diff (`apps/game-unity/.gitattributes` marks it generated). Unity resolves a relative `-testResults` against the project folder, so every recorded test command now uses `$PWD/$U/Logs/…` (P2–P6 execution files fixed).
 
 ### Supervisor (Sofi & Co)
 - [x] Draft `findings.md` and `steering.md` (2026-12-12)

@@ -78,8 +78,8 @@ EditMode command → exit 0.
 
 ```bash
 scripts/check.sh
-"$UNITY" -batchmode -projectPath $U -runTests -testPlatform EditMode -testResults $U/Logs/editmode-results.xml -logFile $U/Logs/editmode.log
-"$UNITY" -batchmode -projectPath $U -runTests -testPlatform PlayMode -testResults $U/Logs/playmode-results.xml -logFile $U/Logs/playmode.log
+"$UNITY" -batchmode -projectPath $U -runTests -testPlatform EditMode -testResults $PWD/$U/Logs/editmode-results.xml -logFile $U/Logs/editmode.log
+"$UNITY" -batchmode -projectPath $U -runTests -testPlatform PlayMode -testResults $PWD/$U/Logs/playmode-results.xml -logFile $U/Logs/playmode.log
 ! find apps/game-unity docs/programs/02-unity-greybox-slice -type f -not -path '*/Library/*' -not -path '*/Build/*' -exec perl -CSD -ne 'print "$ARGV:$.\n" if /\p{Cyrillic}/' {} + | grep .
 ```
 

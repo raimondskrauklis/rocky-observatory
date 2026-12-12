@@ -66,7 +66,7 @@ Then replace `pending AC6` in `acceptance.sh` with a `check AC6` that runs the P
 **Files:** `Tests/PlayMode/SmokeTests.cs` (+ `.meta`), `docs/programs/02-unity-greybox-slice/acceptance.sh`, `apps/game-unity/README.md`
 
 ```bash
-"$UNITY" -batchmode -projectPath $U -runTests -testPlatform PlayMode -testFilter Observatory.Greybox.Tests.PlayMode.SmokeTests -testResults $U/Logs/smoke-results.xml -logFile $U/Logs/smoke.log
+"$UNITY" -batchmode -projectPath $U -runTests -testPlatform PlayMode -testFilter Observatory.Greybox.Tests.PlayMode.SmokeTests -testResults $PWD/$U/Logs/smoke-results.xml -logFile $U/Logs/smoke.log
 grep -E '\[smoke\] step' $U/Logs/smoke.log
 ```
 
@@ -114,8 +114,8 @@ git ls-files --others --exclude-standard -- $U/Assets $U/ProjectSettings    # â†
 
 ```bash
 scripts/check.sh
-"$UNITY" -batchmode -projectPath $U -runTests -testPlatform EditMode -testResults $U/Logs/editmode-results.xml -logFile $U/Logs/editmode.log
-"$UNITY" -batchmode -projectPath $U -runTests -testPlatform PlayMode -testResults $U/Logs/playmode-results.xml -logFile $U/Logs/playmode.log
+"$UNITY" -batchmode -projectPath $U -runTests -testPlatform EditMode -testResults $PWD/$U/Logs/editmode-results.xml -logFile $U/Logs/editmode.log
+"$UNITY" -batchmode -projectPath $U -runTests -testPlatform PlayMode -testResults $PWD/$U/Logs/playmode-results.xml -logFile $U/Logs/playmode.log
 ! find apps/game-unity docs/programs/02-unity-greybox-slice -type f -not -path '*/Library/*' -not -path '*/Build/*' -exec perl -CSD -ne 'print "$ARGV:$.\n" if /\p{Cyrillic}/' {} + | grep .
 ```
 

@@ -19,6 +19,8 @@ namespace Observatory.Greybox.EditorTools
     public static class GreyboxSceneBuilder
     {
         public const string ScenePath = "Assets/_Game/Scenes/Greybox.unity";
+        public const string GreyMaterialPath = "Assets/_Game/Scenes/Greybox_Grey.mat";
+        public const string GameEventsPath = "Assets/_Game/ScriptableObjects/GameEvents.asset";
         const string SettingsDir = "Assets/_Game/Settings";
         const string UrpAssetPath = SettingsDir + "/Greybox_URP.asset";
         const string UrpRendererPath = SettingsDir + "/Greybox_URP_Renderer.asset";
@@ -44,17 +46,193 @@ namespace Observatory.Greybox.EditorTools
             Run(() =>
             {
                 Directory.CreateDirectory(Path.GetDirectoryName(ScenePath));
+                var material = EnsureGreyMaterial();
+                var events = EnsureGameEvents();
                 var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
-                var camera = new GameObject("Camera");
-                camera.AddComponent<Camera>();
-                camera.tag = "MainCamera";
+                SetDarkEnvironment();
+                BuildLayout(material, events);
 
                 if (!EditorSceneManager.SaveScene(scene, ScenePath))
                     throw new Exception("Could not save " + ScenePath);
                 EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
                 AssetDatabase.SaveAssets();
             });
+        }
+
+        // ---- Layout (general plan, Q7). Units are metres; floor top y = 0; walls 0.1 m, centred on the boundary line.
+
+        const float Wall = 0.1f;
+        const float DoorHeight = 2.2f;
+
+        static void BuildLayout(Material grey, GameEvents events)
+        {
+            // Tower base: x -5..5, z -5..5, ceiling 4. Doorway in the south wall, x -0.6..0.6.
+            var tower = new GameObject("TowerBase").transform;
+            Slab("Floor", tower, grey, -5, 5, -5, 5, -Wall, 0);
+            Slab("Ceiling", tower, grey, -5, 5, -5, 5, 4f, 4f + Wall);
+            WallZ("Wall_North", tower, grey, 5, -5, 5, 4f);
+            WallX("Wall_East", tower, grey, 5, -5, 5, 4f);
+            WallX("Wall_West", tower, grey, -5, -5, 5, 4f);
+            WallZ("Wall_South_W", tower, grey, -5, -5, -0.6f, 4f);
+            WallZ("Wall_South_E", tower, grey, -5, 0.6f, 5, 4f);
+            Box("Wall_South_Lintel", tower, grey, -0.6f, 0.6f, DoorHeight, 4f, -5 - Wall / 2, -5 + Wall / 2);
+
+            // Generator room: x -3..3, z -11..-5, ceiling 3. North wall is the tower's south wall.
+            // The west wall is shared with the stairwell, so it rises to the stairwell ceiling (6).
+            var generator = new GameObject("GeneratorRoom").transform;
+            Slab("Floor", generator, grey, -3, 3, -11, -5, -Wall, 0);
+            Slab("Ceiling", generator, grey, -3, 3, -11, -5, 3f, 3f + Wall);
+            WallZ("Wall_South", generator, grey, -11, -3, 3, 3f);
+            WallX("Wall_East", generator, grey, 3, -11, -5, 3f);
+            WallX("Wall_West_S", generator, grey, -3, -11, -9.1f, 6f);
+            WallX("Wall_West_N", generator, grey, -3, -7.9f, -5, 6f);
+            Box("Wall_West_Lintel", generator, grey, -3 - Wall / 2, -3 + Wall / 2, DoorHeight, 6f, -9.1f, -7.9f);
+
+            // Stairwell: x -6..-3, z -10..-7, ceiling 6. East wall is the generator room's west wall.
+            var stairwell = new GameObject("Stairwell").transform;
+            Slab("Floor", stairwell, grey, -6, -3, -10, -7, -Wall, 0);
+            Slab("Ceiling", stairwell, grey, -6, -3, -10, -7, 6f, 6f + Wall);
+            WallZ("Wall_North", stairwell, grey, -7, -6, -3, 6f);
+            WallZ("Wall_South", stairwell, grey, -10, -6, -3, 6f);
+            WallX("Wall_West", stairwell, grey, -6, -10, -7, 6f);
+
+            // Lights, all off at start. Enabled is the on/off switch, never intensity.
+            var mainLight = PointLight("MainLight", new Vector3(0, 3.5f, 0), 10f, 2f);
+            var stairLights = new[]
+            {
+                PointLight("StairLight_0", new Vector3(-4.5f, 1.0f, -8.5f), 4f, 1.5f),
+                PointLight("StairLight_1", new Vector3(-4.5f, 2.5f, -8.5f), 4f, 1.5f),
+                PointLight("StairLight_2", new Vector3(-4.5f, 4.0f, -8.5f), 4f, 1.5f),
+            };
+
+            // Switch plate on the south wall at adult chest height. Behaviour lands in P3.
+            var sw = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            sw.name = "Switch";
+            sw.transform.position = new Vector3(2.5f, 1.6f, -4.9f);
+            sw.transform.localScale = new Vector3(0.2f, 0.3f, 0.1f);
+            sw.GetComponent<Renderer>().sharedMaterial = grey;
+
+            Box("GeneratorBox", null, grey, 0.5f, 2.5f, 0, 1, -9.5f, -8.5f);
+
+            // Cable: two segments with a gap from x -0.5 to -1.5 that Pluto bridges in P3.
+            var cable = new GameObject("CableLine").transform;
+            Line("Segment_Generator", cable, grey, new Vector3(0.5f, 0.02f, -9), new Vector3(-0.5f, 0.02f, -9));
+            Line("Segment_Stairwell", cable, grey,
+                new Vector3(-1.5f, 0.02f, -9), new Vector3(-2.9f, 0.02f, -9.6f),
+                new Vector3(-3.1f, 0.02f, -9.6f), new Vector3(-3.1f, 4.0f, -9.6f));
+            Empty("CableGap", new Vector3(-1.0f, 0.02f, -9));
+
+            // Sofi and Pluto: placeholders; their components land in P3.
+            Empty("Sofi", Vector3.zero).transform.rotation = Quaternion.Euler(0, 180, 0);
+            Empty("Pluto", new Vector3(-3.5f, 0.8f, 3.5f));
+
+            // Root camera so the build always renders; P3 moves it under Sofi/CameraRig.
+            var cam = new GameObject("Camera");
+            cam.tag = "MainCamera";
+            cam.transform.SetPositionAndRotation(new Vector3(0, 1.0f, 0), Quaternion.Euler(0, 180, 0));
+            var camera = cam.AddComponent<Camera>();
+            camera.clearFlags = CameraClearFlags.SolidColor;
+            camera.backgroundColor = Color.black;
+            camera.nearClipPlane = 0.05f;
+
+            var managers = new GameObject("Managers").transform;
+            var group = Child("LightGroup_Main", managers).AddComponent<LightGroup>();
+            group.Events = events;
+            group.Lights.Add(mainLight);
+            var sequence = Child("LightSequence_Stair", managers).AddComponent<LightSequence>();
+            sequence.Events = events;
+            sequence.Lights.AddRange(stairLights);
+            Child("VersionDisplay", managers).AddComponent<VersionDisplay>();
+        }
+
+        static void SetDarkEnvironment()
+        {
+            RenderSettings.skybox = null;
+            RenderSettings.ambientMode = AmbientMode.Flat;
+            RenderSettings.ambientLight = new Color(0.03f, 0.03f, 0.04f);
+            RenderSettings.fog = false;
+        }
+
+        static GameObject Empty(string name, Vector3 position)
+        {
+            var go = new GameObject(name);
+            go.transform.position = position;
+            return go;
+        }
+
+        static GameObject Child(string name, Transform parent)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            return go;
+        }
+
+        static GameObject Box(string name, Transform parent, Material mat,
+            float x0, float x1, float y0, float y1, float z0, float z1)
+        {
+            var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            go.name = name;
+            go.transform.SetParent(parent, false);
+            go.transform.position = new Vector3((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+            go.transform.localScale = new Vector3(x1 - x0, y1 - y0, z1 - z0);
+            go.GetComponent<Renderer>().sharedMaterial = mat;
+            return go;
+        }
+
+        static void Slab(string name, Transform parent, Material mat, float x0, float x1, float z0, float z1, float y0, float y1) =>
+            Box(name, parent, mat, x0, x1, y0, y1, z0, z1);
+
+        /// <summary>Wall along x at a fixed z.</summary>
+        static void WallZ(string name, Transform parent, Material mat, float z, float x0, float x1, float height) =>
+            Box(name, parent, mat, x0, x1, 0, height, z - Wall / 2, z + Wall / 2);
+
+        /// <summary>Wall along z at a fixed x.</summary>
+        static void WallX(string name, Transform parent, Material mat, float x, float z0, float z1, float height) =>
+            Box(name, parent, mat, x - Wall / 2, x + Wall / 2, 0, height, z0, z1);
+
+        static Light PointLight(string name, Vector3 position, float range, float intensity)
+        {
+            var light = Empty(name, position).AddComponent<Light>();
+            light.type = LightType.Point;
+            light.range = range;
+            light.intensity = intensity;
+            light.color = new Color(1f, 0.93f, 0.8f);
+            light.shadows = LightShadows.None;
+            light.enabled = false;
+            return light;
+        }
+
+        static void Line(string name, Transform parent, Material mat, params Vector3[] points)
+        {
+            var line = Child(name, parent).AddComponent<LineRenderer>();
+            line.useWorldSpace = true;
+            line.positionCount = points.Length;
+            line.SetPositions(points);
+            line.widthMultiplier = 0.04f;
+            line.sharedMaterial = mat;
+            line.shadowCastingMode = ShadowCastingMode.Off;
+        }
+
+        static Material EnsureGreyMaterial()
+        {
+            var mat = AssetDatabase.LoadAssetAtPath<Material>(GreyMaterialPath);
+            if (mat != null) return mat;
+            var shader = Shader.Find("Universal Render Pipeline/Lit")
+                         ?? throw new Exception("URP Lit shader not found");
+            mat = new Material(shader) { color = new Color(0.5f, 0.5f, 0.5f) };
+            AssetDatabase.CreateAsset(mat, GreyMaterialPath);
+            return mat;
+        }
+
+        static GameEvents EnsureGameEvents()
+        {
+            var events = AssetDatabase.LoadAssetAtPath<GameEvents>(GameEventsPath);
+            if (events != null) return events;
+            Directory.CreateDirectory(Path.GetDirectoryName(GameEventsPath));
+            events = ScriptableObject.CreateInstance<GameEvents>();
+            AssetDatabase.CreateAsset(events, GameEventsPath);
+            return events;
         }
 
         /// <summary>Builds the committed scene as-is. Never calls Build() and never writes tracked files.</summary>
