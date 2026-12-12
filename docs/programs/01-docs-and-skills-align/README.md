@@ -19,9 +19,8 @@ Linear order for `phase-execution`. Every phase is `Push: local` because this pr
 | P2 — Handoff convention | [P2_EXECUTION.md](./P2_EXECUTION.md) | local | done |
 | P3 — Planning skills | [P3_EXECUTION.md](./P3_EXECUTION.md) | local | done |
 | P4 — Design docs match the RT-32 | [P4_EXECUTION.md](./P4_EXECUTION.md) | local | done |
-- Hero-prop example is the Scene 1 generator, pending confirm.
 | P5 — Reference library | [P5_EXECUTION.md](./P5_EXECUTION.md) | local | done |
-| P6 — Closeout | [P6_EXECUTION.md](./P6_EXECUTION.md) | local | pending |
+| P6 — Closeout | [P6_EXECUTION.md](./P6_EXECUTION.md) | local | done |
 
 ## Checklist
 
@@ -29,8 +28,8 @@ Linear order for `phase-execution`. Every phase is `Push: local` because this pr
 - [x] Draft `general-plan.md` (`create-general-plan`)
 - [x] Run `architecture-peer-review` (pass with `BLOCK: no`)
 - [x] Draft execution plan(s) (`create-execution-plan`)
-- [ ] Run `phase-execution` (no Bugbot; this program does not push)
-- **Notes / what's done:** 2026-12-12 — `general-plan.md` drafted (P0 review context through P5 closeout). Open: Q9, Q10. Hero-prop example proposed: Scene 1 generator, pending confirm.
+- [x] Run `phase-execution` (no Bugbot; this program does not push)
+- **Notes / what's done:** 2026-12-12 — `phase-execution` completed on branch `feat/01-docs-and-skills-align`. Commits: `37ab6392` P0 review context; `ad81ea8d` P1 repo stays public; `aebdbf1c` P2 handoff convention; `abeca8dc` P3 planning skills; `b5a4c804` P4 RT-32 design docs; `7fc46891` P5 ignore reference media binaries; `284ec29a` P5 reference library pointers; P6 closeout (this commit). Q9 stays open. Q10 locked public.
 - **Notes / what's done:** 2026-12-12 — architecture peer review pass 1 BLOCK yes (Q10 still open in the plan; no public-alignment task; reference-text check unowned; Bugbot scope omits `docs/**` and `.cursorrules`). Pass: `reviews/architecture-peer-review/pass-01-2026-12-12.md`.
 - **Notes / what's done:** 2026-12-12 — plan updated from pass 1. Q10 locked public (P1). P0 scope includes `docs/**` and `.cursorrules`. P5 checks reference text before any `assets/` commit. Peer-review checkbox stays open until a pass with BLOCK no.
 - **Notes / what's done:** 2026-12-12 — pass 2 BLOCK no. Pass: `reviews/architecture-peer-review/pass-02-2026-12-12.md`.
