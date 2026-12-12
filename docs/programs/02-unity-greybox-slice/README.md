@@ -11,7 +11,21 @@ Tone guard (repo is public): the place is *broken, not ruined*; child-lens wonde
 - [general-plan.md](./general-plan.md) — phases P0–P6 (revision 2)
 - [acceptance.sh](./acceptance.sh) — steering criteria 1–12 as commands; `scripts/accept.sh docs/programs/02-unity-greybox-slice` writes `evidence.md` (`pending` rows are filled by P1, P2, P4)
 - [reviews/architecture-peer-review/](./reviews/architecture-peer-review/README.md) — peer-review passes
-- Later, written by the IDE agent: `P*_EXECUTION.md`; by the supervisor: `prompts/02..04`
+- Execution files `P0_EXECUTION.md` … `P6_EXECUTION.md` (table below); later, by the supervisor: `prompts/02..04`
+
+## Execution
+
+Linear order for `phase-execution`. Branch `feat/02-unity-greybox-slice`; one PR, opened by the P1 push (D-006). Bugbot runs once, in P6 before its push (D-008).
+
+| Phase | File | Push | Status |
+|:---|:---|:---|:---|
+| P0 — Unity project and program entry | [P0_EXECUTION.md](./P0_EXECUTION.md) | local | pending |
+| P1 — Web build spike | [P1_EXECUTION.md](./P1_EXECUTION.md) | first-push | pending |
+| P2 — Core, events, scene builder | [P2_EXECUTION.md](./P2_EXECUTION.md) | local | pending |
+| P3 — Sofi, interaction, Pluto | [P3_EXECUTION.md](./P3_EXECUTION.md) | local | pending |
+| P4 — Tone, smoke, beacon, Web verification | [P4_EXECUTION.md](./P4_EXECUTION.md) | local | pending |
+| P5 — Closeout: evidence, gaps, doc sync | [P5_EXECUTION.md](./P5_EXECUTION.md) | local | pending |
+| P6 — Ship and Revy | [P6_EXECUTION.md](./P6_EXECUTION.md) | batch | pending |
 
 ## Before kickoff (product owner, not the IDE agent)
 - Install Unity Hub + a **6000.3.x LTS** editor **with WebGL Build Support** (nothing Unity-related is installed on the Mac today — findings F4, Q1).
@@ -22,11 +36,12 @@ Tone guard (repo is public): the place is *broken, not ruined*; child-lens wonde
 ### IDE Agent
 - [x] Draft `general-plan.md` (`create-general-plan`)
 - [ ] Run `architecture-peer-review` (pass with `BLOCK: no`)
-- [ ] Draft execution plan(s) (`create-execution-plan`)
+- [x] Draft execution plan(s) (`create-execution-plan`)
 - [ ] Run `phase-execution` and verify Bugbot clean
 - [ ] WebGL build loads in Chrome; `?smoke=1` beacons success; compressed size recorded (numbers in Notes)
 - **Notes / what's done:** 2026-12-12 — `general-plan.md` drafted (P0–P6). It runs on branch `feat/01-docs-and-skills-align` in the same PR, per the product owner. It accepts Q5, Q6, Q8–Q10, Q12–Q14, and Q16, and fixes the Q7 layout. The approved extras are `SmokeSteps.cs` and `Editor/GreyboxSceneBuilder.cs`. Unity is still not installed, so Q1 blocks P0. Q11, Q17, and Q20 are open. Supervisor ruling needed: steering says Bugbot before each commit, `AGENTS.md` says once before the last push, and the plan follows `AGENTS.md`.
 - **Notes / what's done:** 2026-12-12 — architecture review pass 1 BLOCK yes (7 high). `general-plan.md` revision 2 resolves it: tunables and smoke waypoint budget (every step ≤ 3.85 s), file-count table (16 under `Scripts/`; `PlayerIntent` in `SimpleController.cs`; `BuildWebGL()` in the scene builder; `tools/serve_webgl.py`), Brotli server + size command, structural scene-builder gate with GUID-stable assets, both `programs[]` entries kept until PR #2 merges, P6 re-verify rule, Pluto idle-until-met. Steering Bugbot/push lines and findings Q18 updated on the product owner's word. Program 01 post-ship fixes must be pushed and Revy idle before P0. Next: fresh `architecture-peer-review` pass 2.
+- **Notes / what's done:** 2026-12-12 — PR #2 merged Program 01 to `main` (`8792a463`). Program 02 moves to its own branch `feat/02-unity-greybox-slice` and its own PR (D-006). `general-plan.md` revision 3 records this. The product owner chose the skill-default cadence: P1 first-push opens the PR, P6 batch. Architecture pass 2 was skipped on the product owner's word. `P0_EXECUTION.md`–`P6_EXECUTION.md` written. Unity 6000.3.30f1 (arm64, Web Build Support) is installing; the license sign-in is the product owner's (blocks P0.2 if missing). Next: `execution-peer-review`, then `phase-execution`.
 
 ### Supervisor (Sofi & Co)
 - [x] Draft `findings.md` and `steering.md` (2026-12-12)
