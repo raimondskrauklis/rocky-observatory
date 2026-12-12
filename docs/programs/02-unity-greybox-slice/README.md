@@ -21,7 +21,7 @@ Linear order for `phase-execution`. Branch `feat/02-unity-greybox-slice`; one PR
 |:---|:---|:---|:---|
 | P0 — Unity project and program entry | [P0_EXECUTION.md](./P0_EXECUTION.md) | local | done `02a9b5ff` (Unity 6000.3.30f1) |
 | P1 — Web build spike | [P1_EXECUTION.md](./P1_EXECUTION.md) | first-push | done (`d79aed7f`, 8,253,648 bytes) |
-| P2 — Core, events, scene builder | [P2_EXECUTION.md](./P2_EXECUTION.md) | local | pending |
+| P2 — Core, events, scene builder | [P2_EXECUTION.md](./P2_EXECUTION.md) | local | done (`b1b7de95`; EditMode 9/9, PlayMode 1/1; 8,259,977 bytes) |
 | P3 — Sofi, interaction, Pluto | [P3_EXECUTION.md](./P3_EXECUTION.md) | local | pending |
 | P4 — Tone, smoke, beacon, Web verification | [P4_EXECUTION.md](./P4_EXECUTION.md) | local | pending |
 | P5 — Closeout: evidence, gaps, doc sync | [P5_EXECUTION.md](./P5_EXECUTION.md) | local | pending |
@@ -48,6 +48,8 @@ Linear order for `phase-execution`. Branch `feat/02-unity-greybox-slice`; one PR
 - **Notes / what's done:** 2026-12-13 — P1 pushed. PR: [#3](https://github.com/raimondskrauklis/rocky-observatory/pull/3). Revy reviews it; comments are handled after the P6 batch push.
 - **Notes / what's done:** 2026-12-13 — Q13: the product owner asked the agent to recommend and apply. **Yes**: `.agent/manifest.json` `test_commands` gains `apps/game-unity/**` with the EditMode then PlayMode batch commands, and AC9 allows `.agent/manifest.json`. Why: the commands are real and ran green. `babysit-revy-pr` and the ship gates read `test_commands`, so a C# change gets the tests without anyone remembering the README. D-014 keeps `scripts/check.sh` as `**`.
 - **Notes / what's done:** 2026-12-13 — P2: four assemblies; six core scripts; `Build()` writes the full Q7 layout (40 objects, every light off, root camera). `Greybox.unity` is generated: review `GreyboxSceneBuilder.cs`, not the scene diff (`apps/game-unity/.gitattributes` marks it generated). Unity resolves a relative `-testResults` against the project folder, so every recorded test command now uses `$PWD/$U/Logs/…` (P2–P6 execution files fixed).
+- **Notes / what's done:** 2026-12-13 — P3: `SimpleController` (with `PlayerIntent`), `Interactor`, `Switch`, `PlutoFollower`, `PlutoAssist`, `PlutoStretch` (12 runtime scripts). Builder: Sofi with the camera under `CameraRig`; Pluto as a 0.5 m trigger sphere at the idle point. The cable gap is a `Segment_Gap` line that stays off until Pluto bridges it. The switch's `onFlipped` has a persistent listener to `GameEvents.RaiseSwitchFlipped`. Found in this phase: `EditorSceneManager.NewScene` unloads unreferenced assets, so `Build()` loads the material and `GameEvents` after it. Persistent listeners are Runtime Only, so `SwitchGatingTests` uses a runtime listener and `GreyboxLayoutTests` checks the persistent wiring. The PlayMode `PlutoTests` run the real scene: idle until `Call()`, follow, then after `SwitchFlipped` Pluto bridges the gap → `CircuitClosed` → stair lights → `StairLightsOn`.
+- **Notes / what's done:** 2026-12-13 — P3.3 Editor playthrough: NOT RUN by agent (the agent cannot play the Editor GUI by hand). The PlayMode tests above cover the same loop automatically. T5 (does the stretched sphere read as a bridge?) is left to the product owner's P5.3 playtest.
 
 ### Supervisor (Sofi & Co)
 - [x] Draft `findings.md` and `steering.md` (2026-12-12)

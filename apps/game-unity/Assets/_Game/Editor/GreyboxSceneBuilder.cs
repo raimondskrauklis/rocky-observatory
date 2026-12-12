@@ -4,6 +4,7 @@ using System.Linq;
 using UnityEditor;
 using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
+using UnityEditor.Events;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -46,9 +47,10 @@ namespace Observatory.Greybox.EditorTools
             Run(() =>
             {
                 Directory.CreateDirectory(Path.GetDirectoryName(ScenePath));
+                // NewScene unloads unreferenced assets, so load the shared assets after it.
+                var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
                 var material = EnsureGreyMaterial();
                 var events = EnsureGameEvents();
-                var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
                 SetDarkEnvironment();
                 BuildLayout(material, events);
@@ -106,35 +108,30 @@ namespace Observatory.Greybox.EditorTools
                 PointLight("StairLight_2", new Vector3(-4.5f, 4.0f, -8.5f), 4f, 1.5f),
             };
 
-            // Switch plate on the south wall at adult chest height. Behaviour lands in P3.
+            // Switch plate on the south wall at adult chest height. Only requiresPluto keeps Sofi from using it.
             var sw = GameObject.CreatePrimitive(PrimitiveType.Cube);
             sw.name = "Switch";
             sw.transform.position = new Vector3(2.5f, 1.6f, -4.9f);
             sw.transform.localScale = new Vector3(0.2f, 0.3f, 0.1f);
             sw.GetComponent<Renderer>().sharedMaterial = grey;
+            var switchComponent = sw.AddComponent<Switch>();
+            switchComponent.RequiresPluto = true;
+            UnityEventTools.AddVoidPersistentListener(switchComponent.OnFlipped, events.RaiseSwitchFlipped);
 
             Box("GeneratorBox", null, grey, 0.5f, 2.5f, 0, 1, -9.5f, -8.5f);
 
-            // Cable: two segments with a gap from x -0.5 to -1.5 that Pluto bridges in P3.
+            // Cable: two segments with a gap from x -0.5 to -1.5. Segment_Gap is off until Pluto bridges it.
             var cable = new GameObject("CableLine").transform;
             Line("Segment_Generator", cable, grey, new Vector3(0.5f, 0.02f, -9), new Vector3(-0.5f, 0.02f, -9));
+            var gapSegment = Line("Segment_Gap", cable, grey, new Vector3(-0.5f, 0.02f, -9), new Vector3(-1.5f, 0.02f, -9));
+            gapSegment.enabled = false;
             Line("Segment_Stairwell", cable, grey,
                 new Vector3(-1.5f, 0.02f, -9), new Vector3(-2.9f, 0.02f, -9.6f),
                 new Vector3(-3.1f, 0.02f, -9.6f), new Vector3(-3.1f, 4.0f, -9.6f));
-            Empty("CableGap", new Vector3(-1.0f, 0.02f, -9));
+            var cableGap = Empty("CableGap", new Vector3(-1.0f, 0.02f, -9)).transform;
 
-            // Sofi and Pluto: placeholders; their components land in P3.
-            Empty("Sofi", Vector3.zero).transform.rotation = Quaternion.Euler(0, 180, 0);
-            Empty("Pluto", new Vector3(-3.5f, 0.8f, 3.5f));
-
-            // Root camera so the build always renders; P3 moves it under Sofi/CameraRig.
-            var cam = new GameObject("Camera");
-            cam.tag = "MainCamera";
-            cam.transform.SetPositionAndRotation(new Vector3(0, 1.0f, 0), Quaternion.Euler(0, 180, 0));
-            var camera = cam.AddComponent<Camera>();
-            camera.clearFlags = CameraClearFlags.SolidColor;
-            camera.backgroundColor = Color.black;
-            camera.nearClipPlane = 0.05f;
+            var sofi = BuildSofi();
+            BuildPluto(grey, events, sofi, switchComponent, cableGap, gapSegment);
 
             var managers = new GameObject("Managers").transform;
             var group = Child("LightGroup_Main", managers).AddComponent<LightGroup>();
@@ -144,6 +141,65 @@ namespace Observatory.Greybox.EditorTools
             sequence.Events = events;
             sequence.Lights.AddRange(stairLights);
             Child("VersionDisplay", managers).AddComponent<VersionDisplay>();
+        }
+
+        /// <summary>Sofi: pivot at the feet, 1.2 m capsule, CameraRig 1.0 m up, Camera under the rig (Q6, D-027).</summary>
+        static Transform BuildSofi()
+        {
+            var sofi = Empty("Sofi", Vector3.zero);
+            sofi.transform.rotation = Quaternion.Euler(0, 180, 0); // faces -z
+            var body = sofi.AddComponent<Rigidbody>();
+            body.mass = 30f;
+            body.interpolation = RigidbodyInterpolation.Interpolate;
+            body.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
+            body.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
+            var capsule = sofi.AddComponent<CapsuleCollider>();
+            capsule.height = 1.2f;
+            capsule.radius = 0.25f;
+            capsule.center = new Vector3(0, 0.6f, 0);
+
+            var rig = Child("CameraRig", sofi.transform);
+            rig.transform.localPosition = new Vector3(0, 1.0f, 0);
+            var cam = Child("Camera", rig.transform);
+            cam.tag = "MainCamera";
+            var camera = cam.AddComponent<Camera>();
+            camera.clearFlags = CameraClearFlags.SolidColor;
+            camera.backgroundColor = Color.black;
+            camera.nearClipPlane = 0.05f;
+            cam.AddComponent<AudioListener>();
+
+            var controller = sofi.AddComponent<SimpleController>();
+            controller.CameraRig = rig.transform;
+            controller.CameraTransform = cam.transform;
+            sofi.AddComponent<Interactor>().Controller = controller;
+            return sofi.transform;
+        }
+
+        /// <summary>Pluto: a small sphere, trigger collider, kinematic. It never pushes Sofi.</summary>
+        static void BuildPluto(Material grey, GameEvents events, Transform sofi, Switch sw, Transform cableGap, LineRenderer gapSegment)
+        {
+            var pluto = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            pluto.name = "Pluto";
+            pluto.transform.position = new Vector3(-3.5f, 0.8f, 3.5f);
+            pluto.transform.localScale = Vector3.one * 0.5f; // radius 0.25
+            pluto.GetComponent<Renderer>().sharedMaterial = grey;
+            pluto.GetComponent<Renderer>().shadowCastingMode = ShadowCastingMode.Off;
+            pluto.GetComponent<SphereCollider>().isTrigger = true;
+            pluto.AddComponent<Rigidbody>().isKinematic = true;
+
+            var follower = pluto.AddComponent<PlutoFollower>();
+            follower.Sofi = sofi;
+            follower.CableGap = cableGap;
+            var assist = pluto.AddComponent<PlutoAssist>();
+            assist.Follower = follower;
+            var stretch = pluto.AddComponent<PlutoStretch>();
+            stretch.Events = events;
+            stretch.Follower = follower;
+            stretch.CableGap = cableGap;
+            stretch.GapSegment = gapSegment;
+
+            sw.Pluto = follower;
+            sw.Assist = assist;
         }
 
         static void SetDarkEnvironment()
@@ -203,7 +259,7 @@ namespace Observatory.Greybox.EditorTools
             return light;
         }
 
-        static void Line(string name, Transform parent, Material mat, params Vector3[] points)
+        static LineRenderer Line(string name, Transform parent, Material mat, params Vector3[] points)
         {
             var line = Child(name, parent).AddComponent<LineRenderer>();
             line.useWorldSpace = true;
@@ -212,6 +268,7 @@ namespace Observatory.Greybox.EditorTools
             line.widthMultiplier = 0.04f;
             line.sharedMaterial = mat;
             line.shadowCastingMode = ShadowCastingMode.Off;
+            return line;
         }
 
         static Material EnsureGreyMaterial()

@@ -1,0 +1,101 @@
+using NUnit.Framework;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+
+namespace Observatory.Greybox.Tests
+{
+    /// <summary>
+    /// Steering criterion 5, through Interactor: the switch is in reach from the stand point,
+    /// does nothing without Pluto, and starts Pluto's assist with Pluto near.
+    /// </summary>
+    public class SwitchGatingTests
+    {
+        static readonly Vector3 StandPoint = new Vector3(2.5f, 0, -4.2f);
+        static readonly Vector3 SwitchPosition = new Vector3(2.5f, 1.6f, -4.9f);
+
+        GameEvents events;
+        Interactor interactor;
+        Switch sw;
+        PlutoFollower pluto;
+        PlutoAssist assist;
+
+        [SetUp]
+        public void SetUp()
+        {
+            EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            events = ScriptableObject.CreateInstance<GameEvents>();
+
+            var switchGo = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            switchGo.transform.position = SwitchPosition;
+            switchGo.transform.localScale = new Vector3(0.2f, 0.3f, 0.1f);
+            sw = switchGo.AddComponent<Switch>();
+            sw.RequiresPluto = true;
+            // The scene uses a persistent listener (Runtime Only, so it does not fire in EditMode);
+            // GreyboxLayoutTests checks that wiring. Here a runtime listener stands in for it.
+            sw.OnFlipped.AddListener(events.RaiseSwitchFlipped);
+
+            var plutoGo = new GameObject("Pluto");
+            pluto = plutoGo.AddComponent<PlutoFollower>();
+            assist = plutoGo.AddComponent<PlutoAssist>();
+            assist.Follower = pluto;
+            sw.Pluto = pluto;
+            sw.Assist = assist;
+
+            var sofi = new GameObject("Sofi");
+            sofi.transform.position = StandPoint;
+            interactor = sofi.AddComponent<Interactor>();
+        }
+
+        [TearDown]
+        public void TearDown() => Object.DestroyImmediate(events);
+
+        void Place(Vector3 sofiFeet, Vector3 plutoPosition)
+        {
+            interactor.transform.position = sofiFeet;
+            pluto.transform.position = plutoPosition;
+            Physics.SyncTransforms();
+        }
+
+        [Test]
+        public void InteractorFindsSwitchFromStandPoint()
+        {
+            Place(StandPoint, new Vector3(-3.5f, 0.8f, 3.5f));
+            Assert.That(interactor.FindTarget(), Is.SameAs(sw));
+        }
+
+        [Test]
+        public void WithoutPlutoNothingHappens()
+        {
+            Place(StandPoint, StandPoint + new Vector3(0, 0.8f, 5f));
+            Assert.That(interactor.TryInteract(), Is.True, "the switch is the target");
+            Assert.That(events.SwitchFlippedRaised, Is.False);
+            Assert.That(assist.IsAssisting, Is.False);
+            Assert.That(sw.Flipped, Is.False);
+        }
+
+        [Test]
+        public void WithPlutoNearTheAssistStarts()
+        {
+            Place(StandPoint, SwitchPosition + new Vector3(0.5f, -0.8f, 0.6f));
+            Assert.That(interactor.TryInteract(), Is.True);
+            Assert.That(assist.IsAssisting, Is.True);
+        }
+
+        [Test]
+        public void FromSpawnNothingIsInReach()
+        {
+            Place(Vector3.zero, new Vector3(-3.5f, 0.8f, 3.5f));
+            Assert.That(interactor.FindTarget(), Is.Null);
+        }
+
+        [Test]
+        public void WithoutRequiresPlutoTheSwitchFlipsDirectly()
+        {
+            sw.RequiresPluto = false;
+            Place(StandPoint, StandPoint + new Vector3(0, 0.8f, 5f));
+            interactor.TryInteract();
+            Assert.That(sw.Flipped, Is.True);
+            Assert.That(events.SwitchFlippedRaised, Is.True);
+        }
+    }
+}

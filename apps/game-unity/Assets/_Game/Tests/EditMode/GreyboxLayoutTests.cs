@@ -40,7 +40,7 @@ namespace Observatory.Greybox.Tests
                          "TowerBase", "GeneratorRoom", "Stairwell", "MainLight", "StairLight_0", "StairLight_1",
                          "StairLight_2", "Switch", "GeneratorBox", "CableLine", "CableGap", "Sofi", "Pluto",
                          "Managers", "Managers/LightGroup_Main", "Managers/LightSequence_Stair",
-                         "Managers/VersionDisplay", "Camera",
+                         "Managers/VersionDisplay", "Sofi/CameraRig/Camera", "CableLine/Segment_Gap",
                      })
                 Find(name);
         }
@@ -91,6 +91,40 @@ namespace Observatory.Greybox.Tests
             Assert.That(sequence.Delay, Is.EqualTo(0.5f));
 
             Assert.That(Find("Managers/VersionDisplay").GetComponent<VersionDisplay>(), Is.Not.Null);
+        }
+
+        [Test]
+        public void SofiAndPlutoAreWired()
+        {
+            var events = AssetDatabase.LoadAssetAtPath<GameEvents>(GreyboxSceneBuilder.GameEventsPath);
+            var sofi = Find("Sofi");
+            Assert.That(sofi.GetComponent<SimpleController>(), Is.Not.Null);
+            Assert.That(sofi.GetComponent<Interactor>().Controller, Is.SameAs(sofi.GetComponent<SimpleController>()));
+            var capsule = sofi.GetComponent<CapsuleCollider>();
+            Assert.That(capsule.height, Is.EqualTo(1.2f).Within(Tol));
+            Assert.That(capsule.center.y, Is.EqualTo(0.6f).Within(Tol));
+            Assert.That(Object.FindObjectsByType<Camera>(FindObjectsSortMode.None).Length, Is.EqualTo(1), "one camera, under Sofi");
+
+            var pluto = Find("Pluto");
+            AssertNear(new Vector3(-3.5f, 0.8f, 3.5f), pluto.transform.position, "Pluto idle point");
+            Assert.That(pluto.GetComponent<SphereCollider>().isTrigger, Is.True);
+            Assert.That(pluto.GetComponent<Rigidbody>().isKinematic, Is.True);
+            var follower = pluto.GetComponent<PlutoFollower>();
+            Assert.That(follower.Sofi, Is.SameAs(sofi.transform));
+            Assert.That(follower.CableGap, Is.SameAs(Find("CableGap").transform));
+            Assert.That(pluto.GetComponent<PlutoAssist>().Follower, Is.SameAs(follower));
+            var stretch = pluto.GetComponent<PlutoStretch>();
+            Assert.That(stretch.Events, Is.SameAs(events));
+            Assert.That(stretch.GapSegment, Is.SameAs(Find("CableLine/Segment_Gap").GetComponent<LineRenderer>()));
+            Assert.That(stretch.GapSegment.enabled, Is.False, "the gap starts open");
+
+            var sw = Find("Switch").GetComponent<Switch>();
+            Assert.That(sw.RequiresPluto, Is.True);
+            Assert.That(sw.Pluto, Is.SameAs(follower));
+            Assert.That(sw.Assist, Is.SameAs(pluto.GetComponent<PlutoAssist>()));
+            Assert.That(sw.OnFlipped.GetPersistentEventCount(), Is.EqualTo(1));
+            Assert.That(sw.OnFlipped.GetPersistentTarget(0), Is.SameAs(events));
+            Assert.That(sw.OnFlipped.GetPersistentMethodName(0), Is.EqualTo(nameof(GameEvents.RaiseSwitchFlipped)));
         }
 
         [Test]
