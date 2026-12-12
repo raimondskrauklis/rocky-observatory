@@ -20,3 +20,18 @@ Close the Unity Editor before every batch command; batch runs fail while the Edi
 ## Commands
 
 Filled in as each command runs green (Program 02 P1, P2, P4).
+
+```bash
+# Project settings by code (input, URP asset, quality level, WebGL player settings). Re-open once afterwards.
+"$UNITY" -batchmode -quit -projectPath $U -executeMethod Observatory.Greybox.EditorTools.GreyboxSceneBuilder.ApplyProjectSettings -logFile $U/Logs/settings.log
+# Regenerate Assets/_Game/Scenes/Greybox.unity (only after changing the builder; commit the result).
+"$UNITY" -batchmode -quit -projectPath $U -executeMethod Observatory.Greybox.EditorTools.GreyboxSceneBuilder.Build -logFile $U/Logs/build-scene.log
+# WebGL release build of the committed scene to $U/Build/WebGL (writes no tracked file).
+"$UNITY" -batchmode -quit -projectPath $U -executeMethod Observatory.Greybox.EditorTools.GreyboxSceneBuilder.BuildWebGL -logFile $U/Logs/build-webgl.log
+# Size (bytes, Brotli output as shipped).
+find $U/Build/WebGL -type f -exec cat {} + | wc -c
+# Serve the Brotli build on http://127.0.0.1:8765/ (loopback only; local testing, not production).
+python3 $U/tools/serve_webgl.py $U/Build/WebGL 8765
+```
+
+The release build uses Disk Size with LTO (D-024 forbids LTO only for development builds). On the empty scene it takes about 5.5 minutes and is about 0.5 MB smaller than Disk Size without LTO.

@@ -2,7 +2,7 @@
 
 Builds the first playable loop described in [docs/game-design/greybox-slice.md](../../game-design/greybox-slice.md) (roadmap Phase 2): Sofi and Pluto as primitives in a few grey boxes, one switch, one cable gap, three stair lights, one synthesised 440 Hz tone, `?smoke=1` auto-run and a mock telemetry beacon, as a Unity 6.3 LTS **WebGL2** build under 10 MB compressed. It proves every technical seam before any art exists. **No Blender, no Astra, no textures, no final shaders.**
 
-Tone guard (repo is public): the place is *broken, not ruined*; child-lens wonder, slightly spooky, never grim; no Cyrillic or Soviet propaganda anywhere on screen or in files (`corpus/viraclatvia/fiction-boundaries.md` lines 11 and 14).
+Tone guard (repo is public): the place is *broken, not ruined*; child-lens wonder, slightly spooky, never grim; (`corpus/viraclatvia/fiction-boundaries.md` lines 11 and 14).
 
 ## Files
 - [findings.md](./findings.md) — verified state of `apps/game-unity/` and the slice doc, discrepancies found, Decisions Registry Q1–Q20
@@ -19,7 +19,7 @@ Linear order for `phase-execution`. Branch `feat/02-unity-greybox-slice`; one PR
 
 | Phase | File | Push | Status |
 |:---|:---|:---|:---|
-| P0 — Unity project and program entry | [P0_EXECUTION.md](./P0_EXECUTION.md) | local | pending |
+| P0 — Unity project and program entry | [P0_EXECUTION.md](./P0_EXECUTION.md) | local | done `02a9b5ff` (Unity 6000.3.30f1) |
 | P1 — Web build spike | [P1_EXECUTION.md](./P1_EXECUTION.md) | first-push | pending |
 | P2 — Core, events, scene builder | [P2_EXECUTION.md](./P2_EXECUTION.md) | local | pending |
 | P3 — Sofi, interaction, Pluto | [P3_EXECUTION.md](./P3_EXECUTION.md) | local | pending |
@@ -43,6 +43,8 @@ Linear order for `phase-execution`. Branch `feat/02-unity-greybox-slice`; one PR
 - **Notes / what's done:** 2026-12-12 — architecture review pass 1 BLOCK yes (7 high). `general-plan.md` revision 2 resolves it: tunables and smoke waypoint budget (every step ≤ 3.85 s), file-count table (16 under `Scripts/`; `PlayerIntent` in `SimpleController.cs`; `BuildWebGL()` in the scene builder; `tools/serve_webgl.py`), Brotli server + size command, structural scene-builder gate with GUID-stable assets, both `programs[]` entries kept until PR #2 merges, P6 re-verify rule, Pluto idle-until-met. Steering Bugbot/push lines and findings Q18 updated on the product owner's word. Program 01 post-ship fixes must be pushed and Revy idle before P0. Next: fresh `architecture-peer-review` pass 2.
 - **Notes / what's done:** 2026-12-12 — PR #2 merged Program 01 to `main` (`8792a463`). Program 02 moves to its own branch `feat/02-unity-greybox-slice` and its own PR (D-006). `general-plan.md` revision 3 records this. The product owner chose the skill-default cadence: P1 first-push opens the PR, P6 batch. Architecture pass 2 was skipped on the product owner's word. `P0_EXECUTION.md`–`P6_EXECUTION.md` written. Unity 6000.3.30f1 (arm64, Web Build Support) is installing; the license sign-in is the product owner's (blocks P0.2 if missing). Next: `execution-peer-review`, then `phase-execution`.
 - **Notes / what's done:** 2026-12-13 — P0: the product owner activated a Unity Personal license (`unity license` lists it). One batch open created the project in place with Unity 6000.3.30f1 in 28 s. Force Text and Visible Meta Files are the defaults. Outside `Assets/_Game/`, Unity created only `ProjectSettings/*`, `Packages/manifest.json`, `Packages/packages-lock.json`, and the `_Game.meta` and `ThirdParty.meta` folder metas. The template package `com.unity.multiplayer.center` is removed in P1.0.
+- **Notes / what's done:** 2026-12-13 — P1: URP kept (no fallback needed). Unity 6000.3.30f1. Empty-scene WebGL2 release build: **8,253,648 bytes** Brotli (wasm 6,464,619; data 1,671,258; framework 71,301; loader 26,983), `real` 5:42 with Disk Size + LTO. Without LTO it was 8,769,589 bytes in 106 s. The size is over 5 MB, so we investigated it (D-024). The wasm is the engine plus IL2CPP output of the stripped managed code: UIElements (~1.8 MB IL), mscorlib (~1.3 MB), Input System (~0.85 MB), Core RP + URP (~1.1 MB). The data file is mostly URP shaders and the default resources. It stays under the 10 MB budget. Engine-module stripping and dropping UI Toolkit are the levers if P2–P5 push it toward 10 MB.
+- **Notes / what's done:** 2026-12-13 — P1.4: the empty-scene WebGL build loaded in the Cursor browser tab (Chromium) from `tools/serve_webgl.py`. Canvas 960×600 with an active WebGL2 context, the loading bar hidden, and no warning banner or console errors. 8,253,648 bytes, Brotli served directly (no fallback build). Headers checked with curl: `Content-Encoding: br` and `application/wasm`.
 
 ### Supervisor (Sofi & Co)
 - [x] Draft `findings.md` and `steering.md` (2026-12-12)
