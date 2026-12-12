@@ -180,11 +180,11 @@ If a file is clean: `**Pn — no gaps found.**` + one line verified.
 | Each subphase: `**What**` / `**Files**` / `**Deliverable**` — **no** `**Stop:**` / “do not start Pn+1” (except `Pause LOOP` on a migration subphase) | |
 | **Deliverable** includes verify command or concrete assertion | |
 | **Phase gate** — copy-paste `pytest` / `npm test` block | |
-| **`LOOP ship gate` inlined** — full Bugbot REPEAT (not “run Bugbot”); not “see README” / “see skill” | |
-| **Bugbot** — `REPEAT until CLOSE` in this file | |
+| **`LOOP ship gate` inlined** — full gate in the file, not “see README” / “see skill” | |
+| **Bugbot** — absent on every file except the last; that file has one `REPEAT until CLOSE` immediately before its push. A last file with `Push: local` has no Bugbot block | |
 | **Push policy** — header `Push:` is `local` / `first-push` / `batch`; ship gate matches; P0 local; P1 first-push; last is batch | |
 | **Revy** — `first-push` does not drain comments; `batch` fetches **before** push + WHILE after | |
-| **P0.0** — `rule_packs` + pack `paths[]` (`description: "rules"`) match `scope`; `rule_packs_catalog` kept; Bugbot three program docs only | |
+| **P0.0** — `rule_packs` + pack `paths[]` (`description: "rules"`) match `scope`; `rule_packs_catalog` kept; the entry lists three program docs; P0 does not run Bugbot | |
 | **Migration** subphase flagged + handwritten-only + Pause LOOP if Alembic | |
 | **Human gate** if spike/ops/sign-off | |
 | **Next** → following execution file | |

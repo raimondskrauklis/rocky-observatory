@@ -1,14 +1,14 @@
 ---
 name: ship-changes
 description: >-
-  Ship finished work: Bugbot on uncommitted changes, feature branch if needed,
-  commit, then push/PR only when hosting allows. Use when the user says ship,
-  commit and pr, push and open pr, or after an agent stopped with uncommitted fixes.
+  Ship finished work: feature branch if needed, commit, then push/PR only
+  when hosting allows. Use when the user says ship, commit and pr, push and
+  open pr, or after an agent stopped with uncommitted fixes.
 ---
 
 # Ship changes
 
-**When:** work is done — user says *ship*, *commit and pr*, *bugbot commit push*, or agent stopped mid-task.
+**When:** work is done — user says *ship*, *commit and pr*, *push and open pr*, or agent stopped mid-task. This skill does not run Bugbot.
 
 **Config:** `.agent/manifest.json` — `test_commands`, `hosting`, `integrations`, active program `scope`.
 
@@ -22,9 +22,8 @@ description: >-
    - On forbidden branch → `git checkout -b feat/<short-topic>` (keep uncommitted work).
    - Else stay on current feature branch.
 2. **Checks** — lint/tests for touched areas per manifest `test_commands` and program `scope`.
-3. **Local Bugbot** — invoke **`review-bugbot`** on `uncommitted changes` (or `branch changes`). Fix blockers. **Do not commit if blockers remain.**
-4. **Commit** — if there are uncommitted changes: `git add` relevant files; plain `git commit -m "…"` — **no** `Co-authored-by: Cursor`. If the tree is already clean, skip (no empty commit).
-5. **Push / PR** — follow the active execution file’s **Push:** kind, or ad-hoc rules below. Honour `hosting.kind`.
+3. **Commit** — if there are uncommitted changes: `git add` relevant files; plain `git commit -m "…"` — **no** `Co-authored-by: Cursor`. If the tree is already clean, skip (no empty commit).
+4. **Push / PR** — follow the active execution file’s **Push:** kind, or ad-hoc rules below. Honour `hosting.kind`.
 
 ### Push kinds
 
@@ -55,7 +54,7 @@ gh pr checks <PR_NUMBER> 2>&1 | grep -iE 'revy|Revy'
 | `pending` / `in_progress` / `queued` | **Do not push.** Poll until settled. |
 | `pass` / `fail` / `skipping` / `neutral` / no Revy row | Safe to push (if other gates green). |
 
-**Batch:** idle → fetch unresolved `revybot` comments → fix → Bugbot CLOSE → commit → **one push**.
+**Batch:** idle → fetch unresolved `revybot` comments → fix → commit → **one push**.
 
 Dedicated poll loop: `babysit-revy-pr` when that skill is installed and the user asks.
 

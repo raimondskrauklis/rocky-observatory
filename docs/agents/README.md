@@ -22,11 +22,12 @@ Read ONLY this phase's execution file
         ↓
 FOR each subphase: implement → Deliverable green → next heading immediately
         ↓
-Lint + phase gate + Bugbot CLOSE → commit
+Lint + phase gate → commit
         ↓
 Push kind: local → next phase
            first-push → push/PR if hosting allows → next phase
-           batch → fetch review bot first when GitHub+Revy → one push
+           batch (last file) → fetch review bot first when GitHub+Revy
+             → Bugbot CLOSE → one push
         ↓
 next phase immediately (no “Continue?”)
 ```
@@ -52,6 +53,6 @@ next phase immediately (no “Continue?”)
 
 - Duplicate contract into `agents/` — point at program docs
 - Bloat root `AGENTS.md` — one workflow section; detail here
-- Push without local Bugbot
+- Run Bugbot before any push except the last one in the execution plan
 - Ask “Continue?” or end the turn mid-LOOP (except migration pause)
 - Assume GitHub / Revy / pipenv when the manifest says otherwise
