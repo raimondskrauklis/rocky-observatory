@@ -20,7 +20,9 @@ A general plan = **phases and their goals/deliverables**. **NOT execution** (no 
 
 ## File
 
-`docs/<area>/<TOPIC>_GENERAL_PLAN.md`.
+Default: `docs/programs/<NN>-<slug>/general-plan.md`.
+
+The legacy `docs/<area>/<TOPIC>_GENERAL_PLAN.md` path is still valid **only** for `docs/devops/`.
 
 ## Phase format (one tight block each)
 
@@ -31,9 +33,9 @@ A general plan = **phases and their goals/deliverables**. **NOT execution** (no 
 
 ## Cross-cutting (state once as first-class, woven through every phase)
 
-**Lineage/explainability, coverage + exclusion surfacing, visualization, i18n (EN+LV), unit tests** are not a final phase — each phase ships them. Call this out explicitly; when findings require it, prioritize visualization + full lineage + user-facing explainability.
+The Observatory cross-cutting concerns are: **RT-32 radio-observatory baseline** (no optical-telescope / dome drift), **Unity 6.3 LTS C#**, **Blender `bpy`** where assets are produced, **WebGL2 budgets** (quicksilver, draw calls, audio), **manifest gates** (`manifest.csv`/`manifest.json` + provenance), **offline play as a product contract**, **no client trust for competitive/financial/entitlement state**, and **no secrets in the Unity client**. Each phase ships the items that apply to it; call this out explicitly.
 
-**Refactor / line-count programs:** schedule explicit **review** phase (Revy loop) and **closeout** phase (gap pass + platform doc sync + optional API smoke) after implementation — see `create-execution-plan` batch-push table. Execution files must **inline** LOOP ship gates and `REPEAT`/`WHILE` loops per phase (not a separate gates doc).
+**Refactor / doc-sync programs:** schedule explicit **review** phase (Revy loop) and **closeout** phase (gap pass + platform doc sync + optional API smoke) after implementation — see `create-execution-plan` batch-push table. Execution files must **inline** LOOP ship gates and `REPEAT`/`WHILE` loops per phase (not a separate gates doc).
 
 ## Rules
 

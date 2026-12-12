@@ -24,7 +24,7 @@ Announce once: files, order, Push kinds from the README, hosting kind.
 Read **only** the current `*_Pn_EXECUTION.md`. Do what it says. Do not substitute this skill, README, or chat history for the ship gate.
 
 - Subphases in order. Deliverable green → next heading immediately.
-- Then the file’s **LOOP ship gate** (Bugbot REPEAT, commit, push kind).
+- Then the file’s **LOOP ship gate** (commit, push kind). Run Bugbot only when that gate includes it: the last file, immediately before its push.
 - Then open **Next**. Do **not** ask “Continue?”.
 - **Pause** only if a subphase says **Pause LOOP** (migration) or the user scoped the run.
 
@@ -53,7 +53,7 @@ Wire review SSOT + `.cursor/BUGBOT.md` even if the file has no JSON blob.
 - SSOT path from `manifest.review_context.ssot`
 - One `programs[]` entry
 - `rule_packs` only if the repo has a packs directory (`manifest.review_context.rule_packs`). Otherwise omit.
-- Bugbot: three **program** docs (execution, findings, general plan)
+- Review context lists three **program** docs (execution, findings, general plan)
 
 ---
 
@@ -76,19 +76,8 @@ Use `test_commands` from the consumer manifest for each changed scope glob. Neve
 
 ---
 
-## Local Bugbot (hard gate)
-
-Mandatory before **each** LOOP commit and every push.
-
-1. Invoke `review-bugbot` (`run_in_background: false`).
-2. `Diff: uncommitted changes` or `branch changes`.
-3. Fix blockers; re-lint if code changed.
-4. Do not commit with unresolved blockers.
-
----
-
 ## After the last file
 
-Chat summary: SHAs, PR URL or remote (if any), `active_program` null if the last file required it.
+Chat summary: SHAs, PR URL or remote (if any), `active_program` null if the last file required it. Tick the completed checkbox in the program folder's `README.md` checklist.
 
 **Invoke:** attach folder or file + `/phase-execution`. **no pr** skips GitHub PR even on `github`.

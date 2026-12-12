@@ -34,9 +34,11 @@ Optional user hints:
 
 Discover baseline paths:
 
-- `*_FINDINGS.md` in plan folder (if present)
-- `*_GENERAL_PLAN.md` under `general/` or plan folder
+- `findings.md` in the program folder
+- `general-plan.md` in the program folder
 - Linked design docs cited in the plan header
+
+The legacy `*_FINDINGS.md` / `*_GENERAL_PLAN.md` naming is allowed only under `docs/devops/`.
 
 Announce once in chat: plan folder, docs reviewed, pass number.
 
@@ -59,8 +61,6 @@ All findings go to disk — chat is a **short summary + link**, not the SSOT.
       pass-02-YYYY-MM-DD.md
 ```
 
-**Plan folder examples:** `docs/utils/line-count-review/calculators/market_calculator/`, `docs/agents/foo/`.
-
 ### Pass file naming
 
 - First pass: `pass-01-YYYY-MM-DD.md` (today’s date, UTC or user locale).
@@ -80,11 +80,11 @@ Link to findings + general plan. Status line: `Latest pass: N — BLOCK create-e
 ```markdown
 # Architecture peer review — pass N
 
-**Plan folder:** `docs/…/market_calculator/`  
+**Plan folder:** `docs/programs/<NN>-<slug>/`  
 **Date:** YYYY-MM-DD  
 **Scope:** full | delta (sections …)  
 **Reviewer:** architecture-peer-review skill  
-**Baseline:** [FINDINGS.md](…), [GENERAL_PLAN.md](…), codebase paths cited below  
+**Baseline:** [findings.md](…), [general-plan.md](…), codebase paths cited below  
 
 ## Verdict
 
@@ -144,11 +144,11 @@ create-findings → create-general-plan → architecture-peer-review (pass 1)
 
 1. Read findings (locked decisions, grep claims, test inventory).
 2. Read general plan phase blocks (`## P0`, `## P1`, …) in order.
-3. For **each phase block**, grep/read **repo paths cited** (monolith, consumers, precedent wave, tests).
+3. For **each phase block**, grep/read **repo paths cited** (Unity scripts, Blender `bpy` tools, WebGL budgets, manifests, docs).
 4. Cross-check against:
    - Findings locked table and decisions registry
-   - Precedent wave general plan + shipped package (e.g. W3 `price/`)
-   - Real import consumers, LOC, dispatch maps, stub metadata
+   - The Observatory cross-cutting concerns (RT-32 baseline, Unity C#, Blender `bpy`, WebGL2 budgets, manifest gates, offline play, no client trust for competitive/financial/entitlement state, no secrets in the Unity client)
+   - Real import consumers, asset lists, dispatch maps, stub metadata
 5. **Append findings to the pass file** (per-section template below).
 6. Finish verdict + rollup; update `reviews/architecture-peer-review/README.md`.
 
@@ -175,9 +175,9 @@ Use general-plan phase ids (`P0.0`, `P0`, `P1`, …) or spec section headings.
 **Verified OK:** (1–3 bullets)
 ```
 
-**Severity:** critical = wrong behavior / rework if implemented; high = contradicts findings or precedent wave; medium = missing gate, vague deliverable, execution-contract gap; low = wording.
+**Severity:** critical = wrong behavior / rework if implemented; high = contradicts findings or platform baseline; medium = missing gate, vague deliverable, execution-contract gap; low = wording.
 
-**Cross-cutting section:** locked decisions table parity, wave gate commands, push strategy, `active_program` slug.
+**Cross-cutting section:** locked decisions table parity, wave gate commands, push strategy, `active_program` slug, RT-32 baseline, offline-play contract.
 
 ---
 
@@ -185,39 +185,36 @@ Use general-plan phase ids (`P0.0`, `P0`, `P1`, …) or spec section headings.
 
 | Check | |
 |:---|:---|
-| Header links findings + calculator track / precedent PR | |
-| Locked table matches findings (indicator set, CALC-02/03, stubs, public API) | |
+| Header links findings + design docs / precedent PR | |
+| Locked table matches findings | |
 | P0.0 before code — `active_program`, review-context paths, BUGBOT links | |
-| P0 `_legacy` delegation + import alias if monolith class name collides | |
-| P0 delegation smoke test before first push (stub indicator) | |
-| Helper extraction phase names monolith↔`_helpers` transition (mirror precedent) | |
-| DI / cross-feature consumers (`*_peer_resolver`, constant exports) — when imports switch | |
-| Stub indicators move as-is (`not_implemented` metadata path) | |
-| Large indicators single-module policy stated (SQL + verdict co-located) | |
-| Delete monolith phase lists all import consumers (grep-verified) | |
-| Calculator test floor before monolith delete | |
-| P6 doc/corpus grep gate command inlined or linked with glob exclusions | |
+| Observatory build principles honored (offline play, no client trust, no secrets in client) | |
+| Unity C# / Blender `bpy` / WebGL2 budget gates present where applicable | |
+| Manifest gate (`manifest.csv`/`manifest.json` + provenance) present where applicable | |
+| RT-32 radio-observatory baseline locked; no optical-telescope / dome drift | |
 | Push strategy + batch push phases explicit | |
-| Wave gate pytest paths exist or named **new** | |
+| Wave gate test commands exist or named **new** | |
 | No TBD / no open options in decisions table | |
 
 ---
 
 ## Codebase verification
 
-- Monolith LOC and dispatch map match findings table.
-- Precedent package layout exists (`price/`, `network/`, …).
+- Unity project version and packages match the LTS pin.
+- Blender `bpy` scripts and validation paths exist where cited.
+- WebGL2 budgets (draw calls, shaders, audio stems) match findings.
 - Import consumers from findings grep still accurate.
-- Test files cited in findings — existence and whether they import the calculator class.
+- Test files cited in findings — existence and whether they exercise the cited code.
 - `review-context.json` state vs planned `active_program`.
 - Stale docs referencing old paths (flag for P6, not blocking).
+- Design docs free of optical-telescope / dome claims where RT-32 is the baseline.
 
 ---
 
 ## Anti-patterns
 
 - Dump full per-section tables in chat instead of the pass file.
-- Skim general plan without grep on cited backend paths.
+- Skim general plan without grep on cited paths.
 - Edit findings or general plan to fix findings (report only).
 - Overwrite prior pass files.
 - Review execution files in bulk (use `execution-peer-review`).
