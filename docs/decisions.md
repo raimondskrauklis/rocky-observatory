@@ -43,7 +43,7 @@ Status values: `locked`, `open` (with owner), `superseded by D-NNN`.
 |:---|:---|:---|:---|:---|
 | D-015 | No personal names or home-directory paths in tracked files. Refer to "the product owner". Paths are repo-relative or `~/projects/...`. | locked | 2026-12-12 | product owner |
 | D-016 | Reference media: only text `README.md` files are tracked under `assets/reference/`. Camera files and `manifest.csv` / `manifest.json` stay local (they carry file names, capture times, and people-in-frame flags). | locked | 2026-12-12 | 01 Q10, `.gitignore` |
-| D-017 | No Cyrillic and no Soviet propaganda on screen. No Cyrillic in repo files either, except `corpus/`, which may quote original names as research facts. Places are broken, not ruined; the tone is child-lens wonder, slightly spooky, never grim. | locked | — | `corpus/viraclatvia/fiction-boundaries.md`, `game-design/world.md` |
+| D-017 | **Never Cyrillic**, anywhere: on screen, in repo files, in `corpus/`. Original names are transliterated (Zvyozdochka). No Soviet propaganda. Places are broken, not ruined; the tone is child-lens wonder, slightly spooky, never grim. | locked | — | `corpus/viraclatvia/fiction-boundaries.md`, `game-design/world.md` |
 
 ## Game
 

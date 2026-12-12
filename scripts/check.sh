@@ -46,10 +46,9 @@ if cmp -s "$ssot" "$mirror"; then pass "$mirror is identical"; else bad "$mirror
 if python3 -m json.tool .agent/manifest.json >/dev/null 2>&1; then pass ".agent/manifest.json is valid JSON"; else bad ".agent/manifest.json is not valid JSON"; fi
 
 section "3. Public-repo hygiene (D-015, D-017)"
-# corpus/ is research and may quote original names as facts; everything else is game or repo text.
-cyr=$(tracked_text | xargs -0 perl -CSD -ne 'print "$ARGV:$.\n" if /\p{Cyrillic}/; close ARGV if eof' 2>/dev/null \
-  | grep -v '^corpus/')
-if [ -z "$cyr" ]; then pass "no Cyrillic outside corpus/"; else bad "Cyrillic found:"; printf '%s\n' "$cyr" | sed 's/^/        /'; fi
+# No exceptions: Cyrillic is never used anywhere in the repo (D-017).
+cyr=$(tracked_text | xargs -0 perl -CSD -ne 'print "$ARGV:$.\n" if /\p{Cyrillic}/; close ARGV if eof' 2>/dev/null)
+if [ -z "$cyr" ]; then pass "no Cyrillic"; else bad "Cyrillic found:"; printf '%s\n' "$cyr" | sed 's/^/        /'; fi
 # Personal name and local home paths. The GitHub owner slug 'raimondskrauklis' is allowed (no dot, no space).
 # Allowed exception: the contact line in the root README (product owner's choice to publish it).
 pii=$(tracked_text | xargs -0 grep -nIE '/Users/[A-Za-z]|\bRaimonds\b|raimonds\.krauklis' 2>/dev/null \
