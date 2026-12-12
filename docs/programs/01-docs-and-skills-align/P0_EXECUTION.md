@@ -99,7 +99,7 @@ Do not ask Continue?. After this gate, open the Next file immediately.
 Pause LOOP only if a subphase above said Pause LOOP (migration).
 
 1. Branch — not main
-2. Lint: `.agent/manifest.json` `test_commands` is `{}`. No lint command for this phase.
+2. Lint: `scripts/check.sh` (the `"**"` entry in `.agent/manifest.json` `test_commands`, D-014). When this program ran, `test_commands` was still `{}`.
 3. Phase gate above — green
 4. Set the P0 row in `docs/programs/01-docs-and-skills-align/README.md` to done, then commit only that README, `.revy/review-context.json`, `.agent/review-context.json`, and `.cursor/BUGBOT.md`: `feat(01-docs-and-skills-align): P0 review context`. Do not stage `.gitignore` or `assets/`.
 5. Do not push.

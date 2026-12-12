@@ -22,6 +22,16 @@ out=$(python3 - <<'PY'
 import os, re, subprocess
 files = subprocess.run(['git', 'ls-files', '--cached', '--others', '--exclude-standard', '*.md'],
                        capture_output=True, text=True).stdout.split()
+def slugs(path):
+    # GitHub heading anchors: lowercase, drop punctuation except '-' and '_', spaces -> '-'; dedupe with -1, -2.
+    out, seen = set(), {}
+    raw = open(path, encoding='utf-8', errors='replace').read()
+    raw = re.sub(r'```.*?```', '', raw, flags=re.S)
+    for h in re.findall(r'^#{1,6}\s+(.+?)\s*#*\s*$', raw, flags=re.M):
+        s = re.sub(r'[^\w\- ]', '', h.lower().replace('`', '')).replace(' ', '-')
+        n = seen.get(s, 0); seen[s] = n + 1
+        out.add(s if n == 0 else f'{s}-{n}')
+    return out
 for f in files:
     if f.startswith('.cursor/skills/') or not os.path.exists(f):
         continue
@@ -30,11 +40,14 @@ for f in files:
     txt = re.sub(r'`[^`\n]*`', '', txt)
     for m in re.finditer(r'\]\(([^)\s]+)\)', txt):
         t = m.group(1)
-        if re.match(r'^(https?:|mailto:|#|<)', t):
+        if re.match(r'^(https?:|mailto:|<)', t):
             continue
-        p = t.split('#')[0]
-        if p and not os.path.exists(os.path.normpath(os.path.join(os.path.dirname(f), p))):
+        p, _, anchor = t.partition('#')
+        target = os.path.normpath(os.path.join(os.path.dirname(f), p)) if p else f
+        if not os.path.exists(target):
             print(f'{f} -> {t}')
+        elif anchor and target.endswith('.md') and anchor.lower() not in slugs(target):
+            print(f'{f} -> {t} (no such heading)')
 PY
 )
 if [ -z "$out" ]; then pass "no broken links"; else bad "broken links:"; printf '%s\n' "$out" | sed 's/^/        /'; fi

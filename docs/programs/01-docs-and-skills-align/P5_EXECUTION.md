@@ -80,7 +80,7 @@ Do not ask Continue?. After this gate, open the Next file immediately.
 Pause LOOP only if a subphase above said Pause LOOP (migration).
 
 1. Branch — not main
-2. Lint: `.agent/manifest.json` `test_commands` is `{}`. No lint command for this phase.
+2. Lint: `scripts/check.sh` (the `"**"` entry in `.agent/manifest.json` `test_commands`, D-014). When this program ran, `test_commands` was still `{}`.
 3. Phase gate above — green
 4. Set the P5 row in `docs/programs/01-docs-and-skills-align/README.md` to done, then commit only that README, `README.md`, `AGENTS.md`, `corpus/viraclatvia/gallery.md`, `.cursor/skills/craft-scene/SKILL.md`, `assets/reference/viraclatvia/README.md`, and `docs/programs/01-docs-and-skills-align/reference-text-check.md`: `feat(01-docs-and-skills-align): P5 reference library pointers`. Do not stage `.gitignore`, `manifest.csv`, `manifest.json`, camera binaries, or `_rejected/`.
 5. Do not push.

@@ -91,7 +91,7 @@ Do not ask Continue?. After this gate, open the Next file immediately.
 Pause LOOP only if a subphase above said Pause LOOP (migration).
 
 1. Branch — not main
-2. Lint: `.agent/manifest.json` `test_commands` is `{}`. No lint command for this phase.
+2. Lint: `scripts/check.sh` (the `"**"` entry in `.agent/manifest.json` `test_commands`, D-014). When this program ran, `test_commands` was still `{}`.
 3. Phase gate above — green
 4. Set the P3 row in `docs/programs/01-docs-and-skills-align/README.md` to done, then commit only that README, `.cursor/skills/create-findings/SKILL.md`, `.cursor/skills/create-general-plan/SKILL.md`, `.cursor/skills/architecture-peer-review/SKILL.md`, `.cursor/skills/create-execution-plan/SKILL.md`, and `.cursor/skills/phase-execution/SKILL.md`: `feat(01-docs-and-skills-align): P3 planning skills`. Do not stage `.gitignore` or `assets/`.
 5. Do not push.

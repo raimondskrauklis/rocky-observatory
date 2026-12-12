@@ -101,7 +101,7 @@ Do not ask Continue?. After this gate, stop. There is no Next file.
 Pause LOOP only if a subphase above said Pause LOOP (migration).
 
 1. Branch — not main
-2. Lint: `.agent/manifest.json` `test_commands` is `{}`. No lint command for this phase.
+2. Lint: `scripts/check.sh` (the `"**"` entry in `.agent/manifest.json` `test_commands`, D-014). When this program ran, `test_commands` was still `{}`.
 3. Phase gate above — green
 4. Commit only `docs/programs/01-docs-and-skills-align/gap-table.md`, `.revy/review-context.json`, `.agent/review-context.json`, `.cursor/BUGBOT.md`, and `docs/programs/01-docs-and-skills-align/README.md`, plus any path a fix-now row names outside `assets/`: `feat(01-docs-and-skills-align): P6 closeout`. Do not stage `manifest.csv`, `manifest.json`, camera binaries, or `_rejected/`.
 5. Do not push.

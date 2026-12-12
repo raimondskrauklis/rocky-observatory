@@ -76,7 +76,7 @@ Carried from the findings registry — do not reopen: **Q1–Q8, Q11, Q12**. Ope
 ## Handoff instructions
 
 - Prompt 01 asks for `general-plan.md` only. After supervisor review comes prompt 02 (`create-execution-plan`), then the LOOP (`phase-execution`).
-- At every start and end: update `README.md checklist` as in [../README.md](../README.md#status-md--the-contract). Final state for a prompt is `ready_for_review` with `turn: supervisor`, one log row (≤ 5 lines: commit sha, what changed, open questions).
+- At every start and end: update `README.md checklist` as in [../README.md](../README.md#readmemd-checklist--the-contract). Final state for a prompt is `ready_for_review` with `turn: supervisor`, one log row (≤ 5 lines: commit sha, what changed, open questions).
 - Blocked? `state: blocked` + log row saying what you need and from whom. Do not guess on Q9/Q10.
 - Do not push. The product owner decides.
 
