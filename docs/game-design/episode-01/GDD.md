@@ -143,7 +143,7 @@ Per class budgets from `art-direction.md`; pipeline from `asset-pipeline.md`.
 |:---|:---|
 | Environment modules | Wall, floor, ceiling, stair, path, gate, ground |
 | Set pieces | Generator, control desk, workbench, receiver, antenna rig |
-| Hero props | Generator (Scene 1 set piece, ≤ 3,000 tris; template slot) |
+| Hero props | TBD — Program 08 (the generator stays a set piece; it is not a hero prop) |
 | Small props | Switch, lever, hand-crank, cable ends, cloth, lamp, notes (6 + 1), mug, tally marks decal |
 | Characters | Sofi; Pluto base + 10 form meshes or morphs |
 | Sky | Skybox or star field (decision in `art-direction.md`) |

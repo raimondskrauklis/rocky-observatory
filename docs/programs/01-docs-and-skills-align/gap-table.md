@@ -31,13 +31,25 @@ Clean — no `private` around `raimondskrauklis/rocky-observatory` in `.cursorru
 | Gap | Severity | Action |
 |:---|:---|:---|
 | API smoke | N/A | no HTTP routes in this program |
-| `docs/programs/01-docs-and-skills-align/steering.md` is referenced by the README and the planning workflow but does not exist in this folder | low | supervisor — create steering when the next prompt is written |
+| `steering.md` was lost when `docs/readme-align` was rebased; commit `8debdfbb` held it | high | fixed after ship — restored byte-identical from `8debdfbb` (architecture review pass 3) |
 | `docs/game-design/art-direction.md` still contains dome/telescope/optical references (lines 17, 41, 73, 74, 87, 93) | low | Program 06 — lock the look / art-direction refresh |
 | `docs/game-design/episodes.md` Episode 1 row still says "Power, dome, telescope, old receiver" | low | Program 06 or 08 — episode map refresh after scenes 3–5 are crafted |
 | `docs/game-design/places.md` VIRAC row says "RT-32 radio antenna + optical" and the learning ladder still lists optical-telescope lessons for Episode 1 | low | Program 06 or 08 — places / learning ladder refresh |
 | Q9 (public-vs-private workflow) stays open | low | supervisor — decide with Raimonds when the first supervisor-side routine needs to read the Mac disk |
 | Q10 is locked public; P1 completed the visibility edits | — | done — no action |
-| Reference text (`manifest.csv`/`manifest.json`) is uncommitted; `reference-text-check.md` records the required columns | — | done — no action; manifests stay untracked until Raimonds accepts the column set |
+| Reference manifests (`manifest.csv`/`manifest.json`) were untracked but not ignored in a public repo | high | fixed after ship — `.gitignore` ignores them until Raimonds accepts or strips the columns |
+
+## Post-ship fixes (architecture review pass 3, Revy on PR #2)
+
+| Gap | Severity | Action |
+|:---|:---|:---|
+| `GDD.md` listed the generator under both Set pieces and Hero props (Revy error) | high | fixed — Hero props row is `TBD — Program 08`; the generator stays a set piece |
+| `docs/programs/README.md` still allowed `status.md` (Revy info) | medium | fixed |
+| Index rows 02 and 03 said "14 scripts" and overlapped (Revy warnings) | medium | fixed count; row 03 marked as overlapping, pending Q17 (Raimonds) |
+| `docs/utils/CURSOR_AGENT_WORKFLOW.md` showed Bugbot before every commit | medium | fixed — once, before the last push |
+| README ticked `prompts/02-architecture-peer-review.md`, which was never committed | medium | fixed — tick reverted with a note |
+| Steering criterion 6 "nothing pushed" | — | superseded — Raimonds pushed PR #2; supervisor gap, not a fail |
+| Program 02 `findings.md` Q18 and `steering.md` Bugbot/push lines (Revy warnings) | low | fixed on Raimonds's word (2026-12-12) |
 
 ## Doc changes
 

@@ -24,7 +24,11 @@ Builds/
 UserSettings/
 sidecar/
 
-# Local reference media (keep READMEs and manifests tracked; keep camera media local)
+# Local reference media: track READMEs only. Camera media and manifests stay local.
+# Manifests carry original file names, capture times and people-in-frame flags; the repo is public.
+# Remove the two manifest lines only after Raimonds accepts or strips those columns.
+assets/reference/**/manifest.csv
+assets/reference/**/manifest.json
 assets/reference/**/_rejected/
 assets/reference/**/*.HEIC
 assets/reference/**/*.heic

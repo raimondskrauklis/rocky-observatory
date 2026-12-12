@@ -20,8 +20,8 @@ Two digits, then a slug. Folders are created when a program starts, not before. 
 | # | Folder | Program | Depends on |
 |:---|:---|:---|:---|
 | 01 | `01-docs-and-skills-align/` | Convention, skills adapted to this repo, design docs aligned with the RT-32, media library wired in | — |
-| 02 | `02-unity-greybox-slice/` | Unity 6.3 greybox slice from `docs/game-design/greybox-slice.md`: pin Unity 6000.3.x + Web build profile, then build the slice (14 scripts, `?smoke=1`, tone, mock beacon) | 01 |
-| 03 | `03-greybox-slice/` | Build `docs/game-design/greybox-slice.md` (14 scripts, `?smoke=1`, tone, mock beacon) | 02 |
+| 02 | `02-unity-greybox-slice/` | Unity 6.3 greybox slice from `docs/game-design/greybox-slice.md`: pin Unity 6000.3.x + Web build profile, then build the slice (15 slice scripts + 2 approved extras, `?smoke=1`, tone, mock beacon) | 01 |
+| 03 | `03-greybox-slice/` | *Overlaps 02, which absorbed the grey-box build.* Retire or re-scope on Raimonds's word (Program 02 findings Q17) | 02 |
 | 04 | `04-blender-pipeline/` | `tools/blender/` scaffold, one brief run through `bpy` + `validate.py` with Opus 5.5 / Sol 6.2; baseline to compare Astra against | 01 |
 | 05 | `05-asset-import/` | glTFast vs FBX decision, import presets, first asset in the grey-box at 1.0 m camera | 03, 04 |
 | 06 | `06-lock-the-look/` | Finish `art-direction.md` with the VIRAC references: stylisation, dead/alive palette, quicksilver on WebGL2, budgets | 04, 05 |
@@ -77,7 +77,7 @@ docs/programs/<NN>-<slug>/
   post-deploy/     only for programs that deploy
 ```
 
-Create only what a program needs. A small program may have just `README.md`, `status.md`, `steering.md` and one prompt. A follow-up that is about the same work lives inside the parent program; a new capability gets the next number.
+Create only what a program needs. A small program may have just `README.md`, `steering.md` and one prompt. A follow-up that is about the same work lives inside the parent program; a new capability gets the next number.
 
 ### `README.md` checklist — the contract
 

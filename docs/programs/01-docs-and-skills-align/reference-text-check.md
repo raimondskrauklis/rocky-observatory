@@ -16,5 +16,6 @@ These flags are the check that must pass before any reference media is committed
 ## Tracking status
 
 - `assets/reference/viraclatvia/README.md` is text and is committed in the P5 ship gate.
-- `manifest.csv` and `manifest.json` stay untracked until Raimonds accepts or strips the column set.
+- `manifest.csv` and `manifest.json` are ignored by `.gitignore` until Raimonds accepts or strips the column set.
+- Owner for resolving the `people*` and other `review_flags` rows: whichever program first uses a flagged frame in a brief (Program 06 or 09).
 - Camera binaries (HEIC, MOV, JPG) and `_rejected/` are ignored by `.gitignore` and Git LFS stays off.
