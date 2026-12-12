@@ -23,3 +23,22 @@ Build/
 Builds/
 UserSettings/
 sidecar/
+
+# Local reference media (keep READMEs and manifests tracked; keep camera media local)
+assets/reference/**/_rejected/
+assets/reference/**/*.HEIC
+assets/reference/**/*.heic
+assets/reference/**/*.MOV
+assets/reference/**/*.mov
+assets/reference/**/*.MP4
+assets/reference/**/*.mp4
+assets/reference/**/*.JPG
+assets/reference/**/*.jpg
+assets/reference/**/*.JPEG
+assets/reference/**/*.jpeg
+assets/reference/**/*.PNG
+assets/reference/**/*.png
+assets/reference/**/*.WAV
+assets/reference/**/*.wav
+assets/reference/**/*.M4A
+assets/reference/**/*.m4a
