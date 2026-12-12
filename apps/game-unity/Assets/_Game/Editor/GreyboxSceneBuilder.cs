@@ -131,7 +131,7 @@ namespace Observatory.Greybox.EditorTools
             var cableGap = Empty("CableGap", new Vector3(-1.0f, 0.02f, -9)).transform;
 
             var sofi = BuildSofi();
-            BuildPluto(grey, events, sofi, switchComponent, cableGap, gapSegment);
+            var pluto = BuildPluto(grey, events, sofi, switchComponent, cableGap, gapSegment);
 
             var managers = new GameObject("Managers").transform;
             var group = Child("LightGroup_Main", managers).AddComponent<LightGroup>();
@@ -141,6 +141,20 @@ namespace Observatory.Greybox.EditorTools
             sequence.Events = events;
             sequence.Lights.AddRange(stairLights);
             Child("VersionDisplay", managers).AddComponent<VersionDisplay>();
+
+            var toneGo = Child("TonePlayer", managers);
+            var source = toneGo.AddComponent<AudioSource>();
+            source.playOnAwake = false;
+            source.spatialBlend = 0f;
+            toneGo.AddComponent<TonePlayer>().Events = events;
+
+            var beacon = Child("Beacon", managers).AddComponent<Beacon>();
+            var smoke = Child("SmokeRunner", managers).AddComponent<SmokeRunner>();
+            smoke.Events = events;
+            smoke.Sofi = sofi.GetComponent<SimpleController>();
+            smoke.Pluto = pluto;
+            smoke.LightSwitch = switchComponent;
+            smoke.Beacon = beacon;
         }
 
         /// <summary>Sofi: pivot at the feet, 1.2 m capsule, CameraRig 1.0 m up, Camera under the rig (Q6, D-027).</summary>
@@ -176,7 +190,7 @@ namespace Observatory.Greybox.EditorTools
         }
 
         /// <summary>Pluto: a small sphere, trigger collider, kinematic. It never pushes Sofi.</summary>
-        static void BuildPluto(Material grey, GameEvents events, Transform sofi, Switch sw, Transform cableGap, LineRenderer gapSegment)
+        static PlutoFollower BuildPluto(Material grey, GameEvents events, Transform sofi, Switch sw, Transform cableGap, LineRenderer gapSegment)
         {
             var pluto = GameObject.CreatePrimitive(PrimitiveType.Sphere);
             pluto.name = "Pluto";
@@ -200,6 +214,7 @@ namespace Observatory.Greybox.EditorTools
 
             sw.Pluto = follower;
             sw.Assist = assist;
+            return follower;
         }
 
         static void SetDarkEnvironment()

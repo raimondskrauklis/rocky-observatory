@@ -37,6 +37,9 @@ find $U/Build/WebGL -type f -exec cat {} + | wc -c
 # (Unity resolves a relative path against the project folder).
 "$UNITY" -batchmode -projectPath $U -runTests -testPlatform EditMode -testResults $PWD/$U/Logs/editmode-results.xml -logFile $U/Logs/editmode.log
 "$UNITY" -batchmode -projectPath $U -runTests -testPlatform PlayMode -testResults $PWD/$U/Logs/playmode-results.xml -logFile $U/Logs/playmode.log
+# Smoke only (success run + forced failure at step 3); prints one timing line per step.
+"$UNITY" -batchmode -projectPath $U -runTests -testPlatform PlayMode -testFilter Observatory.Greybox.Tests.PlayMode.SmokeTests -testResults $PWD/$U/Logs/smoke-results.xml -logFile $U/Logs/smoke.log
+grep -E '\[smoke\] step' $U/Logs/smoke.log
 # Serve the Brotli build on http://127.0.0.1:8765/ (loopback only; local testing, not production).
 python3 $U/tools/serve_webgl.py $U/Build/WebGL 8765
 ```

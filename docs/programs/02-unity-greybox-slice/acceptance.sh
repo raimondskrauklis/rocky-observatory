@@ -35,7 +35,11 @@ check  AC4  "WebGL settings: WebGL2, Brotli, threading off, stripping High, heap
          grep -q '^  webGLMaximumMemorySize: 2048\$' \$f || { echo 'max memory not 2048'; exit 1; }
          grep -A3 '^  managedStrippingLevel:' \$f | grep -q '^    WebGL: 3\$' || { echo 'stripping not High'; exit 1; }"
 human  AC5  "Manual Chrome playthrough (dated checklist in README notes)"
-pending AC6  "?smoke=1 success beacon and forced-failure beacon within 5 s"         # P4 fills: PlayMode smoke test command
+# Same line as apps/game-unity/README.md Commands. Smoke_Succeeds asserts every step <= 3.85 s and the smoke_success beacon;
+# Smoke_ForcedFailure_BeaconsWithinTimeout disables step 3 and asserts the smoke_failure beacon within 5.5 s.
+check  AC6  "?smoke=1 success beacon and forced-failure beacon within 5 s" \
+  sh -c "\"$UNITY\" -batchmode -projectPath $U -runTests -testPlatform PlayMode -testFilter Observatory.Greybox.Tests.PlayMode.SmokeTests -testResults \$PWD/$U/Logs/smoke-results.xml -logFile $U/Logs/smoke.log || { echo 'smoke tests failed'; exit 1; }
+         grep -E '^\[smoke\] step [1-6] [A-Za-z]+ [0-9.]+\$' $U/Logs/smoke.log"
 # Same lines as apps/game-unity/README.md Commands. -runTests without -quit: exit 0 = all pass, 2 = a test failed.
 # -testResults must be absolute; Unity resolves a relative path against the project folder.
 check  AC7  "EditMode + PlayMode tests green (tone, camera height, switch gating, light order)" \

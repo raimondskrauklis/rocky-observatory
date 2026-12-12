@@ -91,6 +91,19 @@ namespace Observatory.Greybox.Tests
             Assert.That(sequence.Delay, Is.EqualTo(0.5f));
 
             Assert.That(Find("Managers/VersionDisplay").GetComponent<VersionDisplay>(), Is.Not.Null);
+
+            var tone = Find("Managers/TonePlayer");
+            Assert.That(tone.GetComponent<TonePlayer>().Events, Is.SameAs(events));
+            Assert.That(tone.GetComponent<AudioSource>().playOnAwake, Is.False);
+
+            var beacon = Find("Managers/Beacon").GetComponent<Beacon>();
+            Assert.That(beacon.Endpoint, Is.Empty, "no endpoint: offline play makes no network call");
+            var smoke = Find("Managers/SmokeRunner").GetComponent<SmokeRunner>();
+            Assert.That(smoke.Events, Is.SameAs(events));
+            Assert.That(smoke.Sofi, Is.SameAs(Find("Sofi").GetComponent<SimpleController>()));
+            Assert.That(smoke.Pluto, Is.SameAs(Find("Pluto").GetComponent<PlutoFollower>()));
+            Assert.That(smoke.LightSwitch, Is.SameAs(Find("Switch").GetComponent<Switch>()));
+            Assert.That(smoke.Beacon, Is.SameAs(beacon));
         }
 
         [Test]

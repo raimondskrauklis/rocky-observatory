@@ -28,8 +28,7 @@ namespace Observatory.Greybox
 
         public bool TryInteract()
         {
-            var target = FindTarget();
-            if (target == null) return false;
+            var target = FindTarget();            if (target == null) return false;
             target.Interact(gameObject);
             return true;
         }
