@@ -1,6 +1,31 @@
 {
-  "active_program": null,
-  "programs": [],
+  "active_program": "01-docs-and-skills-align",
+  "programs": [
+    {
+      "id": "01-docs-and-skills-align",
+      "scope": [
+        "docs/**",
+        ".cursorrules",
+        ".cursor/skills/**",
+        "corpus/**",
+        "assets/**/*.md",
+        "assets/**/manifest.csv",
+        "assets/**/manifest.json",
+        "AGENTS.md",
+        "README.md",
+        ".cursor/BUGBOT.md",
+        ".gitignore",
+        ".agent/**",
+        ".revy/**"
+      ],
+      "rule_packs": [],
+      "paths": [
+        { "path": "docs/programs/01-docs-and-skills-align/findings.md", "description": "findings" },
+        { "path": "docs/programs/01-docs-and-skills-align/steering.md", "description": "steering" },
+        { "path": "docs/programs/01-docs-and-skills-align/general-plan.md", "description": "general plan" }
+      ]
+    }
+  ],
   "rule_packs_catalog": {
     "platform": ".revy/rules/platform.md",
     "backend": ".revy/rules/backend.md",
