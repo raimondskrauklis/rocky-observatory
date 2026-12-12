@@ -20,7 +20,7 @@ Linear order for `phase-execution`. Every phase is `Push: local` because this pr
 | P3 — Planning skills | [P3_EXECUTION.md](./P3_EXECUTION.md) | local | done |
 | P4 — Design docs match the RT-32 | [P4_EXECUTION.md](./P4_EXECUTION.md) | local | done |
 - Hero-prop example is the Scene 1 generator, pending confirm.
-| P5 — Reference library | [P5_EXECUTION.md](./P5_EXECUTION.md) | local | pending |
+| P5 — Reference library | [P5_EXECUTION.md](./P5_EXECUTION.md) | local | done |
 | P6 — Closeout | [P6_EXECUTION.md](./P6_EXECUTION.md) | local | pending |
 
 ## Checklist

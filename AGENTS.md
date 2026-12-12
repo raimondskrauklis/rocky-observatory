@@ -15,6 +15,7 @@ Planned layout: `apps/game-unity` (Unity 6.3 LTS / C#), `apps/web` (React + Type
 | **Quick ref** | [docs/utils/CURSOR_AGENT_WORKFLOW.md](docs/utils/CURSOR_AGENT_WORKFLOW.md) |
 | **Bugbot (pre-push)** | [.cursor/BUGBOT.md](.cursor/BUGBOT.md) |
 | **Programs / handoff index** | [docs/programs/README.md](docs/programs/README.md) — poll: `grep -n '^- \[[ x]\]' docs/programs/*/README.md` |
+| **Reference media** | [`assets/reference/viraclatvia/README.md`](assets/reference/viraclatvia/README.md) — camera binaries ignored; only text READMEs tracked |
 | **Roles + verbs** | [docs/agents/prompts/ROLES.md](docs/agents/prompts/ROLES.md) |
 
 Active LOOP program: see review-context SSOT → `active_program` (`null` when idle).

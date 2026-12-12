@@ -41,6 +41,7 @@ Before any creative work, open and read (do not edit) these documents:
 | `corpus/viraclatvia/facts.md` | Real facts about the place: coordinates, instruments, history, geography. | When you need real detail |
 | `corpus/viraclatvia/fiction-boundaries.md` | What is invented for the game. | Before adding anything not in the facts |
 | `docs/game-design/episodes.md` | The episode map, learning ladder, and rules for adding a scene or episode | When you're adding scenes to the arc |
+| `assets/reference/viraclatvia/README.md` | On-camera reference photos and video for VIRAC (binaries ignored; README tracked) | When describing a room's look or the exterior |
 
 **Rule:** if a general decision is in `vision.md`, do not challenge it in a scene. If a scene genuinely needs one changed, tell the human and stop. Change the vision first, then the scene.
 
