@@ -34,7 +34,7 @@
   },
   "test_commands": {
     "**": "scripts/check.sh",
-    "apps/game-unity/**": "U=apps/game-unity; UNITY=${UNITY:-\"/Applications/Unity/Hub/Editor/$(sed -n 's/^m_EditorVersion: //p' $U/ProjectSettings/ProjectVersion.txt)/Unity.app/Contents/MacOS/Unity\"}; \"$UNITY\" -batchmode -projectPath $U -runTests -testPlatform EditMode -testResults $PWD/$U/Logs/editmode-results.xml -logFile $U/Logs/editmode.log && \"$UNITY\" -batchmode -projectPath $U -runTests -testPlatform PlayMode -testResults $PWD/$U/Logs/playmode-results.xml -logFile $U/Logs/playmode.log"
+    "apps/game-unity/**": "U=apps/game-unity; UNITY=${UNITY:-\"/Applications/Unity/Hub/Editor/$(sed -n 's/^m_EditorVersion: //p' \"$U/ProjectSettings/ProjectVersion.txt\")/Unity.app/Contents/MacOS/Unity\"}; \"$UNITY\" -batchmode -projectPath \"$U\" -runTests -testPlatform EditMode -testResults \"$PWD/$U/Logs/editmode-results.xml\" -logFile \"$U/Logs/editmode.log\" && \"$UNITY\" -batchmode -projectPath \"$U\" -runTests -testPlatform PlayMode -testResults \"$PWD/$U/Logs/playmode-results.xml\" -logFile \"$U/Logs/playmode.log\""
   },
   "review_context": {
     "ssot": ".revy/review-context.json",

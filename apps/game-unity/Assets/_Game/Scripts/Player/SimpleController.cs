@@ -78,7 +78,8 @@ namespace Observatory.Greybox
             flat.y = 0;
             if (flat.magnitude > 0.1f)
             {
-                bobPhase += Time.deltaTime * bobFrequency * 2f * Mathf.PI;
+                // Wrapped to one cycle: an unbounded float would lose Sin precision over a long session.
+                bobPhase = (bobPhase + Time.deltaTime * bobFrequency * 2f * Mathf.PI) % (2f * Mathf.PI);
                 bobOffset = Mathf.Sin(bobPhase) * bobAmplitude;
             }
             else
