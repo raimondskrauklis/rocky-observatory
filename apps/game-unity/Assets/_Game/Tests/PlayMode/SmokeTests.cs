@@ -34,6 +34,7 @@ namespace Observatory.Greybox.Tests.PlayMode
             Application.logMessageReceived -= Capture;
             SmokeRunner.ForceEnable = false;
             SmokeRunner.DisableStep = 0;
+            LogAssert.ignoreFailingMessages = false; // the forced-failure test turns it on; never leak it
         }
 
         /// <summary>Loads scene 0 and waits until the new run has started (it resets the shared latches).</summary>
