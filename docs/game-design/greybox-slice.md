@@ -58,7 +58,7 @@ Built by [Program 02](../programs/02-unity-greybox-slice/README.md): 16 runtime 
 | `Scripts/Player/Interactor.cs` | MonoBehaviour | Proximity check on E: a vertical capsule overlap (1.2 m reach), nearest `IInteractable` wins. Calls `Interact()`. |
 | `Scripts/Core/IInteractable.cs` | Interface | `void Interact(GameObject actor)`. |
 | `Scripts/Systems/Switch.cs` | MonoBehaviour, IInteractable | `requiresPluto`: if Pluto is not within 2 m, no-op. Otherwise `PlutoAssist` flips it and its `onFlipped` raises `SwitchFlipped`. |
-| `Scripts/Pluto/PlutoFollower.cs` | MonoBehaviour | Idles near the tower base until Sofi comes within 2 m (or `Call()`), then follows at an offset. Exposes `isNear(Vector3 target, float range)`; sheen changes near an interactable. |
+| `Scripts/Pluto/PlutoFollower.cs` | MonoBehaviour | Idles near the tower base until Sofi comes within 2 m (or `Call()`), then follows: behind Sofi's right shoulder while she walks, small in the low right of her view after she stands still for 1.5 s. A 0.5 m hold radius (Ellie, *The Last of Us*) ignores small moves. Exposes `isNear(Vector3 target, float range)`; sheen changes near an interactable. |
 | `Scripts/Pluto/PlutoAssist.cs` | MonoBehaviour | Lerps up to the switch, flips it, lerps back. |
 | `Scripts/Pluto/PlutoStretch.cs` | MonoBehaviour | After `SwitchFlipped`, once Pluto is near the cable gap and Sofi stands within 3 m of it, facing it (±60°), so the player sees it happen: Pluto moves over it and scales the sphere along the gap (no cylinder swap), the gap segment joins, `CircuitClosed`. |
 | `Scripts/Systems/LightGroup.cs` | MonoBehaviour | `TurnOn()` / `TurnOff()` for a list of lights. Room light on `SwitchFlipped`. |

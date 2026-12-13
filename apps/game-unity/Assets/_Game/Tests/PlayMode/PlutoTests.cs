@@ -65,6 +65,27 @@ namespace Observatory.Greybox.Tests
             Assert.That(vp.y, Is.LessThan(0.5f), "lower half of the view");
         }
 
+        [UnityTest]
+        public IEnumerator PlutoHoldsThroughSmallMovesThenCatchesUp()
+        {
+            var body = sofi.GetComponent<Rigidbody>();
+            pluto.Call();
+            yield return new WaitForSeconds(pluto.SettleDelay + 2.5f);
+            Assert.That(pluto.Peek, Is.EqualTo(1f), "settled and peeking");
+            Assert.That(pluto.CatchingUp, Is.False);
+
+            var held = pluto.transform.position;
+            body.position += new Vector3(0.2f, 0, 0);               // a shuffle, inside the hold radius
+            yield return new WaitForSeconds(0.5f);
+            Assert.That(Vector3.Distance(pluto.transform.position, held), Is.LessThan(0.01f), "no micro-adjustment");
+            Assert.That(pluto.Peek, Is.EqualTo(1f), "a shuffle does not end the peek");
+
+            body.position += new Vector3(1.5f, 0, 0);               // a real move
+            yield return new WaitForSeconds(0.3f);
+            Assert.That(pluto.Peek, Is.LessThan(1f), "a real move ends the peek");
+            Assert.That(Vector3.Distance(pluto.transform.position, held), Is.GreaterThan(0.1f), "Pluto catches up");
+        }
+
         static bool InView(Camera cam, Vector3 p)
         {
             var vp = cam.WorldToViewportPoint(p);

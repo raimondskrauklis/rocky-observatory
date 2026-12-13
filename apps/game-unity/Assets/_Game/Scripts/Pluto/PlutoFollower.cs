@@ -24,6 +24,10 @@ namespace Observatory.Greybox
         [SerializeField] float blendTime = 0.6f;
         [Tooltip("Scale multiplier while peeking, so Pluto sits small at the edge of the view.")]
         [SerializeField] float peekScale = 0.6f;
+        [Tooltip("Ellie-style hold: Pluto stays put until its follow point drifts this far away (metres).")]
+        [SerializeField] float holdRadius = 0.5f;
+        [Tooltip("Once catching up, Pluto keeps moving until this close to its follow point (metres).")]
+        [SerializeField] float arriveRadius = 0.1f;
         [SerializeField] float smoothTime = 0.3f;
         [SerializeField] float maxSpeed = 4f;
         [SerializeField] float sheenRange = 2.0f;
@@ -39,6 +43,9 @@ namespace Observatory.Greybox
         /// <summary>0 = trailing behind Sofi, 1 = peeking low-right in her view.</summary>
         public float Peek { get; private set; }
         public float SettleDelay => settleDelay;
+        public float HoldRadius => holdRadius;
+        /// <summary>True while Pluto closes in on its follow point; false while it holds position.</summary>
+        public bool CatchingUp { get; private set; }
 
         static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
         static readonly int ColorId = Shader.PropertyToID("_Color");
@@ -50,6 +57,8 @@ namespace Observatory.Greybox
         Vector3 baseScale;
         Vector3 lastSofiPos;
         float stillTime;
+        bool settled;
+        Vector3 settledAt;
 
         public Vector3 FollowPoint => sofi == null
             ? transform.position
@@ -79,12 +88,31 @@ namespace Observatory.Greybox
             if (IsAwake && !Paused && sofi != null)
             {
                 UpdatePeek();
-                transform.position = Vector3.SmoothDamp(transform.position, FollowPoint, ref velocity, smoothTime, maxSpeed);
+                Follow(FollowPoint);
                 transform.localScale = baseScale * Mathf.Lerp(1f, peekScale, Peek);
             }
             else
+            {
                 velocity = Vector3.zero;
+                CatchingUp = false;
+            }
             UpdateSheen();
+        }
+
+        /// <summary>
+        /// Hold radius with hysteresis (Ellie, The Last of Us): ignore small player moves, then close in
+        /// fully once Sofi has really moved away. Avoids twitchy micro-adjustments.
+        /// </summary>
+        void Follow(Vector3 point)
+        {
+            float distance = Vector3.Distance(transform.position, point);
+            if (!CatchingUp && distance > holdRadius) CatchingUp = true;
+            else if (CatchingUp && distance <= arriveRadius && velocity.sqrMagnitude < 0.01f) CatchingUp = false;
+
+            if (CatchingUp)
+                transform.position = Vector3.SmoothDamp(transform.position, point, ref velocity, smoothTime, maxSpeed);
+            else
+                velocity = Vector3.zero;
         }
 
         /// <summary>
@@ -96,10 +124,19 @@ namespace Observatory.Greybox
             var delta = sofi.position - lastSofiPos;
             delta.y = 0;
             lastSofiPos = sofi.position;
-            float speed = Time.deltaTime > 0 ? delta.magnitude / Time.deltaTime : 0f;
-            stillTime = speed < stillSpeed ? stillTime + Time.deltaTime : 0f;
-            float target = stillTime >= settleDelay ? 1f : 0f;
-            Peek = Mathf.MoveTowards(Peek, target, Time.deltaTime / Mathf.Max(0.01f, blendTime));
+            if (!settled)
+            {
+                float speed = Time.deltaTime > 0 ? delta.magnitude / Time.deltaTime : 0f;
+                stillTime = speed < stillSpeed ? stillTime + Time.deltaTime : 0f;
+                if (stillTime >= settleDelay) { settled = true; settledAt = sofi.position; }
+            }
+            else if (HorizontalDistance(sofi.position, settledAt) > holdRadius)
+            {
+                // Only a real move ends the peek; a shuffle within the hold radius does not.
+                settled = false;
+                stillTime = 0f;
+            }
+            Peek = Mathf.MoveTowards(Peek, settled ? 1f : 0f, Time.deltaTime / Mathf.Max(0.01f, blendTime));
         }
 
         void UpdateSheen()
