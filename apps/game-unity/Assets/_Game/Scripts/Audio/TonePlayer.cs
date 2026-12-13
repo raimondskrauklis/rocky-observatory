@@ -17,6 +17,10 @@ namespace Observatory.Greybox
 
         public GameEvents Events { get => events; set => events = value; }
 
+        AudioSource source;
+
+        void Awake() => source = GetComponent<AudioSource>();
+
         void OnEnable()
         {
             if (events != null) events.StairLightsOn += OnStairLightsOn;
@@ -34,7 +38,7 @@ namespace Observatory.Greybox
             if (events != null) events.RaiseTonePlayed();
             // Guard first: at WebGL exception level "explicitly thrown only", a native audio failure
             // may not reach the catch below, so skip audio when there is nothing to play into.
-            var source = GetComponent<AudioSource>();
+            if (source == null) source = GetComponent<AudioSource>();   // EditMode tests call PlayTone without Awake
             if (source == null || !source.isActiveAndEnabled || freq <= 0f || dur <= 0f) return;
             try
             {

@@ -21,6 +21,9 @@ namespace Observatory.Greybox
         public UnityEvent OnFlipped => onFlipped;
         public bool Flipped { get; private set; }
 
+        void OnEnable() => Interactables.Register(transform);
+        void OnDisable() => Interactables.Unregister(transform);
+
         public void Interact(GameObject actor)
         {
             if (Flipped) return;

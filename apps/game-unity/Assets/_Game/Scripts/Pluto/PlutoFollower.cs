@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace Observatory.Greybox
@@ -53,7 +52,6 @@ namespace Observatory.Greybox
         Vector3 velocity;
         Renderer body;
         MaterialPropertyBlock block;
-        readonly List<Transform> helpTargets = new List<Transform>();
         Vector3 baseScale;
         Vector3 lastSofiPos;
         float stillTime;
@@ -76,9 +74,6 @@ namespace Observatory.Greybox
             block = new MaterialPropertyBlock();
             baseScale = transform.localScale;
             if (sofi != null) lastSofiPos = sofi.position;
-            foreach (var mb in FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None))
-                if (mb is IInteractable) helpTargets.Add(mb.transform);
-            if (cableGap != null) helpTargets.Add(cableGap);
         }
 
         void Update()
@@ -142,8 +137,11 @@ namespace Observatory.Greybox
         void UpdateSheen()
         {
             bool near = false;
-            foreach (var t in helpTargets)
-                if (t != null && isNear(t.position, sheenRange)) { near = true; break; }
+            // Interactables register themselves (no scene scan); the cable gap is not one, so check it too.
+            var targets = Interactables.All;
+            for (int i = 0; i < targets.Count && !near; i++)
+                if (targets[i] != null && isNear(targets[i].position, sheenRange)) near = true;
+            if (!near && cableGap != null && isNear(cableGap.position, sheenRange)) near = true;
             Sheen = Mathf.MoveTowards(Sheen, near ? 1f : 0f, Time.deltaTime * 3f);
             if (body == null) return;
             // Per-renderer override: never touches the shared grey material.

@@ -40,7 +40,7 @@ namespace Observatory.Greybox
         public Transform CameraTransform { get => cameraTransform; set => cameraTransform = value; }
 
         Rigidbody body;
-        float yaw, pitch, bobPhase;
+        float yaw, pitch, bobPhase, bobOffset;
         Vector3 cameraRest;
 
         void Awake()
@@ -76,14 +76,18 @@ namespace Observatory.Greybox
             if (cameraTransform == null) return;
             var flat = body.linearVelocity;
             flat.y = 0;
-            float offset = 0;
             if (flat.magnitude > 0.1f)
             {
                 bobPhase += Time.deltaTime * bobFrequency * 2f * Mathf.PI;
-                offset = Mathf.Sin(bobPhase) * bobAmplitude;
+                bobOffset = Mathf.Sin(bobPhase) * bobAmplitude;
             }
-            else bobPhase = 0;
-            cameraTransform.localPosition = cameraRest + Vector3.up * offset;
+            else
+            {
+                // Ease back to rest instead of snapping; restart the phase once settled.
+                bobOffset = Mathf.MoveTowards(bobOffset, 0f, bobAmplitude * 8f * Time.deltaTime);
+                if (Mathf.Approximately(bobOffset, 0f)) bobPhase = 0;
+            }
+            cameraTransform.localPosition = cameraRest + Vector3.up * bobOffset;
         }
 
         static PlayerIntent ReadDevices()
