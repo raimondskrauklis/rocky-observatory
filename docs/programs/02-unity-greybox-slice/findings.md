@@ -174,3 +174,15 @@ grep -n "Cyrillic\|not ruined" corpus/viraclatvia/fiction-boundaries.md
 find apps/game-unity -type f -exec perl -CSD -ne 'print "$ARGV:$.\n" if /\p{Cyrillic}/' {} +   # must stay empty (macOS grep has no -P)
 ```
 
+
+## What broke / what surprised us
+
+2026-12-13, after P4 (agent):
+
+- The empty URP scene is already 8.25 MB compressed (engine + URP shaders + UI Toolkit + Input System). The slice added only about 130 KB. The 5 MB "something is wrong" line in the slice doc assumed Built-in with no packages. With URP, about 8 MB is the floor unless engine modules are stripped.
+- Disk Size + LTO saves about 0.5 MB but triples build time (about 5–6 min against 1:46). It is fine for release; development builds stay without LTO (D-024).
+- Unity resolves a relative `-testResults` against the project folder, not the working directory. Results silently landed in `apps/game-unity/apps/game-unity/Logs/` until every command used `$PWD/…`.
+- `EditorSceneManager.NewScene` unloads assets that nothing references yet, so the builder must load the material and `GameEvents` after it, not before.
+- Persistent `UnityEvent` listeners added by `UnityEventTools` are Runtime Only, so they do not fire in EditMode tests. The tests check the wiring and the behaviour separately.
+- Smoke bugs were in the harness, not the game. `WalkTo` compared the target's y with the feet's y instead of z. And the two PlayMode smoke tests share static latches on the `GameEvents` asset, so the second test read the first test's failure until it waited for its own run to start.
+- In a background Chromium tab the smoke run still passes in game time (12.0 s), but wall clock stretched to about 38 s because the browser throttled frames. Smoke timings are game-time, so the 5 s timeouts still hold.

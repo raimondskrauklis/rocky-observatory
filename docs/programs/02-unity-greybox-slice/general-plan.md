@@ -2,9 +2,9 @@
 
 **Baseline:** [findings.md](findings.md) and [steering.md](steering.md), read 2026-12-12 on branch `feat/01-docs-and-skills-align`. The spec is `docs/game-design/greybox-slice.md`. Each phase below becomes one execution file with 3–6 subphases. **Revision 2** (2026-12-12) resolves [architecture review pass 1](reviews/architecture-peer-review/pass-01-2026-12-12.md), including its combined-PR addendum.
 
-**Branch and PR:** Program 02 runs on `feat/01-docs-and-skills-align` and ships on [PR #2](https://github.com/raimondskrauklis/rocky-observatory/pull/2) with Program 01 (product owner, 2026-12-12). Steering was updated on the product owner's word: push only when the product owner says, and Bugbot runs once, immediately before the last push (`AGENTS.md`).
+**Revision 3** (2026-12-12): [PR #2](https://github.com/raimondskrauklis/rocky-observatory/pull/2) merged Program 01 to `main` at `8792a463`. Program 02 now follows D-006 like any other program: its own branch `feat/02-unity-greybox-slice` and its own PR. The review context holds only the Program 02 entry. Push cadence is the `create-execution-plan` default, chosen by the product owner on 2026-12-12: P0 local, **P1 pushes and opens the Program 02 PR**, P2–P5 local, P6 `batch` (Revy fixes, Bugbot once, push, Revy loop). Bugbot runs once, immediately before the P6 push (D-008).
 
-**Before P0:** Program 01's post-ship fixes are committed (Program 01 [pass 3](../01-docs-and-skills-align/reviews/architecture-peer-review/pass-03-2026-12-12.md)). On the product owner's push word, push them and run `babysit-revy-pr` on PR #2 until Revy is idle. That way, Program 02's Revy loop reviews only Unity work. Revy must not be `pending`, `in_progress`, or `queued` when you push.
+**Before P0:** done. Program 01 is merged, and `main` = `8792a463` is the scope base for AC8c and AC9.
 
 **Global decisions:** [`docs/decisions.md`](../../decisions.md) — D-021 (keep Pluto simple and readable), D-022–D-027 (Unity), D-013 (done is measured). **Acceptance:** [`acceptance.sh`](acceptance.sh) holds steering criteria 1–12 as commands; `scripts/accept.sh docs/programs/02-unity-greybox-slice` writes `evidence.md`. Each phase below replaces the `pending` rows it owns.
 
@@ -58,7 +58,7 @@ These are serialized fields on the components; the builder writes these values. 
 | Sofi walk speed | 2.0 m/s |
 | Mouse look | 0.1 °/pixel; pitch clamp −80…80° |
 | Step bob (`Camera` local Y only) | 0.02 m amplitude, 1.8 Hz, 0 when still |
-| Interact range (`Interactor`) | Proximity check: the nearest `IInteractable` collider within **1.2 m** horizontally of Sofi's feet. No aiming (the slice allows "raycast or trigger check"). |
+| Interact range (`Interactor`) | Proximity check: the nearest `IInteractable` collider within **1.2 m** horizontally of Sofi's feet, at any height up to 2.2 m (a vertical capsule query, not a sphere at the feet, so the switch at y 1.6 is reachable). No aiming (the slice allows "raycast or trigger check"). |
 | Pluto idle point | (−3.5, 0.8, 3.5). It wakes when Sofi is within 2.0 m, or on `Call()`. |
 | Pluto follow offset | 0.5 m right, 0.8 m up, 0.6 m behind Sofi. Smooth time 0.3 s, max speed 4 m/s. |
 | Pluto collider | Sphere, radius 0.25, **trigger**, kinematic. It never pushes Sofi. Clipping a doorway corner while following is accepted in the grey-box. |
@@ -120,15 +120,15 @@ Every phase ships the items that apply to it. They are not a later phase.
 - **Event bus:** `GameEvents` uses plain C# events. Listeners subscribe in `OnEnable` and unsubscribe in `OnDisable`, so no subscriber survives between play sessions. Tests use `ScriptableObject.CreateInstance<GameEvents>()`.
 - **Tone guard:** broken, not ruined. Nothing grim and no Cyrillic. Steering criterion 8's `perl \p{Cyrillic}` check runs in every phase gate.
 - **Docs sync:** every phase that adds or renames a file updates `apps/game-unity/README.md` and this folder's README checklist in the same commit.
-- **Review scope:** both programs share PR #2, so `programs[]` keeps the Program 01 entry and adds the Program 02 entry. This is a deliberate deviation from `docs/agents/ORCHESTRATION.md` ("replace `programs[]`"), and it lasts until PR #2 merges.
-- **Ship:** every phase is `Push: local` except P6.
+- **Review scope:** `programs[]` is replaced by the one Program 02 entry (`docs/agents/ORCHESTRATION.md`). Program 01 is merged.
+- **Ship:** P1 is `first-push` (opens the Program 02 PR), P6 is `batch`, every other phase is `Push: local`.
 
 ## P0 — Prerequisite and program entry
 
 **Goal:** `apps/game-unity/` is a real Unity 6000.3.x project, and the program is registered for review.
 
 **Scope:**
-- Add a second `programs[]` entry, `02-unity-greybox-slice`, to `.revy/review-context.json`, and copy the file to `.agent/`. The 01 entry stays.
+- Replace `programs[]` in `.revy/review-context.json` with one entry, `02-unity-greybox-slice`, and copy the file to `.agent/`.
   - The entry's scope is `apps/game-unity/**`, `docs/programs/02-unity-greybox-slice/**`, `docs/game-design/greybox-slice.md`, `.agent/**`, `.revy/**`, and `.cursor/BUGBOT.md`.
   - The entry has `rule_packs: []`, and its paths list findings, steering, and the general plan.
 - Set `active_program` to 02 and point `.cursor/BUGBOT.md` at it.
@@ -146,10 +146,10 @@ Every phase ships the items that apply to it. They are not a later phase.
 - `m_EditorVersion` starts with `6000.3.`.
 - The project opens with zero console errors.
 - `git status` shows no generated folders.
-- The JSON is valid, the mirror matches, and `programs[]` has both ids.
-- `acceptance.sh` `BASE` is set to the commit P0 starts from, so AC8c and AC9 see only Program 02 changes. `scripts/accept.sh` → AC1 PASS.
+- The JSON is valid, the mirror matches, and `programs[]` holds only the 02 id.
+- `acceptance.sh` `BASE` is set to `8792a463` (merged `main`), so AC8c and AC9 see only Program 02 changes. `scripts/accept.sh` → AC1 PASS.
 
-**Depends on:** Q1 (product owner); Program 01 fixes pushed and Revy idle (see Before P0).
+**Depends on:** Q1 (Unity 6000.3.30f1 with Web Build Support, installed by the agent on the product owner's word, 2026-12-12; the license sign-in is the product owner's).
 
 ## P1 — Web build spike
 
@@ -275,7 +275,7 @@ Every phase ships the items that apply to it. They are not a later phase.
 - Fill the README notes with the numbers from criteria 3–7. Re-list Q1, Q11, Q17, and Q20.
 - Raise the **Q20 human gate**: the product owner plays the build.
 - `active_program` **stays 02** until P6 ends, so Revy and Bugbot still have scope during the push.
-- **Order:** `post-finish-gap-pass` normally runs after the Revy loop. Here it runs before the push, because both programs share one PR and the product owner gives the push word. P6 re-checks anything Revy changes.
+- **Order:** the gap pass runs here, before the P6 push, so the batch push carries evidence and docs together. P6 re-checks anything Revy changes.
 - **Out of scope:** editing `steering.md`, and editing `docs/programs/README.md` (Program 01 owns the index).
 
 **Deliverables:**
@@ -287,15 +287,15 @@ Every phase ships the items that apply to it. They are not a later phase.
 
 ## P6 — Ship and Revy
 
-**Goal:** Programs 01 and 02 ship together on PR #2, and Revy has no open findings.
+**Goal:** Program 02 ships on its own PR (opened in P1), and Revy has no open findings.
 
 **Scope:**
+- Fetch and fix the Revy comments that piled up on the PR since P1.
 - Run Bugbot once, clean, immediately before the first push of this phase.
-- Update the PR #2 title and body to cover both programs.
-- Push `feat/01-docs-and-skills-align` when the product owner says to. Never push while Revy is `pending`, `in_progress`, or `queued`.
+- Push `feat/02-unity-greybox-slice`. Never push while Revy is `pending`, `in_progress`, or `queued`.
 - Run the `babysit-revy-pr` loop: fix valid findings, commit, and push until Revy is idle and clean.
   - **Re-verify rule:** any fix under `apps/game-unity/` re-runs the recorded EditMode and PlayMode commands, the WebGL build, the size command, and a `?smoke=1` run before its push. The README numbers are updated in the same commit. A fix that touches a P5 doc re-ticks that row.
-- When Revy is clean, make one final commit: set `active_program` to `null` (both `programs[]` entries stay until merge), copy the mirror, point `.cursor/BUGBOT.md` at idle, and tick the README. Push it.
+- When Revy is clean, make one final commit: set `active_program` to `null` (the 02 entry stays until merge), copy the mirror, point `.cursor/BUGBOT.md` at idle, and tick the README. Push it.
 - **Out of scope:** opening a new PR, and merging.
 
 **Deliverables:**
@@ -306,14 +306,14 @@ Every phase ships the items that apply to it. They are not a later phase.
 - `scripts/accept.sh` re-run on the final tip; `evidence.md` committed in the last commit.
 - The README checklist is ticked, linking `evidence.md`.
 
-**Depends on:** P5, and the product owner's push word. **Ship:** `Push: remote` (same PR).
+**Depends on:** P5. **Ship:** `Push: batch` (the PR opened in P1).
 
 ## Open
 
-- **Q1** blocks P0: Unity is not installed.
+- **Q1** (D-028): Unity 6000.3.30f1 with Web Build Support is being installed by the agent (2026-12-12). The Unity license sign-in (`unity auth login` or Hub) is the product owner's. Without it, P0 stops after P0.0.
 - **Q20** blocks closing the program.
 - **Q11** (the click hint) stays with the product owner. Without it, the first click locks the pointer silently.
 - **Q17:** retiring index row 03 is the product owner's call. It does not block any phase.
 - **Calibration:** the only items left to measure are the URP-or-Built-in outcome, the measured build size from P1, and the smoke step timings from P4.
 
-**Next:** a fresh `architecture-peer-review` (pass 2) on this revision, then `create-execution-plan` for `P0_EXECUTION.md` through `P6_EXECUTION.md`.
+**Next:** `P0_EXECUTION.md` through `P6_EXECUTION.md` are written (2026-12-12). The product owner went straight to execution plans without architecture pass 2. Next is `execution-peer-review`, then `phase-execution`.

@@ -1,28 +1,22 @@
 {
-  "active_program": null,
+  "active_program": "02-unity-greybox-slice",
   "programs": [
     {
-      "id": "01-docs-and-skills-align",
+      "id": "02-unity-greybox-slice",
       "scope": [
-        "docs/**",
-        ".cursorrules",
-        ".cursor/skills/**",
-        "corpus/**",
-        "assets/**/*.md",
-        "assets/**/manifest.csv",
-        "assets/**/manifest.json",
-        "AGENTS.md",
-        "README.md",
-        ".cursor/BUGBOT.md",
-        ".gitignore",
+        "apps/game-unity/**",
+        "docs/programs/02-unity-greybox-slice/**",
+        "docs/game-design/greybox-slice.md",
         ".agent/**",
-        ".revy/**"
+        ".revy/**",
+        ".cursor/BUGBOT.md"
       ],
       "rule_packs": [],
       "paths": [
-        { "path": "docs/programs/01-docs-and-skills-align/findings.md", "description": "findings" },
-        { "path": "docs/programs/01-docs-and-skills-align/steering.md", "description": "steering" },
-        { "path": "docs/programs/01-docs-and-skills-align/general-plan.md", "description": "general plan" }
+        { "path": "docs/programs/02-unity-greybox-slice/README.md", "description": "execution" },
+        { "path": "docs/programs/02-unity-greybox-slice/findings.md", "description": "findings" },
+        { "path": "docs/programs/02-unity-greybox-slice/general-plan.md", "description": "general plan" },
+        { "path": "docs/programs/02-unity-greybox-slice/steering.md", "description": "steering" }
       ]
     }
   ],

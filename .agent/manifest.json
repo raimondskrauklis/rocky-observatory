@@ -18,7 +18,7 @@
       "tools/**",
       "infrastructure/**"
     ],
-    "note": "No application lockfiles yet. test_commands holds only the repo-wide scripts/check.sh (key \"**\") until each app documents a real runner; then add one entry per app glob. Do not invent pipenv/ruff or Unity batch commands. Unity is a first-class scope; pack ADAPT has no C# recipe. When apps exist, re-run bootstrap-workflow to fill test_commands and switch default_scope to one primary app glob."
+    "note": "test_commands holds the repo-wide scripts/check.sh (key \"**\") plus one entry per app glob once that app documents a real runner. apps/game-unity/** = Unity EditMode then PlayMode batch tests (Program 02 Q13, 2026-12-13; run from the repo root with the Editor closed; same lines as apps/game-unity/README.md). Set UNITY to the Editor binary on Linux/Windows/CI; the macOS Hub path is only the fallback. Do not invent pipenv/ruff or Unity batch commands. Unity is a first-class scope; pack ADAPT has no C# recipe. When apps exist, re-run bootstrap-workflow to fill test_commands and switch default_scope to one primary app glob."
   },
   "pack_source": {
     "kind": "sibling",
@@ -33,7 +33,8 @@
     "note": "Public GitHub raimondskrauklis/rocky-observatory. Production Revy (revy.createit.digital) reviews PRs — same GitHub App as raimondskrauklis/revy (dogfood). Push when the user asks; do not open PRs unless asked. Never push while Revy is pending."
   },
   "test_commands": {
-    "**": "scripts/check.sh"
+    "**": "scripts/check.sh",
+    "apps/game-unity/**": "U=apps/game-unity; UNITY=${UNITY:-\"/Applications/Unity/Hub/Editor/$(sed -n 's/^m_EditorVersion: //p' \"$U/ProjectSettings/ProjectVersion.txt\")/Unity.app/Contents/MacOS/Unity\"}; \"$UNITY\" -batchmode -projectPath \"$U\" -runTests -testPlatform EditMode -testResults \"$PWD/$U/Logs/editmode-results.xml\" -logFile \"$U/Logs/editmode.log\" && \"$UNITY\" -batchmode -projectPath \"$U\" -runTests -testPlatform PlayMode -testResults \"$PWD/$U/Logs/playmode-results.xml\" -logFile \"$U/Logs/playmode.log\""
   },
   "review_context": {
     "ssot": ".revy/review-context.json",
