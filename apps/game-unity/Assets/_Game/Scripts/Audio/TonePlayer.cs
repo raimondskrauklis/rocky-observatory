@@ -18,8 +18,8 @@ namespace Observatory.Greybox
         public GameEvents Events { get => events; set => events = value; }
 
         AudioSource source;
-        AudioClip clip;          // reused while freq/dur/rate are unchanged
-        float clipFreq, clipDur;
+        AudioClip clip;          // reused while freq/dur/rate/ramp are unchanged
+        float clipFreq, clipDur, clipRamp;
         int clipRate;
 
         void Awake() => source = GetComponent<AudioSource>();
@@ -53,7 +53,7 @@ namespace Observatory.Greybox
             try
             {
                 int rate = AudioSettings.outputSampleRate > 0 ? AudioSettings.outputSampleRate : 48000;
-                if (clip == null || clipFreq != freq || clipDur != dur || clipRate != rate)
+                if (clip == null || clipFreq != freq || clipDur != dur || clipRate != rate || clipRamp != ramp)
                 {
                     var samples = BuildSamples(freq, dur, rate, ramp);
                     if (samples.Length == 0) return;
@@ -62,7 +62,7 @@ namespace Observatory.Greybox
                     fresh.SetData(samples, 0);
                     if (clip != null) Destroy(clip, clipDur + 2f); // margin: an earlier one-shot may still play
                     clip = fresh;
-                    clipFreq = freq; clipDur = dur; clipRate = rate;
+                    clipFreq = freq; clipDur = dur; clipRate = rate; clipRamp = ramp;
                 }
                 source.PlayOneShot(clip, volume);
             }

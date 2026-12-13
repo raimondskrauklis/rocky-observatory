@@ -24,3 +24,5 @@ Source: `evidence.md` from `scripts/accept.sh` on the P4 tip (`fc7390cb`): 12/16
 | Smoke wall-clock in a background tab (about 38 s for 12 s of game time) | info | none: timeouts are game-time by design |
 | Revy PR #3: `Interactor` overlap queries every layer | low | partly fixed: the query ignores triggers (Pluto's sphere is never a candidate) and interactables register in `OnEnable` (no scene scan). Deferred: a dedicated `Interactable` layer when the first real level adds many colliders |
 | Revy PR #3 (INFO): unused built-in modules in `Packages/manifest.json` | low | deferred: engine-module stripping is the recorded size lever (P1 notes) if content pushes the build toward 10 MB |
+| Revy PR #3 (INFO): `SimpleController` sets `linearVelocity` each physics tick | low | deferred: fine on the flat grey-box; switch to `MovePosition` or forces when stairs or slopes become walkable |
+| Smoke in a hidden browser tab never starts (no animation frames) | info | none: run `?smoke=1` in a visible tab; a CI runner needs a headed browser |
