@@ -31,7 +31,13 @@ namespace Observatory.Greybox
             string json = ToJson(eventName, Application.version, step, elapsedMs);
             Debug.Log("[beacon] " + json);
             if (string.IsNullOrEmpty(endpoint)) return;
-            var request = UnityWebRequest.Post(endpoint, json, "application/json");
+            // Raw UTF-8 JSON body with an explicit Content-Type: no form encoding on any Unity version.
+            var request = new UnityWebRequest(endpoint, UnityWebRequest.kHttpVerbPOST)
+            {
+                uploadHandler = new UploadHandlerRaw(System.Text.Encoding.UTF8.GetBytes(json)),
+                downloadHandler = new DownloadHandlerBuffer(),
+            };
+            request.SetRequestHeader("Content-Type", "application/json");
             request.SendWebRequest().completed += _ =>
             {
                 if (request.result != UnityWebRequest.Result.Success)

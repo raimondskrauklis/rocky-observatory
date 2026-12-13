@@ -12,6 +12,7 @@ TYPES = {".wasm": "application/wasm", ".js": "application/javascript", ".data": 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
     def guess_type(self, path):
+        path = path.split("?", 1)[0].split("#", 1)[0]  # same rule as end_headers
         if path.endswith(".br"):
             path = path[:-3]
         for ext, ctype in TYPES.items():
