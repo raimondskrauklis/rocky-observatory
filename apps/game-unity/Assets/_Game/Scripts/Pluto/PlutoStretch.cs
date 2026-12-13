@@ -56,7 +56,7 @@ namespace Observatory.Greybox
         public bool SofiWatchesGap()
         {
             var sofi = follower.Sofi;
-            if (sofi == null) return true;
+            if (sofi == null) return false;   // no Sofi, nobody to see the bridge: never bridge unseen
             var toGap = cableGap.position - sofi.position;
             toGap.y = 0;
             if (toGap.magnitude > watchRange) return false;

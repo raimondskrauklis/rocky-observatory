@@ -19,7 +19,8 @@ namespace Observatory.Greybox
         Collider[] hits = new Collider[32];
         bool wasPressed;
 
-        void Update()
+        // LateUpdate: SimpleController.Update has already produced this frame's Intent.
+        void LateUpdate()
         {
             bool pressed = controller != null && controller.Intent.interact;
             if (pressed && !wasPressed) TryInteract();
