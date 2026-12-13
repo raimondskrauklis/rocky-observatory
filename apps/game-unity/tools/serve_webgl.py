@@ -26,11 +26,17 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         super().end_headers()
 
 
+class Server(http.server.ThreadingHTTPServer):
+    # Explicit: a quick stop/restart must not fail on a port left in TIME_WAIT.
+    allow_reuse_address = True
+    daemon_threads = True
+
+
 def main():
     root = sys.argv[1] if len(sys.argv) > 1 else "."
     port = int(sys.argv[2]) if len(sys.argv) > 2 else 8765
     handler = functools.partial(Handler, directory=root)
-    with http.server.ThreadingHTTPServer(("127.0.0.1", port), handler) as httpd:
+    with Server(("127.0.0.1", port), handler) as httpd:
         print(f"Serving {root} at http://127.0.0.1:{port}/")
         httpd.serve_forever()
 

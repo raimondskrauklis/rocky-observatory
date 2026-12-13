@@ -15,8 +15,10 @@ Run from the repo root:
 
 ```bash
 U=apps/game-unity
-UNITY="/Applications/Unity/Hub/Editor/$(sed -n 's/^m_EditorVersion: //p' $U/ProjectSettings/ProjectVersion.txt)/Unity.app/Contents/MacOS/Unity"
+UNITY=${UNITY:-"/Applications/Unity/Hub/Editor/$(sed -n 's/^m_EditorVersion: //p' $U/ProjectSettings/ProjectVersion.txt)/Unity.app/Contents/MacOS/Unity"}
 ```
+
+On Linux, Windows or CI, export `UNITY` as the Editor binary first; the macOS Unity Hub path is only the fallback.
 
 Close the Unity Editor before every batch command; batch runs fail while the Editor holds the project open. Batch logs go to `$U/Logs/` (git-ignored).
 

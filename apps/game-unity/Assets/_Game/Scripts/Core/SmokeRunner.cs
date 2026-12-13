@@ -101,7 +101,9 @@ namespace Observatory.Greybox
 
         /// <summary>
         /// Runs nested IEnumerators here, frame by frame, instead of handing them to Unity,
-        /// so the step timeout also covers time spent inside them.
+        /// so the step timeout also covers time spent inside them. Steps must yield null or an
+        /// IEnumerator; any other yield (WaitForSeconds, ...) would be scheduled by Unity outside the
+        /// timeout loop, so it is downgraded to a single frame with a warning.
         /// </summary>
         static IEnumerator Flatten(IEnumerator root)
         {
@@ -112,7 +114,9 @@ namespace Observatory.Greybox
                 var top = stack.Peek();
                 if (!top.MoveNext()) { stack.Pop(); continue; }
                 if (top.Current is IEnumerator nested) { stack.Push(nested); continue; }
-                yield return top.Current;
+                if (top.Current != null)
+                    Debug.LogWarning($"[smoke] step yielded {top.Current.GetType().Name}; treated as one frame. Use WaitFor(...) instead.");
+                yield return null;
             }
         }
 

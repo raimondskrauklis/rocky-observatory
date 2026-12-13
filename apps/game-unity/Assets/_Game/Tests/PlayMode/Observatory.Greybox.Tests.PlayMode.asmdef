@@ -3,8 +3,7 @@
     "rootNamespace": "Observatory.Greybox.Tests",
     "references": [
         "Observatory.Greybox",
-        "UnityEngine.TestRunner",
-        "UnityEditor.TestRunner"
+        "UnityEngine.TestRunner"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
