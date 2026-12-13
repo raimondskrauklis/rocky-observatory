@@ -38,12 +38,12 @@ namespace Observatory.Greybox
         public IInteractable FindTarget()
         {
             var feet = transform.position;
-            int n = Physics.OverlapCapsuleNonAlloc(feet, feet + Vector3.up * height, reach, hits, ~0, QueryTriggerInteraction.Collide);
+            int n = Physics.OverlapCapsuleNonAlloc(feet, feet + Vector3.up * height, reach, hits, ~0, QueryTriggerInteraction.Ignore);
             while (n == hits.Length)
             {
                 // Buffer full: results may be truncated, so grow and query again rather than miss a target.
                 hits = new Collider[hits.Length * 2];
-                n = Physics.OverlapCapsuleNonAlloc(feet, feet + Vector3.up * height, reach, hits, ~0, QueryTriggerInteraction.Collide);
+                n = Physics.OverlapCapsuleNonAlloc(feet, feet + Vector3.up * height, reach, hits, ~0, QueryTriggerInteraction.Ignore);
             }
             IInteractable best = null;
             float bestDistance = float.MaxValue;

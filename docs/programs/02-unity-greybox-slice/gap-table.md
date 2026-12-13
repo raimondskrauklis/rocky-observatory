@@ -22,4 +22,5 @@ Source: `evidence.md` from `scripts/accept.sh` on the P4 tip (`fc7390cb`): 12/16
 | Q20 — feel gate (D-031) | high | human (same as AC12) |
 | Product owner playtest 2026-12-13: left/right arrows sidestepped instead of turning | medium | fixed this commit: arrows set `PlayerIntent.turn` (120°/s) and A/D still sidestep; `SofiTurnTests` added |
 | Smoke wall-clock in a background tab (about 38 s for 12 s of game time) | info | none: timeouts are game-time by design |
-| Revy PR #3: `Interactor` overlap queries every layer and triggers | low | deferred: two interactables in the grey-box. Add an `Interactable` layer and query only it when the first real level adds trigger volumes. (The `PlutoFollower` scene scan was fixed: interactables now register in `OnEnable`.) |
+| Revy PR #3: `Interactor` overlap queries every layer | low | partly fixed: the query ignores triggers (Pluto's sphere is never a candidate) and interactables register in `OnEnable` (no scene scan). Deferred: a dedicated `Interactable` layer when the first real level adds many colliders |
+| Revy PR #3 (INFO): unused built-in modules in `Packages/manifest.json` | low | deferred: engine-module stripping is the recorded size lever (P1 notes) if content pushes the build toward 10 MB |

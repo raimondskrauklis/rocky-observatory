@@ -6,7 +6,7 @@ namespace Observatory.Greybox
     /// One step of the ?smoke=1 run. SmokeRunner times each step out.
     /// RunSmokeStep may yield only null (one frame) or a nested IEnumerator (e.g. WaitFor(...)).
     /// WaitForSeconds and other YieldInstructions are NOT honoured: the runner treats them as one
-    /// frame and logs a warning, so the 5 s step timeout always ticks.
+    /// frame and logs an error (failing the PlayMode smoke test), so the 5 s step timeout always ticks.
     /// </summary>
     public interface ISmokeStep
     {

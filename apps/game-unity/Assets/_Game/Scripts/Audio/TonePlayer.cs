@@ -36,7 +36,9 @@ namespace Observatory.Greybox
 
         void OnDestroy()
         {
-            if (clip != null) Destroy(clip);
+            if (clip == null) return;
+            if (source != null && source.isPlaying) source.Stop();   // never pull a clip out from under the source
+            Destroy(clip);
         }
 
         void OnStairLightsOn() => PlayTone(frequency, duration);

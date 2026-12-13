@@ -31,20 +31,30 @@ namespace Observatory.Greybox
             string json = ToJson(eventName, Application.version, step, elapsedMs);
             Debug.Log("[beacon] " + json);
             if (string.IsNullOrEmpty(endpoint)) return;
-            // Raw UTF-8 JSON body with an explicit Content-Type: no form encoding on any Unity version.
-            var request = new UnityWebRequest(endpoint, UnityWebRequest.kHttpVerbPOST)
+            UnityWebRequest request = null;
+            try
             {
-                uploadHandler = new UploadHandlerRaw(System.Text.Encoding.UTF8.GetBytes(json)),
-                downloadHandler = new DownloadHandlerBuffer(),
-            };
-            request.SetRequestHeader("Content-Type", "application/json");
-            var op = request.SendWebRequest();
-            op.completed += _ =>
+                // Raw UTF-8 JSON body with an explicit Content-Type: no form encoding on any Unity version.
+                request = new UnityWebRequest(endpoint, UnityWebRequest.kHttpVerbPOST)
+                {
+                    uploadHandler = new UploadHandlerRaw(System.Text.Encoding.UTF8.GetBytes(json)),
+                    downloadHandler = new DownloadHandlerBuffer(),
+                };
+                request.SetRequestHeader("Content-Type", "application/json");
+                var op = request.SendWebRequest();
+                op.completed += _ =>
+                {
+                    if (request.result != UnityWebRequest.Result.Success)
+                        Debug.LogWarning("[beacon] post failed: " + request.error);
+                    request.Dispose();
+                };
+            }
+            catch (System.Exception e)
             {
-                if (request.result != UnityWebRequest.Result.Success)
-                    Debug.LogWarning("[beacon] post failed: " + request.error);
-                request.Dispose();
-            };
+                // A bad endpoint must never break the game or the smoke run; the console line above already went out.
+                Debug.LogWarning("[beacon] could not post: " + e.Message);
+                request?.Dispose();
+            }
         }
     }
 }
