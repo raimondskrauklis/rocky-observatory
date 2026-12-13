@@ -44,6 +44,34 @@ namespace Observatory.Greybox.Tests
         }
 
         [UnityTest]
+        public IEnumerator PlutoTrailsWhileWalkingThenPeeksWhenStill()
+        {
+            var cam = Camera.main;
+            pluto.Call();
+            sofi.overrideIntent = new PlayerIntent { move = new Vector2(0, 1f) };
+            yield return new WaitForSeconds(1.2f);
+            Assert.That(pluto.Peek, Is.EqualTo(0f), "no peek while Sofi walks");
+            Assert.That(InView(cam, pluto.transform.position), Is.False, "Pluto stays out of the view while walking");
+
+            sofi.overrideIntent = new PlayerIntent();
+            yield return new WaitForSeconds(pluto.SettleDelay * 0.5f);
+            Assert.That(pluto.Peek, Is.EqualTo(0f), "a short pause is not enough");
+
+            yield return new WaitForSeconds(pluto.SettleDelay + 1.5f);
+            Assert.That(pluto.Peek, Is.EqualTo(1f));
+            var vp = cam.WorldToViewportPoint(pluto.transform.position);
+            Assert.That(InView(cam, pluto.transform.position), Is.True, "Pluto drifts into view once Sofi stands still");
+            Assert.That(vp.x, Is.GreaterThan(0.5f), "right side of the view");
+            Assert.That(vp.y, Is.LessThan(0.5f), "lower half of the view");
+        }
+
+        static bool InView(Camera cam, Vector3 p)
+        {
+            var vp = cam.WorldToViewportPoint(p);
+            return vp.z > 0 && vp.x > 0 && vp.x < 1 && vp.y > 0 && vp.y < 1;
+        }
+
+        [UnityTest]
         public IEnumerator StretchClosesCircuitThenStairLightsClimb()
         {
             Assert.That(stretch.GapSegment.enabled, Is.False);

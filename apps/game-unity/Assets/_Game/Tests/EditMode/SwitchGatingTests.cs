@@ -88,6 +88,26 @@ namespace Observatory.Greybox.Tests
             Assert.That(interactor.FindTarget(), Is.Null);
         }
 
+        /// <summary>Revy 4901418822: the all-layers query must never pick Sofi's own collider.</summary>
+        class SelfInteractable : MonoBehaviour, IInteractable
+        {
+            public void Interact(GameObject actor) { }
+        }
+
+        [Test]
+        public void NeverTargetsSofiHerself()
+        {
+            var sofi = interactor.gameObject;
+            var capsule = sofi.AddComponent<CapsuleCollider>();
+            capsule.height = 1.2f;
+            capsule.center = new Vector3(0, 0.6f, 0);
+            sofi.AddComponent<SelfInteractable>();
+            Place(StandPoint, new Vector3(-3.5f, 0.8f, 3.5f));
+            Assert.That(interactor.FindTarget(), Is.SameAs(sw), "the switch, not Sofi");
+            Place(Vector3.zero, new Vector3(-3.5f, 0.8f, 3.5f));
+            Assert.That(interactor.FindTarget(), Is.Null, "nothing else in reach, and never herself");
+        }
+
         [Test]
         public void WithoutRequiresPlutoTheSwitchFlipsDirectly()
         {

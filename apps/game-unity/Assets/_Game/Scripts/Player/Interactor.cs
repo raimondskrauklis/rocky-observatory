@@ -28,7 +28,8 @@ namespace Observatory.Greybox
 
         public bool TryInteract()
         {
-            var target = FindTarget();            if (target == null) return false;
+            var target = FindTarget();
+            if (target == null) return false;
             target.Interact(gameObject);
             return true;
         }
@@ -41,6 +42,8 @@ namespace Observatory.Greybox
             float bestDistance = float.MaxValue;
             for (int i = 0; i < n; i++)
             {
+                // Never Sofi herself or anything parented under her (camera rig, future props).
+                if (hits[i].transform.IsChildOf(transform)) continue;
                 var candidate = hits[i].GetComponentInParent<IInteractable>();
                 if (candidate == null) continue;
                 var point = hits[i].ClosestPoint(feet + Vector3.up * probeHeight);

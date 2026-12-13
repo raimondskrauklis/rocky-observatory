@@ -13,10 +13,22 @@ namespace Observatory.Greybox
 
         public string Endpoint { get => endpoint; set => endpoint = value; }
 
+        /// <summary>Wire format. Field names are the JSON keys; JsonUtility escapes every string.</summary>
+        [System.Serializable]
+        struct Payload
+        {
+            public string @event;
+            public string version;
+            public int step;
+            public long elapsed_ms;
+        }
+
+        public static string ToJson(string eventName, string version, int step, long elapsedMs) =>
+            JsonUtility.ToJson(new Payload { @event = eventName, version = version, step = step, elapsed_ms = elapsedMs });
+
         public void Send(string eventName, int step, long elapsedMs)
         {
-            string json = "{\"event\":\"" + eventName + "\",\"version\":\"" + Application.version +
-                          "\",\"step\":" + step + ",\"elapsed_ms\":" + elapsedMs + "}";
+            string json = ToJson(eventName, Application.version, step, elapsedMs);
             Debug.Log("[beacon] " + json);
             if (string.IsNullOrEmpty(endpoint)) return;
             var request = UnityWebRequest.Post(endpoint, json, "application/json");

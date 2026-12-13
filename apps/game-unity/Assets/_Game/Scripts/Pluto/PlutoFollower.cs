@@ -12,7 +12,18 @@ namespace Observatory.Greybox
         [SerializeField] Transform sofi;
         [SerializeField] Transform cableGap;
         [SerializeField] float wakeRange = 2.0f;
-        [SerializeField] Vector3 followOffset = new Vector3(0.5f, 0.8f, 0.9f); // right, up, ahead of Sofi so it stays in view
+        [Tooltip("While Sofi moves: behind her right shoulder, out of the view (right, up, forward).")]
+        [SerializeField] Vector3 trailOffset = new Vector3(0.6f, 0.9f, -0.5f);
+        [Tooltip("After Sofi stands still: low in the right of her view (right, up, forward).")]
+        [SerializeField] Vector3 peekOffset = new Vector3(0.55f, 0.55f, 1.2f);
+        [Tooltip("Seconds Sofi must stand still before Pluto drifts into view.")]
+        [SerializeField] float settleDelay = 1.5f;
+        [Tooltip("Sofi slower than this (m/s) counts as standing still.")]
+        [SerializeField] float stillSpeed = 0.15f;
+        [Tooltip("Seconds to blend between trail and peek.")]
+        [SerializeField] float blendTime = 0.6f;
+        [Tooltip("Scale multiplier while peeking, so Pluto sits small at the edge of the view.")]
+        [SerializeField] float peekScale = 0.6f;
         [SerializeField] float smoothTime = 0.3f;
         [SerializeField] float maxSpeed = 4f;
         [SerializeField] float sheenRange = 2.0f;
@@ -25,6 +36,9 @@ namespace Observatory.Greybox
         /// <summary>True while PlutoAssist or PlutoStretch moves Pluto itself.</summary>
         public bool Paused { get; set; }
         public float Sheen { get; private set; }
+        /// <summary>0 = trailing behind Sofi, 1 = peeking low-right in her view.</summary>
+        public float Peek { get; private set; }
+        public float SettleDelay => settleDelay;
 
         static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
         static readonly int ColorId = Shader.PropertyToID("_Color");
@@ -33,8 +47,13 @@ namespace Observatory.Greybox
         Renderer body;
         MaterialPropertyBlock block;
         readonly List<Transform> helpTargets = new List<Transform>();
+        Vector3 baseScale;
+        Vector3 lastSofiPos;
+        float stillTime;
 
-        public Vector3 FollowPoint => sofi == null ? transform.position : sofi.position + sofi.rotation * followOffset;
+        public Vector3 FollowPoint => sofi == null
+            ? transform.position
+            : sofi.position + sofi.rotation * Vector3.Lerp(trailOffset, peekOffset, Mathf.SmoothStep(0, 1, Peek));
 
         public void Call() => IsAwake = true;
 
@@ -46,6 +65,8 @@ namespace Observatory.Greybox
         {
             body = GetComponent<Renderer>();
             block = new MaterialPropertyBlock();
+            baseScale = transform.localScale;
+            if (sofi != null) lastSofiPos = sofi.position;
             foreach (var mb in FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None))
                 if (mb is IInteractable) helpTargets.Add(mb.transform);
             if (cableGap != null) helpTargets.Add(cableGap);
@@ -56,10 +77,29 @@ namespace Observatory.Greybox
             if (!IsAwake && sofi != null && HorizontalDistance(sofi.position, transform.position) <= wakeRange)
                 IsAwake = true;
             if (IsAwake && !Paused && sofi != null)
+            {
+                UpdatePeek();
                 transform.position = Vector3.SmoothDamp(transform.position, FollowPoint, ref velocity, smoothTime, maxSpeed);
+                transform.localScale = baseScale * Mathf.Lerp(1f, peekScale, Peek);
+            }
             else
                 velocity = Vector3.zero;
             UpdateSheen();
+        }
+
+        /// <summary>
+        /// Companion blocking: stay out of the view while Sofi walks (behind her right shoulder),
+        /// drift small into the low right of her view once she has stood still for a moment.
+        /// </summary>
+        void UpdatePeek()
+        {
+            var delta = sofi.position - lastSofiPos;
+            delta.y = 0;
+            lastSofiPos = sofi.position;
+            float speed = Time.deltaTime > 0 ? delta.magnitude / Time.deltaTime : 0f;
+            stillTime = speed < stillSpeed ? stillTime + Time.deltaTime : 0f;
+            float target = stillTime >= settleDelay ? 1f : 0f;
+            Peek = Mathf.MoveTowards(Peek, target, Time.deltaTime / Mathf.Max(0.01f, blendTime));
         }
 
         void UpdateSheen()

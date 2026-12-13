@@ -32,13 +32,18 @@ namespace Observatory.Greybox
         public void PlayTone(float freq, float dur)
         {
             if (events != null) events.RaiseTonePlayed();
+            // Guard first: at WebGL exception level "explicitly thrown only", a native audio failure
+            // may not reach the catch below, so skip audio when there is nothing to play into.
+            var source = GetComponent<AudioSource>();
+            if (source == null || !source.isActiveAndEnabled || freq <= 0f || dur <= 0f) return;
             try
             {
                 int rate = AudioSettings.outputSampleRate > 0 ? AudioSettings.outputSampleRate : 48000;
                 var samples = BuildSamples(freq, dur, rate, ramp);
+                if (samples.Length == 0) return;
                 var clip = AudioClip.Create("Tone", samples.Length, 1, rate, false);
+                if (clip == null) { Debug.LogWarning("[tone] could not create clip"); return; }
                 clip.SetData(samples, 0);
-                var source = GetComponent<AudioSource>();
                 source.PlayOneShot(clip, volume);
             }
             catch (System.Exception e)

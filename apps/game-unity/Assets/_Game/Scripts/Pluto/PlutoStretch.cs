@@ -60,7 +60,7 @@ namespace Observatory.Greybox
             var toGap = cableGap.position - sofi.position;
             toGap.y = 0;
             if (toGap.magnitude > watchRange) return false;
-            if (toGap.magnitude < 0.5f) return true;   // standing over it
+            if (toGap.sqrMagnitude < 1e-4f) return true;   // exactly on top: any facing sees it at her feet
             var forward = sofi.forward;
             forward.y = 0;
             return Vector3.Angle(forward, toGap) <= watchAngle;
