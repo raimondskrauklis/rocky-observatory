@@ -18,6 +18,9 @@ namespace Observatory.Greybox
         public GameEvents Events { get => events; set => events = value; }
 
         AudioSource source;
+        AudioClip clip;          // reused while freq/dur/rate are unchanged
+        float clipFreq, clipDur;
+        int clipRate;
 
         void Awake() => source = GetComponent<AudioSource>();
 
@@ -29,6 +32,11 @@ namespace Observatory.Greybox
         void OnDisable()
         {
             if (events != null) events.StairLightsOn -= OnStairLightsOn;
+        }
+
+        void OnDestroy()
+        {
+            if (clip != null) Destroy(clip);
         }
 
         void OnStairLightsOn() => PlayTone(frequency, duration);
@@ -43,13 +51,18 @@ namespace Observatory.Greybox
             try
             {
                 int rate = AudioSettings.outputSampleRate > 0 ? AudioSettings.outputSampleRate : 48000;
-                var samples = BuildSamples(freq, dur, rate, ramp);
-                if (samples.Length == 0) return;
-                var clip = AudioClip.Create("Tone", samples.Length, 1, rate, false);
-                if (clip == null) { Debug.LogWarning("[tone] could not create clip"); return; }
-                clip.SetData(samples, 0);
+                if (clip == null || clipFreq != freq || clipDur != dur || clipRate != rate)
+                {
+                    var samples = BuildSamples(freq, dur, rate, ramp);
+                    if (samples.Length == 0) return;
+                    var fresh = AudioClip.Create("Tone", samples.Length, 1, rate, false);
+                    if (fresh == null) { Debug.LogWarning("[tone] could not create clip"); return; }
+                    fresh.SetData(samples, 0);
+                    if (clip != null) Destroy(clip, clipDur + 2f); // margin: an earlier one-shot may still play
+                    clip = fresh;
+                    clipFreq = freq; clipDur = dur; clipRate = rate;
+                }
                 source.PlayOneShot(clip, volume);
-                Destroy(clip, dur + 2f); // free the native clip after playback; margin for WebGL audio start-up
             }
             catch (System.Exception e)
             {

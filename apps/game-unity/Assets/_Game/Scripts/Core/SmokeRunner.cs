@@ -59,6 +59,12 @@ namespace Observatory.Greybox
             Running = true;
             events.ResetLatches();
             sofi.overrideIntent = new PlayerIntent(); // also bypasses pointer lock
+            // Invariant: the watchdog runs on game time, so smoke needs timeScale 1.
+            if (!Mathf.Approximately(Time.timeScale, 1f))
+            {
+                Debug.LogWarning($"[smoke] Time.timeScale was {Time.timeScale}; forcing 1 for the run.");
+                Time.timeScale = 1f;
+            }
             // Game time on purpose: a throttled background tab runs slow frames (deltaTime is clamped),
             // so a real-time watchdog would fail steps that are fine. Nothing in the slice changes timeScale.
             float runStart = Time.time;
