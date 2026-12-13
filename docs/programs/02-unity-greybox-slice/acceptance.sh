@@ -52,7 +52,7 @@ absent AC8b "No art or audio files added under Art/ or Audio/" \
 absent AC8c "No image, model, or audio file added by this program" \
   sh -c "git diff --name-only --diff-filter=A $BASE...HEAD | grep -iE '\.(png|jpe?g|tga|psd|exr|hdr|fbx|obj|glb|gltf|blend|wav|mp3|ogg|m4a)$'"
 absent AC9  "Changes stay in scope (Unity app, this program, slice doc, review bookkeeping, repo checks)" \
-  sh -c "git diff --name-only $BASE...HEAD | grep -vE '^(apps/game-unity/|docs/programs/02-unity-greybox-slice/|docs/game-design/greybox-slice.md|\.revy/review-context.json|\.agent/review-context.json|\.agent/manifest.json|\.cursor/BUGBOT.md)'"   # manifest: Q13 approved 2026-12-13
+  sh -c "git diff --name-only $BASE...HEAD | grep -vE '^(apps/game-unity/|docs/programs/02-unity-greybox-slice/|docs/game-design/greybox-slice.md|docs/game-design/ideas.md|\.revy/review-context.json|\.agent/review-context.json|\.agent/manifest.json|\.cursor/BUGBOT.md)'"   # manifest: Q13 approved 2026-12-13; ideas.md: product owner asked to push all on the branch, 2026-12-13
 human  AC10 "Commit per phase; Bugbot clean once before the last push; pushed on the product owner's word"
 human  AC11 "README checklist ticked; open D-rows re-listed or answered"
 human  AC12 "Feel gate: dark to light reads as wonder with a hint of spooky (D-031)"

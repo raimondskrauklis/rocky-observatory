@@ -11,3 +11,5 @@
 .utmp/
 mono_crash.*
 sysinfo.txt
+# Temporary scenes the Unity Test Framework writes during PlayMode runs.
+/Assets/InitTestScene*

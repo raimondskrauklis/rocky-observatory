@@ -18,6 +18,10 @@ namespace Observatory.Greybox
         [SerializeField] float stretchTime = 0.8f;
         [SerializeField] float gapLength = 1.0f;
         [SerializeField] float hover = 0.15f;
+        [Tooltip("Sofi must be this close to the gap (horizontal metres) so she is there to see the bridge.")]
+        [SerializeField] float watchRange = 3.0f;
+        [Tooltip("And facing it: max angle between Sofi's forward and the gap.")]
+        [SerializeField] float watchAngle = 60f;
 
         public GameEvents Events { get => events; set => events = value; }
         public PlutoFollower Follower { get => follower; set => follower = value; }
@@ -44,7 +48,22 @@ namespace Observatory.Greybox
         {
             if (!Armed || Bridged || running || cableGap == null || follower == null) return;
             if (follower.Paused || !follower.isNear(cableGap, triggerRange)) return;
+            if (!SofiWatchesGap()) return;
             StartCoroutine(Bridge());
+        }
+
+        /// <summary>True when Sofi stands near the gap and faces it, so the bridge happens in front of her.</summary>
+        public bool SofiWatchesGap()
+        {
+            var sofi = follower.Sofi;
+            if (sofi == null) return true;
+            var toGap = cableGap.position - sofi.position;
+            toGap.y = 0;
+            if (toGap.magnitude > watchRange) return false;
+            if (toGap.magnitude < 0.5f) return true;   // standing over it
+            var forward = sofi.forward;
+            forward.y = 0;
+            return Vector3.Angle(forward, toGap) <= watchAngle;
         }
 
         IEnumerator Bridge()

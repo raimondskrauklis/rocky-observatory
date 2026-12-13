@@ -60,5 +60,26 @@ namespace Observatory.Greybox.Tests
             Assert.That(stretch.GapSegment.enabled, Is.True, "the cable line is joined");
             Assert.That(events.StairLightsOnRaised, Is.True, "stair lights finished");
         }
+
+        [UnityTest]
+        public IEnumerator StretchWaitsUntilSofiFacesTheGap()
+        {
+            events.RaiseSwitchFlipped();
+            var body = sofi.GetComponent<Rigidbody>();
+            body.position = new Vector3(-1.0f, 0, -8.0f);
+            sofi.overrideIntent = new PlayerIntent { turn = 1f };   // turn away from the gap (start facing -z)
+            yield return new WaitForSeconds(1.5f);                  // ~180 degrees
+            sofi.overrideIntent = new PlayerIntent();
+            pluto.Call();
+            yield return new WaitForSeconds(2f);
+            Assert.That(events.CircuitClosedRaised, Is.False, "no bridge while Sofi has her back to the gap");
+
+            sofi.overrideIntent = new PlayerIntent { turn = 1f };   // turn back to face it
+            yield return new WaitForSeconds(1.5f);
+            sofi.overrideIntent = new PlayerIntent();
+            float start = Time.time;
+            while (Time.time - start < 5f && !events.CircuitClosedRaised) yield return null;
+            Assert.That(events.CircuitClosedRaised, Is.True, "bridges once Sofi faces the gap");
+        }
     }
 }

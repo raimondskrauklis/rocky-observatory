@@ -8,6 +8,8 @@ namespace Observatory.Greybox
     {
         public Vector2 move;     // x = strafe right, y = forward; clamped to length 1
         public Vector2 look;     // pixels of mouse delta this frame
+        public float turn;       // -1..1 keyboard turn (left/right arrows), scaled by turnSpeed
+        public float tilt;       // -1..1 keyboard look down/up (F/R), scaled by tiltSpeed
         public bool interact;    // held this frame
     }
 
@@ -20,6 +22,8 @@ namespace Observatory.Greybox
     {
         [SerializeField] float walkSpeed = 2.0f;
         [SerializeField] float lookDegreesPerPixel = 0.1f;
+        [SerializeField] float turnSpeed = 120f;   // degrees per second for the arrow keys
+        [SerializeField] float tiltSpeed = 60f;    // degrees per second for R/F
         [SerializeField] float pitchLimit = 80f;
         [SerializeField] float bobAmplitude = 0.02f;
         [SerializeField] float bobFrequency = 1.8f;
@@ -49,8 +53,9 @@ namespace Observatory.Greybox
         void Update()
         {
             Intent = overrideIntent ?? ReadDevices();
-            yaw += Intent.look.x * lookDegreesPerPixel;
-            pitch = Mathf.Clamp(pitch - Intent.look.y * lookDegreesPerPixel, -pitchLimit, pitchLimit);
+            yaw += Intent.look.x * lookDegreesPerPixel + Mathf.Clamp(Intent.turn, -1f, 1f) * turnSpeed * Time.deltaTime;
+            pitch -= Intent.look.y * lookDegreesPerPixel + Mathf.Clamp(Intent.tilt, -1f, 1f) * tiltSpeed * Time.deltaTime;
+            pitch = Mathf.Clamp(pitch, -pitchLimit, pitchLimit);
             if (cameraRig != null) cameraRig.localRotation = Quaternion.Euler(pitch, 0, 0);
             UpdateBob();
         }
@@ -95,9 +100,12 @@ namespace Observatory.Greybox
             var kb = Keyboard.current;
             if (kb != null)
             {
-                float x = (kb.dKey.isPressed || kb.rightArrowKey.isPressed ? 1 : 0) - (kb.aKey.isPressed || kb.leftArrowKey.isPressed ? 1 : 0);
+                // A/D sidestep; left/right arrows turn (so the keyboard alone can steer).
+                float x = (kb.dKey.isPressed ? 1 : 0) - (kb.aKey.isPressed ? 1 : 0);
                 float y = (kb.wKey.isPressed || kb.upArrowKey.isPressed ? 1 : 0) - (kb.sKey.isPressed || kb.downArrowKey.isPressed ? 1 : 0);
                 intent.move = new Vector2(x, y);
+                intent.turn = (kb.rightArrowKey.isPressed ? 1 : 0) - (kb.leftArrowKey.isPressed ? 1 : 0);
+                intent.tilt = (kb.rKey.isPressed ? 1 : 0) - (kb.fKey.isPressed ? 1 : 0);   // R up, F down
                 intent.interact = kb.eKey.isPressed;
             }
             return intent;

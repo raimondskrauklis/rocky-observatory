@@ -12,7 +12,7 @@ namespace Observatory.Greybox
         [SerializeField] Transform sofi;
         [SerializeField] Transform cableGap;
         [SerializeField] float wakeRange = 2.0f;
-        [SerializeField] Vector3 followOffset = new Vector3(0.5f, 0.8f, -0.6f); // right, up, behind Sofi
+        [SerializeField] Vector3 followOffset = new Vector3(0.5f, 0.8f, 0.9f); // right, up, ahead of Sofi so it stays in view
         [SerializeField] float smoothTime = 0.3f;
         [SerializeField] float maxSpeed = 4f;
         [SerializeField] float sheenRange = 2.0f;
