@@ -16,7 +16,7 @@ namespace Observatory.Greybox
         public SimpleController Controller { get => controller; set => controller = value; }
         public float Reach => reach;
 
-        readonly Collider[] hits = new Collider[32];
+        Collider[] hits = new Collider[32];
         bool wasPressed;
 
         void Update()
@@ -38,6 +38,12 @@ namespace Observatory.Greybox
         {
             var feet = transform.position;
             int n = Physics.OverlapCapsuleNonAlloc(feet, feet + Vector3.up * height, reach, hits, ~0, QueryTriggerInteraction.Collide);
+            while (n == hits.Length)
+            {
+                // Buffer full: results may be truncated, so grow and query again rather than miss a target.
+                hits = new Collider[hits.Length * 2];
+                n = Physics.OverlapCapsuleNonAlloc(feet, feet + Vector3.up * height, reach, hits, ~0, QueryTriggerInteraction.Collide);
+            }
             IInteractable best = null;
             float bestDistance = float.MaxValue;
             for (int i = 0; i < n; i++)
