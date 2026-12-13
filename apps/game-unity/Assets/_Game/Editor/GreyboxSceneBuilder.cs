@@ -322,6 +322,8 @@ namespace Observatory.Greybox.EditorTools
                 // Release builds use Disk Size with LTO; D-024 forbids LTO only for development builds.
                 EditorUserBuildSettings.SetPlatformSettings("WebGL", "CodeOptimization", "DiskSizeLTO");
                 EditorUserBuildSettings.development = false;
+                // Clean output: the size line (find | wc -c) must not count stale files from an older build.
+                if (Directory.Exists(WebGLOutput)) Directory.Delete(WebGLOutput, true);
 
                 var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
                 {
