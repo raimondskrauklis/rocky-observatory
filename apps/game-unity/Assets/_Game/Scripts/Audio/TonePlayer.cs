@@ -45,7 +45,7 @@ namespace Observatory.Greybox
                 if (clip == null) { Debug.LogWarning("[tone] could not create clip"); return; }
                 clip.SetData(samples, 0);
                 source.PlayOneShot(clip, volume);
-                Destroy(clip, dur + 0.5f); // free the native clip once it has finished playing
+                Destroy(clip, dur + 2f); // free the native clip after playback; margin for WebGL audio start-up
             }
             catch (System.Exception e)
             {

@@ -59,7 +59,8 @@ namespace Observatory.Greybox
             Running = true;
             events.ResetLatches();
             sofi.overrideIntent = new PlayerIntent(); // also bypasses pointer lock
-            float runStart = Time.time;
+            // Real time, not game time: a timeScale change must not stall or rush the watchdog.
+            float runStart = Time.unscaledTime;
             var steps = new ISmokeStep[]
             {
                 new WalkToSwitchStep(this), new PlutoToSwitchStep(this), new InteractStep(this),
@@ -69,15 +70,15 @@ namespace Observatory.Greybox
             for (int i = 0; i < steps.Length; i++)
             {
                 CurrentStep = i + 1;
-                float stepStart = Time.time;
+                float stepStart = Time.unscaledTime;
                 var routine = Flatten(steps[i].RunSmokeStep());
                 bool done = false;
-                while (Time.time - stepStart <= stepTimeout)
+                while (Time.unscaledTime - stepStart <= stepTimeout)
                 {
                     if (!routine.MoveNext()) { done = true; break; }
                     yield return routine.Current;
                 }
-                float seconds = Time.time - stepStart;
+                float seconds = Time.unscaledTime - stepStart;
                 if (!done)
                 {
                     sofi.overrideIntent = null;
@@ -120,7 +121,7 @@ namespace Observatory.Greybox
             }
         }
 
-        static long ElapsedMs(float since) => (long)((Time.time - since) * 1000f);
+        static long ElapsedMs(float since) => (long)((Time.unscaledTime - since) * 1000f);
 
         // ---- Helpers the steps share.
 
