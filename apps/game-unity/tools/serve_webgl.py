@@ -25,8 +25,15 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         self.send_error(404, "Not found")
         return None
 
+    status = 0
+
+    def send_response(self, code, message=None):
+        self.status = code
+        super().send_response(code, message)
+
     def end_headers(self):
-        if self.path.split("?", 1)[0].endswith(".br"):
+        # Only a served .br file is Brotli; a 404/403 body is plain text.
+        if self.status == 200 and self.path.split("?", 1)[0].split("#", 1)[0].endswith(".br"):
             self.send_header("Content-Encoding", "br")
         self.send_header("Cache-Control", "no-store")
         super().end_headers()
