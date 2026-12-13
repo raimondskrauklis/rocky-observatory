@@ -41,6 +41,7 @@ namespace Observatory.Greybox
                     downloadHandler = new DownloadHandlerBuffer(),
                 };
                 request.SetRequestHeader("Content-Type", "application/json");
+                request.timeout = 10;   // seconds: a slow endpoint must not hang around for the session
                 var op = request.SendWebRequest();
                 op.completed += _ =>
                 {

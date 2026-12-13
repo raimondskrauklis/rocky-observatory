@@ -16,6 +16,14 @@ namespace Observatory.Greybox
         /// <summary>Tests: skip the action of this 1-based step so the run times out (0 = none).</summary>
         public static int DisableStep;
 
+        /// <summary>Reset the test hooks on every play start, even with domain reload disabled.</summary>
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics()
+        {
+            ForceEnable = false;
+            DisableStep = 0;
+        }
+
         [SerializeField] GameEvents events;
         [SerializeField] SimpleController sofi;
         [SerializeField] PlutoFollower pluto;
