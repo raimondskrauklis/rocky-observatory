@@ -57,6 +57,7 @@ namespace Observatory.Greybox
         IEnumerator Run()
         {
             Running = true;
+            StepSeconds.Clear();   // each run reports only its own timings
             events.ResetLatches();
             sofi.overrideIntent = new PlayerIntent(); // also bypasses pointer lock
             // Invariant: the watchdog runs on game time, so smoke needs timeScale 1.
