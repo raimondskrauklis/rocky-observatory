@@ -47,7 +47,16 @@ namespace Observatory.Greybox.Tests
         }
 
         [TearDown]
-        public void TearDown() => Object.DestroyImmediate(events);
+        public void TearDown()
+        {
+            // Destroy explicitly (not only via the next NewScene) so Switch.OnDisable leaves the
+            // static Interactables registry clean for whatever test runs next.
+            if (sw != null) Object.DestroyImmediate(sw.gameObject);
+            if (pluto != null) Object.DestroyImmediate(pluto.gameObject);
+            if (interactor != null) Object.DestroyImmediate(interactor.gameObject);
+            Object.DestroyImmediate(events);
+            Assert.That(Interactables.All.Count, Is.EqualTo(0), "registry is clean");
+        }
 
         void Place(Vector3 sofiFeet, Vector3 plutoPosition)
         {

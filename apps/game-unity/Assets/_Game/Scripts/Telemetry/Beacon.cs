@@ -38,7 +38,8 @@ namespace Observatory.Greybox
                 downloadHandler = new DownloadHandlerBuffer(),
             };
             request.SetRequestHeader("Content-Type", "application/json");
-            request.SendWebRequest().completed += _ =>
+            var op = request.SendWebRequest();
+            op.completed += _ =>
             {
                 if (request.result != UnityWebRequest.Result.Success)
                     Debug.LogWarning("[beacon] post failed: " + request.error);
