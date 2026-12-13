@@ -20,6 +20,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 return ctype
         return super().guess_type(path)
 
+    def list_directory(self, path):
+        # No directory listings: serve the build's files only.
+        self.send_error(404, "Not found")
+        return None
+
     def end_headers(self):
         if self.path.split("?", 1)[0].endswith(".br"):
             self.send_header("Content-Encoding", "br")

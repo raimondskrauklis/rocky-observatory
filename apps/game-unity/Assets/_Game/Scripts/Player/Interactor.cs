@@ -16,6 +16,7 @@ namespace Observatory.Greybox
         public SimpleController Controller { get => controller; set => controller = value; }
         public float Reach => reach;
 
+        const int MaxHits = 1024;   // growth cap: predictable memory in dense scenes
         Collider[] hits = new Collider[32];
         bool wasPressed;
 
@@ -39,7 +40,7 @@ namespace Observatory.Greybox
         {
             var feet = transform.position;
             int n = Physics.OverlapCapsuleNonAlloc(feet, feet + Vector3.up * height, reach, hits, ~0, QueryTriggerInteraction.Ignore);
-            while (n == hits.Length)
+            while (n == hits.Length && hits.Length < MaxHits)
             {
                 // Buffer full: results may be truncated, so grow and query again rather than miss a target.
                 hits = new Collider[hits.Length * 2];
